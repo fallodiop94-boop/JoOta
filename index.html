@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Jootay — Rencontres & Discussions en direct au Sénégal</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#070b14;--surface:#0f1623;--card:#162033;--border:rgba(255,255,255,.1);--primary:#10b981;--secondary:#38bdf8;--danger:#ef4444;--text:#f8fafc;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);display:flex;justify-content:center;height:100dvh;overflow:hidden}
+.app{width:100%;max-width:540px;display:flex;flex-direction:column;background:var(--surface);height:100dvh;position:relative;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+header{padding:12px 14px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:20}
+.brand{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;flex-shrink:0}
+.brand-title{font-size:1.4rem;font-weight:900;color:var(--text);letter-spacing:-0.5px}
+.brand-title span{color:var(--primary)}
+.online-pill{font-size:.74rem;font-weight:700;background:rgba(16,185,129,.15);color:#34d399;padding:4px 9px;border-radius:99px;display:flex;align-items:center;gap:5px}
+.dot{width:7px;height:7px;background:#10b981;border-radius:50%;animation:blink 1.5s infinite}
+.header-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav-pill{background:var(--card);color:var(--text);border:1px solid var(--border);padding:7px 10px;border-radius:99px;font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px}
+.nav-pill.icon-only{width:34px;height:34px;padding:0;justify-content:center}
+#partner-bar{display:none;padding:10px 14px;background:#131c2e;border-bottom:1px solid var(--border);justify-content:space-between;align-items:center;gap:8px}
+.p-info{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;min-width:0}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#10b981,#0284c7);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;flex-shrink:0;color:#fff}
+.p-name{font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-sub{font-size:.75rem;color:var(--secondary)}
+.p-btns{display:flex;gap:5px;flex-shrink:0}
+.btn-mini{padding:7px 10px;border-radius:10px;border:none;font-size:.76rem;font-weight:700;cursor:pointer}
+.btn-view{background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35)}
+.btn-add{background:var(--primary);color:#052e16}
+.btn-add:disabled{background:var(--card);color:var(--muted)}
+.btn-rep{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
+#home-view{flex:1;padding:18px 16px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.hero-box{text-align:center;margin-top:6px}
+.hero-badge{display:inline-block;background:rgba(56,189,248,.12);color:var(--secondary);font-size:.76rem;font-weight:700;padding:5px 12px;border-radius:99px;margin-bottom:10px}
+.hero-box h1{font-size:1.55rem;font-weight:800;line-height:1.2;margin-bottom:8px}
+.hero-box p{font-size:.88rem;color:var(--muted);line-height:1.4}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.field label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+select,input[type=text],textarea{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.94rem;outline:0}
+.btn-start{width:100%;padding:16px;border-radius:14px;border:none;background:var(--primary);color:#052e16;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(16,185,129,.3);margin-top:6px}
+.wave-btn{width:100%;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;padding:13px 15px;border-radius:14px;font-size:.86rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+#chat-view{display:none;flex:1;flex-direction:column;overflow:hidden}
+#messages{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:80%;padding:10px 14px;border-radius:18px;font-size:.95rem;line-height:1.4;word-wrap:break-word}
+.bubble.me{align-self:flex-end;background:var(--primary);color:#052e16;font-weight:500;border-bottom-right-radius:4px}
+.bubble.them{align-self:flex-start;background:var(--card);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:4px}
+.sender-tag{font-size:.72rem;font-weight:700;color:var(--secondary);margin-bottom:3px}
+.sys-msg{align-self:center;font-size:.8rem;color:var(--muted);background:rgba(255,255,255,.06);padding:7px 13px;border-radius:99px;text-align:center}
+.composer{padding:8px 10px;background:var(--bg);border-top:1px solid var(--border);display:flex;gap:6px;align-items:center}
+.btn-next{background:var(--danger);color:#fff;border:none;padding:10px 11px;border-radius:12px;font-weight:700;font-size:.82rem;cursor:pointer;flex-shrink:0}
+.composer input{flex:1;padding:10px 12px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:.94rem;min-width:0}
+.btn-icon{width:38px;height:38px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;flex-shrink:0}
+#btn-ice{background:var(--card);color:#fbbf24;border:1px solid var(--border)}
+#btn-send{background:var(--primary);color:#052e16;font-weight:800}
+.modal{display:none;position:absolute;inset:0;background:rgba(7,11,20,.92);z-index:50;justify-content:center;align-items:center;padding:14px}
+.modal.open{display:flex}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:18px;width:100%;max-width:450px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:88dvh;overflow-y:auto}
+.modal-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px}
+.close-x{background:var(--bg);color:var(--text);border:1px solid var(--border);padding:6px 10px;border-radius:10px;cursor:pointer;font-weight:700}
+.row-item{background:var(--bg);padding:11px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);gap:8px}
+.row-sub{font-size:.76rem;color:var(--muted)}
+.empty-state{text-align:center;color:var(--muted);font-size:.88rem;padding:18px 8px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand" onclick="goHome()">
+      <div class="brand-title">Joo<span>tay</span></div>
+      <div class="online-pill"><span class="dot"></span> <span id="online-count">1</span></div>
+    </div>
+    <div class="header-actions">
+      <button class="nav-pill" onclick="openModal('groups-modal')">💬 Groupes</button>
+      <button class="nav-pill" onclick="openModal('history-modal')">🕒 Passés</button>
+      <button class="nav-pill" onclick="openModal('friends-modal')">👥 Amis (<span id="friends-count">0</span>)</button>
+      <button class="nav-pill icon-only" title="Mon Profil" onclick="openModal('profile-modal')">👤</button>
+    </div>
+  </header>
+
+  <div id="partner-bar">
+    <div class="p-info" onclick="openPartnerProfile()">
+      <div id="p-init" class="avatar">?</div>
+      <div style="overflow:hidden">
+        <div id="p-name" class="p-name">Inconnu</div>
+        <div id="p-sub" class="p-sub">En ligne</div>
+      </div>
+    </div>
+    <div class="p-btns">
+      <button class="btn-mini btn-view" onclick="openPartnerProfile()">Profil</button>
+      <button id="btn-friend" class="btn-mini btn-add" onclick="addFriend()">+ Ami</button>
+      <button class="btn-mini btn-rep" onclick="reportUser()">🚩</button>
+    </div>
+  </div>
+
+  <div id="home-view">
+    <div class="hero-box">
+      <div class="hero-badge">🇸🇳 100 % Anonyme & Gratuit</div>
+      <h1>Waxtaan en direct avec le Sénégal</h1>
+      <p>Rencontres aléatoires, groupes thématiques et discussions privées.</p>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label>👥 Discuter avec</label>
+        <select id="filter-gender">
+          <option value="all">Tout le monde (Hommes & Femmes)</option>
+          <option value="F">Femmes</option>
+          <option value="H">Hommes</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>📍 Ville / Région</label>
+        <select id="filter-city">
+          <option value="all">Toutes les villes</option>
+          <option value="Dakar">Dakar</option>
+          <option value="Thiès">Thiès</option>
+          <option value="Saint-Louis">Saint-Louis</option>
+          <option value="Touba">Touba</option>
+          <option value="Ziguinchor">Ziguinchor</option>
+          <option value="Kaolack">Kaolack</option>
+          <option value="Mbour">Mbour</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>🎯 Centres d'intérêt</label>
+        <input type="text" id="filter-interests" placeholder="Ex: football, musique, anime, tech..." />
+      </div>
+      <button class="btn-start" id="btn-start" onclick="startMatchmaking()">🚀 Lancer la discussion</button>
+    </div>
+
+    <button class="wave-btn" onclick="openModal('donate-modal')">
+      <span>🐧 Soutenir Jootay (Wave)</span>
+      <span>→</span>
+    </button>
+  </div>
+
+  <div id="chat-view">
+    <div id="messages"></div>
+    <div class="composer">
+      <button class="btn-next" onclick="nextChat()">Suivant</button>
+      <button id="btn-ice" class="btn-icon" title="Brise-glace" onclick="sendIcebreaker()">💡</button>
+      <input type="text" id="msg-input" placeholder="Écris ton message..." onkeydown="if(event.key==='Enter')sendMessage()" />
+      <button id="btn-send" class="btn-icon" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <div class="modal" id="profile-modal" onclick="closeOnBackdrop(event, 'profile-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3>👤 Mon Profil</h3><button class="close-x" onclick="closeModal('profile-modal')">✕</button></div>
+      <div class="field"><label>Pseudo</label><input type="text" id="my-name" placeholder="Ex: DakarBoy" /></div>
+      <div class="field"><label>Ville</label><input type="text" id="my-city" placeholder="Ex: Dakar" /></div>
+      <div class="field"><label>Bio</label><textarea id="my-bio" rows="2" placeholder="Quelques mots sur toi..."></textarea></div>
+      <button class="btn-start" onclick="saveProfile()">Enregistrer le profil</button>
+    </div>
+  </div>
+
+  <div class="modal" id="groups-modal" onclick="closeOnBackdrop(event, 'groups-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3>💬 Groupes thématiques</h3><button class="close-x" onclick="closeModal('groups-modal')">✕</button></div>
+      <div class="row-item"><div><strong>⚽ Foot & Lions</strong><div class="row-sub">Matchs, CAN</div></div><button class="btn-mini btn-add" onclick="joinGroup('group_foot','Foot & Lions')">Rejoindre</button></div>
+      <div class="row-item"><div><strong>🎵 Musique & Mbalax</strong><div class="row-sub">Rap galsen</div></div><button class="btn-mini btn-add" onclick="joinGroup('group_music','Musique & Mbalax')">Rejoindre</button></div>
+      <div class="row-item"><div><strong>💻 Tech & Dev Sénégal</strong><div class="row-sub">Code, IA</div></div><button class="btn-mini btn-add" onclick="joinGroup('group_tech','Tech & Dev Sénégal')">Rejoindre</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="friends-modal" onclick="closeOnBackdrop(event, 'friends-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3>👥 Mes Amis</h3><button class="close-x" onclick="closeModal('friends-modal')">✕</button></div>
+      <div id="friends-list"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="history-modal" onclick="closeOnBackdrop(event, 'history-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3>🕒 Discussions passées</h3><button class="close-x" onclick="closeModal('history-modal')">✕</button></div>
+      <div id="history-list"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="partner-modal" onclick="closeOnBackdrop(event, 'partner-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3 id="pm-name">Profil</h3><button class="close-x" onclick="closeModal('partner-modal')">✕</button></div>
+      <div id="pm-city" class="row-sub"></div>
+      <p id="pm-bio" style="font-size:.9rem;line-height:1.4"></p>
+      <button class="btn-start" onclick="closeModal('partner-modal')">Retour</button>
+    </div>
+  </div>
+
+  <div class="modal" id="donate-modal" onclick="closeOnBackdrop(event, 'donate-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3>🐧 Soutenir Jootay</h3><button class="close-x" onclick="closeModal('donate-modal')">✕</button></div>
+      <p style="font-size:.9rem;color:var(--muted);line-height:1.4">Jootay est gratuit et sans publicité.</p>
+      <button class="btn-start" onclick="closeModal('donate-modal')">Merci !</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://glqdhvrlkarrvfqfwvav.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_NJz6QSsT-0j_JkJZEOr9jA_K4MiO2v2';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const clientId = localStorage.getItem('jootay_cid') || (() => {
+  const id = 'u_' + crypto.randomUUID().slice(0, 8);
+  localStorage.setItem('jootay_cid', id);
+  return id;
+})();
+
+const state = {
+  profile: JSON.parse(localStorage.getItem('jootay_profile') || '{"name":"Anonyme","city":"Dakar","bio":""}'),
+  history: JSON.parse(localStorage.getItem('jootay_history') || '[]'),
+  friends: [],
+  roomId: null,
+  partner: null,
+  mode: 'random',
+  msgChannel: null,
+  queueChannel: null,
+  presenceChannel: null
+};
+
+const icebreakers = [
+  'Nanga def ? Tu es de quelle ville ?',
+  'Thiéboudienne ou Yassa ce soir ?',
+  'Quel son tourne en boucle chez toi ?'
+];
+
+async function init() {
+  document.getElementById('my-name').value = state.profile.name;
+  document.getElementById('my-city').value = state.profile.city;
+  document.getElementById('my-bio').value = state.profile.bio;
+  await upsertProfile();
+  await loadFriends();
+  renderHistory();
+  setupPresence();
+}
+
+async function upsertProfile() {
+  await sb.from('profiles').upsert({
+    client_id: clientId,
+    name: state.profile.name || 'Anonyme',
+    city: state.profile.city || 'Dakar',
+    bio: state.profile.bio || '',
+    updated_at: new Date().toISOString()
+  }, { onConflict: 'client_id' });
+}
+
+function setupPresence() {
+  state.presenceChannel = sb.channel('jootay_online', { config: { presence: { key: clientId } } });
+  state.presenceChannel
+    .on('presence', { event: 'sync' }, () => {
+      const count = Object.keys(state.presenceChannel.presenceState()).length || 1;
+      document.getElementById('online-count').textContent = count;
+    })
+    .subscribe(async (status) => {
+      if (status === 'SUBSCRIBED') await state.presenceChannel.track({ online: true });
+    });
+}
+
+function goHome() {
+  leaveQueue();
+  cleanupRoomChannel();
+  state.roomId = null;
+  state.partner = null;
+  document.getElementById('chat-view').style.display = 'none';
+  document.getElementById('partner-bar').style.display = 'none';
+  document.getElementById('home-view').style.display = 'flex';
+}
+
+function openModal(id) {
+  if (id === 'friends-modal') loadFriends();
+  if (id === 'history-modal') renderHistory();
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+async function saveProfile() {
+  state.profile.name = document.getElementById('my-name').value.trim() || 'Anonyme';
+  state.profile.city = document.getElementById('my-city').value.trim() || 'Sénégal';
+  state.profile.bio = document.getElementById('my-bio').value.trim() || '';
+  localStorage.setItem('jootay_profile', JSON.stringify(state.profile));
+  await upsertProfile();
+  closeModal('profile-modal');
+}
+
+async function leaveQueue() {
+  if (state.queueChannel) {
+    await sb.removeChannel(state.queueChannel);
+    state.queueChannel = null;
+  }
+  await sb.from('queue').delete().eq('client_id', clientId);
+}
+
+async function startMatchmaking() {
+  await leaveQueue();
+  const gender = document.getElementById('filter-gender').value;
+  const city = document.getElementById('filter-city').value;
+  const interests = document.getElementById('filter-interests').value.trim();
+
+  const { data: waiting } = await sb
+    .from('queue')
+    .select('*')
+    .neq('client_id', clientId)
+    .is('matched_room', null)
+    .limit(1);
+
+  if (waiting && waiting.length > 0) {
+    const peer = waiting[0];
+    const roomId = 'room_' + [clientId, peer.client_id].sort().join('_') + '_' + Date.now();
+    await sb.from('queue').update({ matched_room: roomId }).eq('client_id', peer.client_id);
+    await enterRandomRoom(roomId, peer.client_id);
+    return;
+  }
+
+  await sb.from('queue').upsert({ client_id: clientId, gender, city, interests, matched_room: null });
+  openChatView('Recherche...', 'En attente d’un partenaire', '⏳');
+  addSysMsg('Recherche d’un partenaire en direct sur Supabase...');
+
+  state.queueChannel = sb.channel('queue_' + clientId)
+    .on('postgres_changes', {
+      event: 'UPDATE',
+      schema: 'public',
+      table: 'queue',
+      filter: `client_id=eq.${clientId}`
+    }, async (payload) => {
+      const roomId = payload.new.matched_room;
+      if (roomId) {
+        await sb.from('queue').delete().eq('client_id', clientId);
+        const partnerId = roomId.replace('room_', '').split('_').find(id => id !== clientId);
+        await enterRandomRoom(roomId, partnerId);
+      }
+    })
+    .subscribe();
+}
+
+async function enterRandomRoom(roomId, partnerId) {
+  state.mode = 'random';
+  const { data: pRows } = await sb.from('profiles').select('*').eq('client_id', partnerId).limit(1);
+  const partner = pRows?.[0] || { client_id: partnerId, name: 'Inconnu', city: 'Sénégal', bio: '' };
+  state.partner = partner;
+  state.history.unshift({ name: partner.name, city: partner.city, time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) });
+  state.history = state.history.slice(0, 20);
+  localStorage.setItem('jootay_history', JSON.stringify(state.history));
+
+  openChatView(partner.name, partner.city, partner.name[0].toUpperCase());
+  document.getElementById('btn-friend').disabled = state.friends.some(f => f.friend_id === partner.client_id);
+  await subscribeRoom(roomId);
+  await sb.from('messages').insert({
+    room_id: roomId,
+    sender_id: clientId,
+    sender_name: state.profile.name,
+    kind: 'sys',
+    content: `${state.profile.name} a rejoint la discussion.`
+  });
+}
+
+async function joinGroup(roomId, title) {
+  closeModal('groups-modal');
+  await leaveQueue();
+  state.mode = 'group';
+  state.partner = { client_id: roomId, name: title, city: 'Salon public', bio: title };
+  openChatView(title, 'Groupe public', '💬');
+  document.getElementById('btn-friend').disabled = true;
+  await subscribeRoom(roomId);
+}
+
+function cleanupRoomChannel() {
+  if (state.msgChannel) {
+    sb.removeChannel(state.msgChannel);
+    state.msgChannel = null;
+  }
+}
+
+async function subscribeRoom(roomId) {
+  cleanupRoomChannel();
+  state.roomId = roomId;
+
+  const { data: historyMsgs } = await sb
+    .from('messages')
+    .select('*')
+    .eq('room_id', roomId)
+    .order('id', { ascending: true })
+    .limit(50);
+
+  (historyMsgs || []).forEach(renderMessageRow);
+
+  state.msgChannel = sb.channel('msgs_' + roomId)
+    .on('postgres_changes', {
+      event: 'INSERT',
+      schema: 'public',
+      table: 'messages',
+      filter: `room_id=eq.${roomId}`
+    }, (payload) => renderMessageRow(payload.new))
+    .subscribe();
+}
+
+function openChatView(title, subtitle, initial) {
+  document.getElementById('home-view').style.display = 'none';
+  document.getElementById('chat-view').style.display = 'flex';
+  document.getElementById('partner-bar').style.display = 'flex';
+  document.getElementById('p-name').textContent = title;
+  document.getElementById('p-sub').textContent = subtitle;
+  document.getElementById('p-init').textContent = initial;
+  document.getElementById('messages').innerHTML = '';
+}
+
+function renderMessageRow(row) {
+  const box = document.getElementById('messages');
+  if (row.kind === 'sys') {
+    const el = document.createElement('div');
+    el.className = 'sys-msg';
+    el.textContent = row.content;
+    box.appendChild(el);
+  } else {
+    const who = row.sender_id === clientId ? 'me' : 'them';
+    const el = document.createElement('div');
+    el.className = `bubble ${who}`;
+    if (who === 'them' && state.mode === 'group') {
+      const tag = document.createElement('div');
+      tag.className = 'sender-tag';
+      tag.textContent = row.sender_name;
+      el.appendChild(tag);
+    }
+    el.appendChild(document.createTextNode(row.content));
+    box.appendChild(el);
+  }
+  box.scrollTop = box.scrollHeight;
+}
+
+function addSysMsg(text) {
+  renderMessageRow({ kind: 'sys', content: text });
+}
+
+async function sendMessage() {
+  const input = document.getElementById('msg-input');
+  const text = input.value.trim();
+  if (!text || !state.roomId) return;
+  input.value = '';
+  await sb.from('messages').insert({
+    room_id: state.roomId,
+    sender_id: clientId,
+    sender_name: state.profile.name,
+    kind: 'text',
+    content: text
+  });
+}
+
+async function sendIcebreaker() {
+  if (!state.roomId) return;
+  const q = icebreakers[Math.floor(Math.random() * icebreakers.length)];
+  await sb.from('messages').insert({
+    room_id: state.roomId,
+    sender_id: clientId,
+    sender_name: state.profile.name,
+    kind: 'ice',
+    content: q
+  });
+}
+
+async function nextChat() {
+  await startMatchmaking();
+}
+
+async function loadFriends() {
+  const { data } = await sb.from('friendships').select('*').eq('owner_id', clientId);
+  state.friends = data || [];
+  document.getElementById('friends-count').textContent = state.friends.length;
+  const box = document.getElementById('friends-list');
+  if (!state.friends.length) {
+    box.innerHTML = '<div class="empty-state">Aucun ami pour le moment.</div>';
+    return;
+  }
+  box.innerHTML = state.friends.map(f => `
+    <div class="row-item">
+      <div><strong>${f.friend_name}</strong><div class="row-sub">${f.friend_city}</div></div>
+      <button class="btn-mini btn-view" onclick="openFriendRoom('${f.friend_id}','${f.friend_name}','${f.friend_city}')">Discuter</button>
+    </div>
+  `).join('');
+}
+
+async function addFriend() {
+  if (!state.partner || state.mode === 'group') return;
+  await sb.from('friendships').upsert({
+    owner_id: clientId,
+    friend_id: state.partner.client_id,
+    friend_name: state.partner.name,
+    friend_city: state.partner.city
+  }, { onConflict: 'owner_id,friend_id' });
+  document.getElementById('btn-friend').disabled = true;
+  await loadFriends();
+  addSysMsg(`${state.partner.name} ajouté à tes amis.`);
+}
+
+async function openFriendRoom(friendId, name, city) {
+  closeModal('friends-modal');
+  const roomId = 'dm_' + [clientId, friendId].sort().join('_');
+  state.mode = 'random';
+  state.partner = { client_id: friendId, name, city, bio: 'Ami Jootay' };
+  openChatView(name, city, name[0].toUpperCase());
+  document.getElementById('btn-friend').disabled = true;
+  await subscribeRoom(roomId);
+}
+
+function renderHistory() {
+  const box = document.getElementById('history-list');
+  if (!state.history.length) {
+    box.innerHTML = '<div class="empty-state">Aucune discussion passée.</div>';
+    return;
+  }
+  box.innerHTML = state.history.map(h => `
+    <div class="row-item"><div><strong>${h.name}</strong><div class="row-sub">${h.city} • ${h.time}</div></div></div>
+  `).join('');
+}
+
+function openPartnerProfile() {
+  if (!state.partner) return;
+  document.getElementById('pm-name').textContent = state.partner.name;
+  document.getElementById('pm-city').textContent = state.partner.city;
+  document.getElementById('pm-bio').textContent = state.partner.bio || 'Aucune bio.';
+  openModal('partner-modal');
+}
+
+async function reportUser() {
+  if (!state.partner) return;
+  await sb.from('reports').insert({
+    reporter_id: clientId,
+    target_id: state.partner.client_id,
+    room_id: state.roomId
+  });
+  addSysMsg('Signalement enregistré sur Supabase.');
+}
+
+init();
+</script>
+</body>
+</html>
