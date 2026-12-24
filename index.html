@@ -1,285 +1,78 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Jootay — Rencontres & Discussions en direct au Sénégal</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--bg:#070b14;--surface:#0f1623;--card:#162033;--border:rgba(255,255,255,.1);--primary:#10b981;--secondary:#38bdf8;--danger:#ef4444;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--text);display:flex;justify-content:center;height:100dvh;overflow:hidden}
-.app{width:100%;max-width:540px;display:flex;flex-direction:column;background:var(--surface);height:100dvh;position:relative;border-left:1px solid var(--border);border-right:1px solid var(--border)}
-header{padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:6px;position:relative;z-index:20}
-.brand{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;flex-shrink:0}
-.brand-title{font-size:1.3rem;font-weight:900;color:var(--text);letter-spacing:-0.5px}
-.brand-title span{color:var(--primary)}
-.online-pill{font-size:.7rem;font-weight:700;background:rgba(16,185,129,.15);color:#34d399;padding:3px 8px;border-radius:99px;display:flex;align-items:center;gap:4px}
-.dot{width:6px;height:6px;background:#10b981;border-radius:50%;animation:blink 1.5s infinite}
-.header-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-.nav-pill{background:var(--card);color:var(--text);border:1px solid var(--border);padding:6px 8px;border-radius:99px;font-size:.72rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap}
-.nav-pill.icon-only{width:32px;height:32px;padding:0;justify-content:center}
-#partner-bar{display:none;padding:10px 12px;background:#131c2e;border-bottom:1px solid var(--border);justify-content:space-between;align-items:center;gap:8px}
-.p-info{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;min-width:0}
-.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#10b981,#0284c7);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;flex-shrink:0;color:#fff;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.p-name{font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p-sub{font-size:.72rem;color:var(--secondary)}
-.p-btns{display:flex;gap:5px;flex-shrink:0}
-.btn-mini{padding:7px 9px;border-radius:10px;border:none;font-size:.74rem;font-weight:700;cursor:pointer}
-.btn-view{background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35)}
-.btn-add{background:var(--primary);color:#052e16}
-.btn-add:disabled{background:var(--card);color:var(--muted)}
-.btn-rep{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
-#home-view{flex:1;padding:16px 14px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-.hero-box{text-align:center}
-.hero-badge{display:inline-block;background:rgba(56,189,248,.12);color:var(--secondary);font-size:.74rem;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:8px}
-.hero-box h1{font-size:1.48rem;font-weight:800;line-height:1.2;margin-bottom:6px}
-.hero-box p{font-size:.86rem;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:11px}
-.field label{display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:5px}
-select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.92rem;outline:0}
-.btn-start{width:100%;padding:14px;border-radius:14px;border:none;background:var(--primary);color:#052e16;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(16,185,129,.25)}
-.wave-btn{width:100%;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;padding:12px 14px;border-radius:14px;font-size:.84rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-#chat-view{display:none;flex:1;flex-direction:column;overflow:hidden}
-#messages{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
-.bubble{max-width:82%;padding:10px 13px;border-radius:18px;font-size:.92rem;line-height:1.4;word-wrap:break-word}
-.bubble.me{align-self:flex-end;background:var(--primary);color:#052e16;font-weight:500;border-bottom-right-radius:4px}
-.bubble.them{align-self:flex-start;background:var(--card);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:4px}
-.sender-tag{font-size:.7rem;font-weight:700;color:var(--secondary);margin-bottom:3px}
-.sys-msg{align-self:center;font-size:.78rem;color:var(--muted);background:rgba(255,255,255,.06);padding:6px 12px;border-radius:99px;text-align:center}
-.bubble video{width:100%;max-height:240px;border-radius:12px;margin-top:6px;background:#000}
-.bubble img.chat-img{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:6px;display:block;cursor:pointer}
-.bubble a.map-link{display:inline-block;margin-top:6px;font-size:.82rem;font-weight:700;color:inherit;text-decoration:underline}
-.quiz-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;margin-top:6px;display:flex;flex-direction:column;gap:6px}
-.quiz-q{font-weight:800;font-size:.9rem;color:var(--text)}
-.quiz-opt{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 10px;text-align:left;font-size:.84rem;cursor:pointer;font-weight:600}
-.quiz-opt:active{background:rgba(56,189,248,.18)}
-.quiz-opt.picked{border-color:var(--primary);background:rgba(16,185,129,.18)}
-.composer{padding:8px;background:var(--bg);border-top:1px solid var(--border);display:flex;gap:5px;align-items:center}
-.btn-next{background:var(--danger);color:#fff;border:none;padding:9px 10px;border-radius:12px;font-weight:700;font-size:.78rem;cursor:pointer;flex-shrink:0}
-.composer input{flex:1;padding:9px 12px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:.9rem;min-width:0}
-.btn-icon{width:34px;height:34px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:.9rem;cursor:pointer;flex-shrink:0;background:var(--card);color:var(--text);border:1px solid var(--border)}
-#btn-ice{color:#fbbf24}
-#btn-send{background:var(--primary);color:#052e16;font-weight:800;border:none}
-.modal{display:none;position:absolute;inset:0;background:rgba(7,11,20,.92);z-index:50;justify-content:center;align-items:center;padding:14px}
-.modal.open{display:flex}
-.modal-box{background:var(--card);border:1px solid var(--border);border-radius:18px;width:100%;max-width:450px;padding:16px;display:flex;flex-direction:column;gap:11px;max-height:88dvh;overflow-y:auto}
-.modal-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px}
-.close-x{background:var(--bg);color:var(--text);border:1px solid var(--border);padding:6px 10px;border-radius:10px;cursor:pointer;font-weight:700}
-.row-item{background:var(--bg);padding:10px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);gap:8px}
-.row-sub{font-size:.74rem;color:var(--muted)}
-.empty-state{text-align:center;color:var(--muted);font-size:.86rem;padding:14px 6px}
-.id-chip{font-size:.75rem;color:var(--secondary);background:var(--bg);padding:8px 10px;border-radius:10px;border:1px solid var(--border);word-break:break-all}
-.social-list{display:flex;flex-direction:column;gap:6px;font-size:.86rem}
-/* Upload photo profil & liste utilisateurs */
-.avatar-upload-box{display:flex;align-items:center;gap:12px;background:var(--bg);padding:10px;border-radius:12px;border:1px solid var(--border)}
-.avatar-preview{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#10b981,#0284c7);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;color:#fff;overflow:hidden;flex-shrink:0}
-.avatar-preview img{width:100%;height:100%;object-fit:cover}
-.users-list{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto;margin-top:4px}
-.user-row-left{display:flex;align-items:center;gap:10px;min-width:0}
-.mini-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#10b981,#0284c7);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#fff;overflow:hidden;flex-shrink:0}
-.mini-avatar img{width:100%;height:100%;object-fit:cover}
-.divider-label{font-size:.74rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:6px;border-top:1px solid var(--border);padding-top:10px}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
-</style>
-</head>
-<body>
-<div class="app">
-  <header>
-    <div class="brand" onclick="requestGoHome()">
-      <div class="brand-title">Joo<span>tay</span></div>
-      <div class="online-pill"><span class="dot"></span> <span id="online-count">1</span></div>
-    </div>
-    <div class="header-actions">
-      <button class="nav-pill" onclick="openModal('groups-modal')">💬 Groupes</button>
-      <button class="nav-pill" onclick="openModal('history-modal')">🕒 Passés</button>
-      <button class="nav-pill" onclick="openModal('friends-modal')">👥 Amis (<span id="friends-count">0</span>)</button>
-      <button class="nav-pill" onclick="openModal('add-friend-modal')">➕ Ami</button>
-      <button class="nav-pill icon-only" title="Mon Profil" onclick="openModal('profile-modal')">👤</button>
-    </div>
-  </header>
+// Remplace uniquement les fonctions critiques si tu gardes le reste de ton HTML :
 
-  <div id="partner-bar">
-    <div class="p-info" onclick="openPartnerProfile()">
-      <div id="p-init" class="avatar">?</div>
-      <div style="overflow:hidden">
-        <div id="p-name" class="p-name">Inconnu</div>
-        <div id="p-sub" class="p-sub">En ligne</div>
-      </div>
-    </div>
-    <div class="p-btns">
-      <button class="btn-mini btn-view" onclick="openPartnerProfile()">Profil</button>
-      <button id="btn-friend" class="btn-mini btn-add" onclick="addCurrentPartnerFriend()">+ Ami</button>
-      <button class="btn-mini btn-rep" onclick="reportUser()">🚩</button>
-    </div>
-  </div>
+async function init() {
+  try {
+    document.getElementById('my-cid-label').textContent = clientId;
+    document.getElementById('my-name').value = state.profile.name || '';
+    document.getElementById('my-city').value = state.profile.city || '';
+    document.getElementById('my-bio').value = state.profile.bio || '';
+    document.getElementById('my-ig').value = state.profile.instagram || '';
+    document.getElementById('my-tt').value = state.profile.tiktok || '';
+    document.getElementById('my-x').value = state.profile.twitter || '';
+    document.getElementById('my-wa').value = state.profile.whatsapp || '';
+    renderMyAvatar();
 
-  <div id="home-view">
-    <div class="hero-box">
-      <div class="hero-badge">🇸🇳 100 % Anonyme & Gratuit • Auto-suppression 48h</div>
-      <h1>Waxtaan en direct avec le Sénégal</h1>
-      <p>Rencontres aléatoires, groupes thématiques et discussions privées.</p>
-    </div>
+    state.history = (state.history || []).filter(h => !isExpired48h(h.date));
+    localStorage.setItem('jootay_history', JSON.stringify(state.history));
 
-    <div class="card">
-      <div class="field">
-        <label>👥 Discuter avec</label>
-        <select id="filter-gender">
-          <option value="all">Tout le monde (Hommes & Femmes)</option>
-          <option value="F">Femmes</option>
-          <option value="H">Hommes</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>📍 Ville / Région</label>
-        <select id="filter-city">
-          <option value="all">Toutes les villes</option>
-          <option value="Dakar">Dakar</option>
-          <option value="Thiès">Thiès</option>
-          <option value="Saint-Louis">Saint-Louis</option>
-          <option value="Touba">Touba</option>
-          <option value="Ziguinchor">Ziguinchor</option>
-          <option value="Kaolack">Kaolack</option>
-          <option value="Mbour">Mbour</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>🎯 Centres d'intérêt</label>
-        <input type="text" id="filter-interests" placeholder="Ex: football, musique, anime, tech..." />
-      </div>
-      <button class="btn-start" id="btn-start" onclick="startMatchmaking()">🚀 Lancer la discussion</button>
-    </div>
+    renderQuizList();
+    renderFriends();
+    renderHistory();
+  } catch (e) {
+    console.error('init UI:', e);
+  }
 
-    <button class="wave-btn" onclick="openModal('donate-modal')">
-      <span>🐧 Soutenir Jootay (Wave)</span>
-      <span>→</span>
-    </button>
-  </div>
+  // Ne bloque jamais l'UI si Supabase échoue
+  syncProfileToDB().catch(() => {});
+  try { initPresence(); } catch (e) { console.error('presence:', e); }
+}
 
-  <div id="chat-view">
-    <div id="messages"></div>
-    <div class="composer">
-      <button class="btn-next" onclick="requestNextChat()">Suivant</button>
-      <button id="btn-ice" class="btn-icon" title="Brise-glace" onclick="sendIcebreaker()">💡</button>
-      <button class="btn-icon" title="Lancer un Quiz" onclick="openModal('quiz-modal')">🎯</button>
-      <button class="btn-icon" title="Partager ma localisation" onclick="shareLocation()">📍</button>
-      <button class="btn-icon" title="Envoyer photo ou vidéo" onclick="document.getElementById('media-input').click()">📎</button>
-      <input type="file" id="media-input" accept="image/*,video/*" style="display:none" onchange="handleMediaUpload(event)" />
-      <input type="text" id="msg-input" placeholder="Écris ton message..." onkeydown="if(event.key==='Enter')sendMessage()" />
-      <button id="btn-send" class="btn-icon" onclick="sendMessage()">➤</button>
-    </div>
-  </div>
+function armBackGuard() {
+  try {
+    if (!state.guardPushed) {
+      history.pushState({ jootayChat: true }, '', location.href);
+      state.guardPushed = true;
+    }
+  } catch (_) {}
+}
 
-  <!-- PROFIL + PHOTO + RÉSEAUX SOCIAUX -->
-  <div class="modal" id="profile-modal" onclick="closeOnBackdrop(event, 'profile-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>👤 Mon Profil</h3><button class="close-x" onclick="closeModal('profile-modal')">✕</button></div>
-      <div class="id-chip">Mon ID Jootay : <strong id="my-cid-label"></strong></div>
-      <div class="avatar-upload-box">
-        <div class="avatar-preview" id="my-avatar-preview">?</div>
-        <div style="display:flex;flex-direction:column;gap:6px;flex:1">
-          <div style="font-size:.8rem;font-weight:700">Photo de profil</div>
-          <button type="button" class="btn-mini btn-view" onclick="document.getElementById('avatar-input').click()">📷 Choisir une photo</button>
-          <input type="file" id="avatar-input" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)" />
-          <div id="avatar-status" class="row-sub"></div>
-        </div>
-      </div>
-      <div class="field"><label>Pseudo</label><input type="text" id="my-name" placeholder="Ex: DakarBoy" /></div>
-      <div class="field"><label>Ville</label><input type="text" id="my-city" placeholder="Ex: Dakar" /></div>
-      <div class="field"><label>Bio</label><textarea id="my-bio" rows="2" placeholder="Quelques mots sur toi..."></textarea></div>
-      <div class="field"><label>Instagram</label><input type="text" id="my-ig" placeholder="@pseudo" /></div>
-      <div class="field"><label>TikTok</label><input type="text" id="my-tt" placeholder="@pseudo" /></div>
-      <div class="field"><label>X (Twitter)</label><input type="text" id="my-x" placeholder="@pseudo" /></div>
-      <div class="field"><label>WhatsApp</label><input type="text" id="my-wa" placeholder="+221 77..." /></div>
-      <button class="btn-start" onclick="saveProfile()">Enregistrer le profil</button>
-    </div>
-  </div>
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.add('open');
 
-  <!-- AJOUTER UN AMI + UTILISATEURS DISPONIBLES -->
-  <div class="modal" id="add-friend-modal" onclick="closeOnBackdrop(event, 'add-friend-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>➕ Ajouter un ami</h3><button class="close-x" onclick="closeModal('add-friend-modal')">✕</button></div>
-      <div class="field">
-        <label>ID Jootay (ex: u_1a2b3c4d) ou Pseudo exact</label>
-        <input type="text" id="friend-query" placeholder="Colle l'ID ou le pseudo..." />
-      </div>
-      <button class="btn-start" onclick="addFriendByQuery()">Ajouter à mes amis</button>
-      <div id="add-friend-status" class="row-sub"></div>
-      <div class="divider-label">👥 Utilisateurs disponibles</div>
-      <div id="available-users-list" class="users-list">
-        <div class="empty-state">Chargement...</div>
-      </div>
-    </div>
-  </div>
+  try {
+    if (id === 'friends-modal') renderFriends();
+    if (id === 'history-modal') renderHistory();
+    if (id === 'add-friend-modal') {
+      const st = document.getElementById('add-friend-status');
+      if (st) st.textContent = '';
+      loadAvailableUsers();
+    }
+  } catch (e) {
+    console.error('openModal:', e);
+  }
+  armBackGuard();
+}
 
-  <!-- GROUPES + CRÉATION -->
-  <div class="modal" id="groups-modal" onclick="closeOnBackdrop(event, 'groups-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>💬 Groupes</h3><button class="close-x" onclick="closeModal('groups-modal')">✕</button></div>
-      <div class="card" style="padding:12px;gap:8px">
-        <div class="field"><label>Créer un groupe (expire après 48h)</label><input type="text" id="new-group-name" placeholder="Nom du groupe..." /></div>
-        <input type="text" id="new-group-topic" placeholder="Thème (optionnel)" />
-        <button class="btn-mini btn-add" onclick="createCustomGroup()">+ Créer le groupe</button>
-      </div>
-      <div id="groups-list" style="display:flex;flex-direction:column;gap:8px">
-        <div class="row-item"><div><strong>⚽ Foot & Lions</strong><div class="row-sub">Matchs, CAN</div></div><button class="btn-mini btn-add" onclick="joinGroup('group_foot','Foot & Lions')">Rejoindre</button></div>
-        <div class="row-item"><div><strong>🎵 Musique & Mbalax</strong><div class="row-sub">Rap galsen</div></div><button class="btn-mini btn-add" onclick="joinGroup('group_music','Musique & Mbalax')">Rejoindre</button></div>
-        <div class="row-item"><div><strong>💻 Tech & Dev Sénégal</strong><div class="row-sub">Code, IA</div></div><button class="btn-mini btn-add" onclick="joinGroup('group_tech','Tech & Dev Sénégal')">Rejoindre</button></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- QUIZ -->
-  <div class="modal" id="quiz-modal" onclick="closeOnBackdrop(event, 'quiz-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>🎯 Lancer un Quiz</h3><button class="close-x" onclick="closeModal('quiz-modal')">✕</button></div>
-      <div id="quiz-list" style="display:flex;flex-direction:column;gap:8px"></div>
-      <button class="btn-start" onclick="sendRandomQuiz()">🎲 Envoyer un Quiz au hasard</button>
-    </div>
-  </div>
-
-  <!-- AMIS -->
-  <div class="modal" id="friends-modal" onclick="closeOnBackdrop(event, 'friends-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>👥 Mes Amis</h3><button class="close-x" onclick="closeModal('friends-modal')">✕</button></div>
-      <div id="friends-list" style="display:flex;flex-direction:column;gap:8px"></div>
-    </div>
-  </div>
-
-  <!-- PASSÉS -->
-  <div class="modal" id="history-modal" onclick="closeOnBackdrop(event, 'history-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>🕒 Discussions passées</h3><button class="close-x" onclick="closeModal('history-modal')">✕</button></div>
-      <div id="history-list" style="display:flex;flex-direction:column;gap:8px"></div>
-    </div>
-  </div>
-
-  <!-- PROFIL PARTENAIRE -->
-  <div class="modal" id="partner-modal" onclick="closeOnBackdrop(event, 'partner-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3 id="pm-name">Profil</h3><button class="close-x" onclick="closeModal('partner-modal')">✕</button></div>
-      <div style="display:flex;align-items:center;gap:12px">
-        <div class="avatar-preview" id="pm-avatar">?</div>
-        <div id="pm-city" class="row-sub"></div>
-      </div>
-      <p id="pm-bio" style="font-size:.9rem;line-height:1.4"></p>
-      <div id="pm-socials" class="social-list"></div>
-      <button class="btn-start" onclick="closeModal('partner-modal')">Retour</button>
-    </div>
-  </div>
-
-  <!-- DON -->
-  <div class="modal" id="donate-modal" onclick="closeOnBackdrop(event, 'donate-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>🐧 Soutenir Jootay</h3><button class="close-x" onclick="closeModal('donate-modal')">✕</button></div>
-      <p style="font-size:.9rem;color:var(--muted);line-height:1.4">Jootay est gratuit et sans publicité.</p>
-      <button class="btn-start" onclick="closeModal('donate-modal')">Merci !</button>
-    </div>
-  </div>
-</div>
-
-<script>
-const SUPABASE_URL = 'https://glqdhvrlkarrvfqfwvav.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_NJz6QSsT-0j_JkJZEOr9jA_K4MiO2v2';
-const
+async function syncProfileToDB() {
+  const payload = {
+    id: clientId,
+    name: state.profile.name || 'Anonyme',
+    city: state.profile.city || 'Dakar',
+    bio: state.profile.bio || '',
+    instagram: state.profile.instagram || '',
+    tiktok: state.profile.tiktok || '',
+    twitter: state.profile.twitter || '',
+    whatsapp: state.profile.whatsapp || '',
+    avatar_url: state.profile.avatar_url || ''
+  };
+  const { error } = await sb.from('profiles').upsert(payload, { onConflict: 'id' });
+  if (error) {
+    // Repli si certaines colonnes n'existent pas encore dans profiles
+    await sb.from('profiles').upsert(
+      { id: clientId, name: payload.name, city: payload.city },
+      { onConflict: 'id' }
+    );
+  }
+}
