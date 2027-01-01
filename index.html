@@ -23,7 +23,6 @@ body.light{
 body{background:var(--bg);color:var(--text);display:flex;justify-content:center;height:100dvh;overflow:hidden;transition:background .2s,color .2s}
 .app{width:100%;max-width:540px;display:flex;flex-direction:column;background:var(--surface);height:100dvh;position:relative;border-left:1px solid var(--border);border-right:1px solid var(--border)}
 
-/* Splash JOOTAY */
 #splash{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at center,#1d294a 0%,#080b16 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .35s ease,visibility .35s ease}
 #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
 .splash-logo{font-size:3rem;font-weight:950;letter-spacing:3px;background:linear-gradient(135deg,var(--primary),var(--primary-2),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:pulseLogo 1.1s ease-in-out infinite alternate}
@@ -39,13 +38,13 @@ header{padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--bord
 .app.in-chat .header-actions .chat-hide{display:none}
 .nav-pill{background:var(--card);color:var(--text);border:1px solid var(--border);padding:6px 8px;border-radius:99px;font-size:.71rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap}
 .nav-pill.install-pill{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--primary-ink);border:none}
-.nav-pill:active{transform:scale(.96)}
 .nav-pill.icon-only{width:30px;height:30px;padding:0;justify-content:center}
 
 #partner-bar{display:none;padding:9px 10px;background:var(--card);border-bottom:1px solid var(--border);justify-content:space-between;align-items:center;gap:6px;position:relative;z-index:25}
 .btn-back-home{background:var(--bg);color:var(--text);border:1px solid var(--border);padding:7px 9px;border-radius:10px;font-size:.75rem;font-weight:800;cursor:pointer;flex-shrink:0}
 .p-info{display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;min-width:0}
-.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;flex-shrink:0;color:#111}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;flex-shrink:0;color:#111;overflow:hidden;background-size:cover;background-position:center}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .p-name{font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p-sub{font-size:.7rem;color:var(--primary)}
 .p-btns{display:flex;gap:4px;flex-shrink:0}
@@ -57,12 +56,9 @@ body:not(.light) .btn-view{color:#7dd3fc}
 .btn-rep{background:rgba(239,68,68,.16);color:#dc2626;border:1px solid rgba(239,68,68,.35)}
 body:not(.light) .btn-rep{color:#fca5a5}
 
-/* Accueil avec fond image + voile de lisibilité */
 #home-view{
   flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between;gap:12px;
-  position:relative;z-index:10;
-  background-color:var(--bg);
-  background-size:cover;background-position:center;background-repeat:no-repeat;
+  position:relative;z-index:10;background-color:var(--bg);background-size:cover;background-position:center;background-repeat:no-repeat;
 }
 #home-view::before{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
@@ -85,7 +81,7 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
 .topic-chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{background:var(--bg);border:1px solid var(--border);color:var(--muted);padding:6px 10px;border-radius:99px;font-size:.76rem;font-weight:700;cursor:pointer}
 .chip.active{border-color:var(--primary);color:var(--primary);background:rgba(245,158,11,.14)}
-.btn-start{width:100%;padding:13px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--primary-ink);font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(245,158,11,.22)}
+.btn-start{width:100%;padding:13px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--primary-ink);font-size:1rem;font-weight:900;cursor:pointer}
 .home-footer-btns{display:flex;flex-direction:column;gap:8px}
 .wave-btn{width:100%;background:rgba(21,31,54,.88);border:1px solid rgba(251,113,133,.45);color:var(--text);padding:11px 14px;border-radius:14px;font-size:.83rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 body.light .wave-btn{background:rgba(255,255,255,.9)}
@@ -100,7 +96,6 @@ body.light #messages{background:rgba(255,255,255,.35)}
 .bubble.sticker-bubble{background:transparent!important;border:none!important;padding:4px!important;max-width:170px}
 .sender-tag{font-size:.7rem;font-weight:700;color:var(--secondary);margin-bottom:3px}
 .sys-msg{align-self:center;font-size:.76rem;color:var(--text);background:rgba(15,23,42,.72);padding:6px 12px;border-radius:99px;text-align:center}
-body.light .sys-msg{background:rgba(255,255,255,.85);color:var(--text)}
 .bubble video{width:100%;max-height:240px;border-radius:12px;margin-top:6px;background:#000}
 .bubble audio{width:100%;max-width:250px;height:36px;margin-top:6px;display:block}
 .bubble img.chat-img{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:6px;display:block;cursor:pointer}
@@ -108,20 +103,10 @@ body.light .sys-msg{background:rgba(255,255,255,.85);color:var(--text)}
 .sticker-emoji{font-size:4.2rem;line-height:1.05;display:block;text-align:center}
 .bubble a.map-link{display:inline-block;margin-top:6px;font-size:.82rem;font-weight:700;color:inherit;text-decoration:underline}
 
-/* Vue unique */
 .view-once-box{margin-top:6px;padding:10px 12px;border-radius:14px;background:rgba(8,11,22,.45);border:1px dashed rgba(255,255,255,.35);display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
 .view-once-box.opened{opacity:.65;cursor:default;border-style:solid}
 .view-once-badge{font-size:.78rem;font-weight:800;display:flex;align-items:center;gap:6px}
 
-.quiz-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;margin-top:6px;display:flex;flex-direction:column;gap:6px}
-.quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--secondary);font-weight:700}
-.quiz-q{font-weight:800;font-size:.9rem;color:var(--text)}
-.quiz-opt{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 10px;text-align:left;font-size:.84rem;cursor:pointer;font-weight:600}
-.quiz-opt.picked{border-color:#10b981;background:rgba(16,185,129,.18)}
-.quiz-opt.wrong{border-color:var(--danger);background:rgba(239,68,68,.18)}
-.quiz-next{background:rgba(56,189,248,.18);color:var(--secondary);border:1px solid rgba(56,189,248,.4);border-radius:10px;padding:7px 10px;font-size:.8rem;font-weight:800;cursor:pointer;margin-top:4px}
-
-/* Tiroir outils repliable */
 #tools-drawer{display:none;padding:8px 6px;background:var(--card);border-top:1px solid var(--border);gap:4px;justify-content:space-around;align-items:center;flex-wrap:wrap}
 #tools-drawer.open{display:flex}
 .tool-item{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--text);font-size:.63rem;font-weight:700;cursor:pointer;min-width:44px}
@@ -136,8 +121,14 @@ body.light .sys-msg{background:rgba(255,255,255,.85);color:var(--text)}
 .btn-icon{width:36px;height:36px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:.95rem;cursor:pointer;flex-shrink:0}
 #btn-send{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--primary-ink);font-weight:900}
 
+.avatar-picker{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--border);padding:10px 12px;border-radius:14px}
+.avatar-preview{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem;color:#111;overflow:hidden;flex-shrink:0}
+.avatar-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.pm-avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.5rem;color:#111;overflow:hidden;align-self:center}
+.pm-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
 .theme-swatches{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:6px 0}
-.swatch{width:38px;height:38px;border-radius:50%;border:2px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.swatch{width:38px;height:38px;border-radius:50%;border:2px solid var(--border);cursor:pointer}
 .swatch.active{border-color:var(--text);transform:scale(1.1)}
 .bg-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .bg-preset{padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.78rem;font-weight:700;cursor:pointer}
@@ -152,15 +143,9 @@ body.light .sys-msg{background:rgba(255,255,255,.85);color:var(--text)}
 .empty-state{text-align:center;color:var(--muted);font-size:.86rem;padding:14px 6px}
 .id-chip{font-size:.75rem;color:var(--primary);background:var(--bg);padding:8px 10px;border-radius:10px;border:1px solid var(--border);word-break:break-all}
 .social-list{display:flex;flex-direction:column;gap:6px;font-size:.86rem}
-.sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.sticker-btn{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:74px;color:var(--text)}
-.sticker-btn span{font-size:2rem;line-height:1}
-.sticker-btn small{font-size:.66rem;color:var(--muted);margin-top:4px}
-.sticker-btn img{width:56px;height:56px;object-fit:contain;border-radius:8px}
 .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);padding:10px 12px;border-radius:12px;border:1px solid var(--border);font-size:.84rem}
 .reason-btn{width:100%;text-align:left;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:11px 12px;border-radius:12px;font-weight:700;cursor:pointer}
 .reason-btn.active{border-color:var(--danger);background:rgba(239,68,68,.18);color:var(--danger)}
-.rules-list{display:flex;flex-direction:column;gap:8px;font-size:.86rem;line-height:1.45}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes pulseLogo{0%{transform:scale(.96)}100%{transform:scale(1.06)}}
 </style>
@@ -178,14 +163,13 @@ body.light .sys-msg{background:rgba(255,255,255,.85);color:var(--text)}
       <div class="online-pill"><span class="dot"></span> <span id="online-count">1</span></div>
     </div>
     <div class="header-actions">
-      <button type="button" class="nav-pill icon-only" id="btn-mode" title="Mode jour / nuit" onclick="toggleDayNight()">☀️</button>
-      <button type="button" class="nav-pill icon-only" title="Couleurs du thème" onclick="openModal('theme-modal')">🎨</button>
-      <button type="button" class="nav-pill install-pill chat-hide" id="btn-install" onclick="triggerInstall()">📲</button>
+      <button type="button" class="nav-pill icon-only" id="btn-mode" onclick="toggleDayNight()">☀️</button>
+      <button type="button" class="nav-pill icon-only" onclick="openModal('theme-modal')">🎨</button>
+      <button type="button" class="nav-pill install-pill chat-hide" onclick="triggerInstall()">📲</button>
       <button type="button" class="nav-pill chat-hide" onclick="openModal('groups-modal')">💬 Groupes</button>
       <button type="button" class="nav-pill chat-hide" onclick="openModal('history-modal')">🕒 Passés</button>
       <button type="button" class="nav-pill chat-hide" onclick="openModal('friends-modal')">👥 Amis (<span id="friends-count">0</span>)</button>
-      <button type="button" class="nav-pill chat-hide" onclick="openModal('add-friend-modal')">➕</button>
-      <button type="button" class="nav-pill icon-only" title="Mon Profil" onclick="openModal('profile-modal')">👤</button>
+      <button type="button" class="nav-pill icon-only" onclick="openModal('profile-modal')">👤</button>
     </div>
   </header>
 
@@ -230,8 +214,6 @@ body.light .sys-msg{background:rgba(255,255,255,.85);color:var(--text)}
           <option value="Saint-Louis">Saint-Louis</option>
           <option value="Touba">Touba</option>
           <option value="Ziguinchor">Ziguinchor</option>
-          <option value="Kaolack">Kaolack</option>
-          <option value="Mbour">Mbour</option>
           <option value="Diaspora">Diaspora</option>
         </select>
       </div>
@@ -243,92 +225,48 @@ body.light .sys-msg{background:rgba(255,255,255,.85);color:var(--text)}
         <label>🎯 Centres d'intérêt</label>
         <input type="text" id="filter-interests" placeholder="Ex: startup, bourses, e-commerce..." />
       </div>
-      <button type="button" class="btn-start" id="btn-start" onclick="startMatchmaking()">🚀 Lancer la discussion</button>
+      <button type="button" class="btn-start" onclick="startMatchmaking()">🚀 Lancer la discussion</button>
     </div>
 
     <div class="home-footer-btns">
-      <button type="button" class="wave-btn" onclick="openModal('donate-modal')">
-        <span>🐧 Soutenir Jootay (Wave)</span>
-        <span>→</span>
-      </button>
-      <button type="button" class="privacy-link" onclick="openModal('privacy-modal')">
-        🔒 Règles de confidentialité, sécurité &amp; signalement
-      </button>
+      <button type="button" class="wave-btn" onclick="openModal('donate-modal')"><span>🐧 Soutenir Jootay (Wave)</span><span>→</span></button>
+      <button type="button" class="privacy-link" onclick="openModal('privacy-modal')">🔒 Règles de confidentialité, sécurité &amp; signalement</button>
     </div>
   </div>
 
   <div id="chat-view">
     <div id="messages"></div>
-
-    <!-- Tiroir d'outils repliable -->
     <div id="tools-drawer">
       <button type="button" class="tool-item" onclick="toggleToolsDrawer();sendIcebreaker()"><span>💡</span>Idée</button>
       <button type="button" class="tool-item" id="btn-voice" onclick="toggleVoiceRecording()"><span id="voice-icon">🎤</span>Vocal</button>
-      <button type="button" class="tool-item" id="btn-view-once" onclick="toggleViewOnceMode()"><span id="vo-icon">1️⃣</span>Vue 1x</button>
+      <button type="button" class="tool-item" id="btn-view-once" onclick="toggleViewOnceMode()"><span>1️⃣</span>Vue 1x</button>
       <button type="button" class="tool-item" onclick="toggleToolsDrawer();openModal('wallpaper-modal')"><span>🖼️</span>Fond</button>
       <button type="button" class="tool-item" onclick="toggleToolsDrawer();openModal('stickers-modal')"><span>🎭</span>Stickers</button>
-      <button type="button" class="tool-item" onclick="toggleToolsDrawer();openModal('quiz-modal')"><span>🎯</span>Quiz</button>
       <button type="button" class="tool-item" onclick="toggleToolsDrawer();shareLocation()"><span>📍</span>Lieu</button>
       <button type="button" class="tool-item" onclick="toggleToolsDrawer();document.getElementById('media-input').click()"><span>📎</span>Média</button>
     </div>
-
     <div class="composer">
       <button type="button" class="btn-next" onclick="requestNextChat()">Suivant</button>
-      <button type="button" class="btn-toggle-tools" id="btn-tools-arrow" title="Outils" onclick="toggleToolsDrawer()">▲</button>
+      <button type="button" class="btn-toggle-tools" id="btn-tools-arrow" onclick="toggleToolsDrawer()">▲</button>
       <input type="file" id="media-input" accept="image/*,video/*" style="display:none" onchange="handleMediaUpload(event)" />
       <input type="text" id="msg-input" placeholder="Écrire un message..." onkeydown="if(event.key==='Enter')sendMessage()" />
       <button type="button" id="btn-send" class="btn-icon" onclick="sendMessage()">➤</button>
     </div>
   </div>
 
-  <!-- MODALE FOND DE CHAT -->
-  <div class="modal" id="wallpaper-modal" onclick="closeOnBackdrop(event, 'wallpaper-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>🖼️ Fond de chat</h3><button type="button" class="close-x" onclick="closeModal('wallpaper-modal')">✕</button></div>
-      <div class="row-sub">Choisis un fond rapide ou importe une photo depuis ton appareil :</div>
-      <div class="bg-presets">
-        <button type="button" class="bg-preset" onclick="setChatWallpaper('none')">Défaut</button>
-        <button type="button" class="bg-preset" onclick="setChatWallpaper('cyber')">Capuche 0/1</button>
-        <button type="button" class="bg-preset" onclick="setChatWallpaper('sunset')">Ambre</button>
-      </div>
-      <div class="field">
-        <label>Importer une image de fond (stockage local)</label>
-        <input type="file" id="wallpaper-file" accept="image/*" onchange="handleWallpaperUpload(event)" />
-      </div>
-      <button type="button" class="btn-start" onclick="closeModal('wallpaper-modal')">Fermer</button>
-    </div>
-  </div>
-
-  <!-- MODALE COULEURS THÈME -->
-  <div class="modal" id="theme-modal" onclick="closeOnBackdrop(event, 'theme-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>🎨 Couleurs du thème</h3><button type="button" class="close-x" onclick="closeModal('theme-modal')">✕</button></div>
-      <div class="row-sub">Choisis ta couleur principale :</div>
-      <div class="theme-swatches" id="theme-swatches"></div>
-      <button type="button" class="btn-start" onclick="closeModal('theme-modal')">Fermer</button>
-    </div>
-  </div>
-
-  <!-- MODALE CONFIDENTIALITÉ & SÉCURITÉ -->
-  <div class="modal" id="privacy-modal" onclick="closeOnBackdrop(event, 'privacy-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>🔒 Confidentialité &amp; Règles</h3><button type="button" class="close-x" onclick="closeModal('privacy-modal')">✕</button></div>
-      <div class="rules-list">
-        <div class="row-item"><div><strong>Anonymat par défaut</strong><div class="row-sub">Aucun numéro de téléphone ni email n'est exigé. Seul un ID anonyme est stocké sur ton appareil.</div></div></div>
-        <div class="row-item"><div><strong>Auto-purge 48 heures</strong><div class="row-sub">Les messages et groupes créés sont automatiquement expirés après 48h.</div></div></div>
-        <div class="row-item"><div><strong>Vue unique (1x)</strong><div class="row-sub">Les médias envoyés en vue unique se verrouillent après ouverture et sont supprimés du cache local.</div></div></div>
-        <div class="row-item"><div><strong>Stockage local (Éco BDD)</strong><div class="row-sub">Quand l'option est active, tes vocaux, fonds, médias et stickers restent sur ton appareil.</div></div></div>
-        <div class="row-item"><div><strong>Signalement rapide</strong><div class="row-sub">En discussion, clique sur 🚩 pour signaler un comportement avec le motif exact.</div></div></div>
-      </div>
-      <button type="button" class="btn-start" onclick="closeModal('privacy-modal')">J'ai compris</button>
-    </div>
-  </div>
-
-  <!-- PROFIL -->
+  <!-- MODALE PROFIL + PHOTO PUBLIQUE -->
   <div class="modal" id="profile-modal" onclick="closeOnBackdrop(event, 'profile-modal')">
     <div class="modal-box">
       <div class="modal-top"><h3>👤 Mon Profil</h3><button type="button" class="close-x" onclick="closeModal('profile-modal')">✕</button></div>
       <div class="id-chip">Mon ID Jootay : <strong id="my-cid-label"></strong></div>
+      <div class="avatar-picker">
+        <div class="avatar-preview" id="my-avatar-preview">?</div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:.82rem;font-weight:700">Photo de profil (visible par tous)</div>
+          <input type="file" id="avatar-file" accept="image/*" onchange="handleAvatarUpload(event)" />
+          <button type="button" class="btn-mini btn-rep" onclick="clearAvatar()">Retirer la photo</button>
+        </div>
+      </div>
       <div class="toggle-row">
         <div><strong>Éco base de données (Stockage local)</strong><div class="row-sub">Garde vocaux, médias &amp; stickers perso sur l'appareil</div></div>
         <input type="checkbox" id="local-first-toggle" checked onchange="toggleLocalFirst(this.checked)" />
@@ -341,85 +279,55 @@ body.light .sys-msg{background:rgba(255,255,255,.85);color:var(--text)}
       <div class="field"><label>X (Twitter)</label><input type="text" id="my-x" placeholder="@pseudo" /></div>
       <div class="field"><label>WhatsApp</label><input type="text" id="my-wa" placeholder="+221 77..." /></div>
       <button type="button" class="btn-start" onclick="saveProfile()">Enregistrer le profil</button>
-      <button type="button" class="btn-mini btn-view" style="padding:10px" onclick="openModal('privacy-modal')">🔒 Voir les règles de confidentialité</button>
-      <button type="button" class="btn-mini btn-rep" style="padding:10px" onclick="clearLocalCache()">Vider le cache local (48h / médias)</button>
     </div>
   </div>
 
-  <!-- SIGNALEMENT -->
+  <!-- MODALE FOND DE CHAT -->
+  <div class="modal" id="wallpaper-modal" onclick="closeOnBackdrop(event, 'wallpaper-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3>🖼️ Fond de chat</h3><button type="button" class="close-x" onclick="closeModal('wallpaper-modal')">✕</button></div>
+      <div class="bg-presets">
+        <button type="button" class="bg-preset" onclick="setChatWallpaper('none')">Défaut</button>
+        <button type="button" class="bg-preset" onclick="setChatWallpaper('cyber')">Capuche 0/1</button>
+        <button type="button" class="bg-preset" onclick="setChatWallpaper('sunset')">Ambre</button>
+      </div>
+      <div class="field"><label>Importer une image de fond</label><input type="file" accept="image/*" onchange="handleWallpaperUpload(event)" /></div>
+    </div>
+  </div>
+
+  <div class="modal" id="theme-modal" onclick="closeOnBackdrop(event, 'theme-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3>🎨 Couleurs du thème</h3><button type="button" class="close-x" onclick="closeModal('theme-modal')">✕</button></div>
+      <div class="theme-swatches" id="theme-swatches"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="partner-modal" onclick="closeOnBackdrop(event, 'partner-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3 id="pm-name">Profil</h3><button type="button" class="close-x" onclick="closeModal('partner-modal')">✕</button></div>
+      <div class="pm-avatar" id="pm-avatar">?</div>
+      <div id="pm-city" class="row-sub" style="text-align:center"></div>
+      <p id="pm-bio" style="font-size:.9rem;line-height:1.4"></p>
+      <div id="pm-socials" class="social-list"></div>
+    </div>
+  </div>
+
   <div class="modal" id="report-modal" onclick="closeOnBackdrop(event, 'report-modal')">
     <div class="modal-box">
       <div class="modal-top"><h3>🚩 Signaler</h3><button type="button" class="close-x" onclick="closeModal('report-modal')">✕</button></div>
-      <div class="row-sub">Choisis la raison du signalement :</div>
       <div id="report-reasons" style="display:flex;flex-direction:column;gap:6px"></div>
       <textarea id="report-details" rows="2" placeholder="Précision optionnelle..."></textarea>
       <button type="button" class="btn-mini btn-rep" style="padding:12px" onclick="submitReport()">Envoyer le signalement</button>
     </div>
   </div>
 
-  <!-- STICKERS -->
-  <div class="modal" id="stickers-modal" onclick="closeOnBackdrop(event, 'stickers-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>🎭 Stickers</h3><button type="button" class="close-x" onclick="closeModal('stickers-modal')">✕</button></div>
-      <div class="row-sub">Télécharge un pack en local (SVG) ou ajoute tes propres images.</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="btn-mini btn-view" onclick="downloadStickerPack('Jootay')">⬇️ Pack Jootay</button>
-        <button type="button" class="btn-mini btn-view" onclick="downloadStickerPack('Business')">⬇️ Pack Business</button>
-      </div>
-      <div id="default-stickers" class="sticker-grid"></div>
-      <div class="field"><label>Importer un sticker depuis mon stockage local</label><input type="file" id="sticker-file" accept="image/*" onchange="saveLocalSticker(event)" /></div>
-      <div id="custom-stickers" class="sticker-grid"></div>
-    </div>
-  </div>
-
-  <!-- AJOUTER UN AMI -->
-  <div class="modal" id="add-friend-modal" onclick="closeOnBackdrop(event, 'add-friend-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>➕ Ajouter un ami</h3><button type="button" class="close-x" onclick="closeModal('add-friend-modal')">✕</button></div>
-      <div class="field"><label>ID Jootay (ex: u_1a2b3c4d) ou Pseudo exact</label><input type="text" id="friend-query" placeholder="Colle l'ID ou le pseudo..." /></div>
-      <button type="button" class="btn-start" onclick="addFriendByQuery()">Ajouter à mes amis</button>
-      <div id="add-friend-status" class="row-sub"></div>
-    </div>
-  </div>
-
-  <!-- GROUPES -->
   <div class="modal" id="groups-modal" onclick="closeOnBackdrop(event, 'groups-modal')">
     <div class="modal-box">
       <div class="modal-top"><h3>💬 Salons &amp; Groupes</h3><button type="button" class="close-x" onclick="closeModal('groups-modal')">✕</button></div>
-      <div class="card" style="padding:12px;gap:8px">
-        <div class="field"><label>Créer un groupe (48h)</label><input type="text" id="new-group-name" placeholder="Nom du groupe..." /></div>
-        <input type="text" id="new-group-topic" placeholder="Thème (optionnel)" />
-        <button type="button" class="btn-mini btn-add" onclick="createCustomGroup()">+ Créer le groupe</button>
-      </div>
       <div id="groups-list"></div>
     </div>
   </div>
 
-  <!-- QUIZ -->
-  <div class="modal" id="quiz-modal" onclick="closeOnBackdrop(event, 'quiz-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>🎯 Quiz Infini</h3><button type="button" class="close-x" onclick="closeModal('quiz-modal')">✕</button></div>
-      <div class="row-sub" id="quiz-score-banner">Score : 0 / 0 • Source : Open Trivia DB + local</div>
-      <div class="field">
-        <label>Catégorie</label>
-        <select id="quiz-category" onchange="loadNextInfiniteQuiz()">
-          <option value="any">Toutes catégories</option>
-          <option value="9">Culture générale</option>
-          <option value="18">Informatique &amp; Tech</option>
-          <option value="21">Sport</option>
-          <option value="22">Géographie</option>
-          <option value="23">Histoire</option>
-        </select>
-      </div>
-      <div id="quiz-preview" class="quiz-card">Chargement...</div>
-      <div style="display:flex;gap:8px">
-        <button type="button" class="btn-mini btn-view" style="flex:1" onclick="loadNextInfiniteQuiz()">🔄 Autre question</button>
-        <button type="button" class="btn-start" style="flex:1;padding:10px" onclick="sendActiveQuizToChat()">Envoyer au chat</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- AMIS -->
   <div class="modal" id="friends-modal" onclick="closeOnBackdrop(event, 'friends-modal')">
     <div class="modal-box">
       <div class="modal-top"><h3>👥 Mes Amis</h3><button type="button" class="close-x" onclick="closeModal('friends-modal')">✕</button></div>
@@ -427,41 +335,32 @@ body.light .sys-msg{background:rgba(255,255,255,.85);color:var(--text)}
     </div>
   </div>
 
-  <!-- PASSÉS -->
   <div class="modal" id="history-modal" onclick="closeOnBackdrop(event, 'history-modal')">
     <div class="modal-box">
-      <div class="modal-top"><h3>🕒 Discussions passées</h3><button type="button" class="close-x" onclick="closeModal('history-modal')">✕</button></div>
+      <div class="modal-top"><h3>🕒 Passés</h3><button type="button" class="close-x" onclick="closeModal('history-modal')">✕</button></div>
       <div id="history-list"></div>
     </div>
   </div>
 
-  <!-- PROFIL PARTENAIRE -->
-  <div class="modal" id="partner-modal" onclick="closeOnBackdrop(event, 'partner-modal')">
+  <div class="modal" id="privacy-modal" onclick="closeOnBackdrop(event, 'privacy-modal')">
     <div class="modal-box">
-      <div class="modal-top"><h3 id="pm-name">Profil</h3><button type="button" class="close-x" onclick="closeModal('partner-modal')">✕</button></div>
-      <div id="pm-city" class="row-sub"></div>
-      <p id="pm-bio" style="font-size:.9rem;line-height:1.4"></p>
-      <div id="pm-socials" class="social-list"></div>
-      <button type="button" class="btn-start" onclick="closeModal('partner-modal')">Retour</button>
+      <div class="modal-top"><h3>🔒 Confidentialité</h3><button type="button" class="close-x" onclick="closeModal('privacy-modal')">✕</button></div>
+      <div class="row-item"><div><strong>Anonymat</strong><div class="row-sub">Aucun email ni téléphone requis.</div></div></div>
+      <div class="row-item"><div><strong>Vue unique (1x)</strong><div class="row-sub">Verrouillée après ouverture et purgée du cache local.</div></div></div>
     </div>
   </div>
 
-  <!-- DON -->
   <div class="modal" id="donate-modal" onclick="closeOnBackdrop(event, 'donate-modal')">
     <div class="modal-box">
       <div class="modal-top"><h3>🐧 Soutenir Jootay</h3><button type="button" class="close-x" onclick="closeModal('donate-modal')">✕</button></div>
-      <p style="font-size:.9rem;color:var(--muted);line-height:1.4">Jootay est gratuit et sans publicité.</p>
-      <button type="button" class="btn-start" onclick="closeModal('donate-modal')">Merci !</button>
+      <p class="row-sub">Jootay est gratuit et sans publicité.</p>
     </div>
   </div>
 
-  <!-- VISIONNEUSE VUE UNIQUE -->
   <div class="modal" id="view-once-modal" onclick="closeOnBackdrop(event, 'view-once-modal')">
     <div class="modal-box">
       <div class="modal-top"><h3>1️⃣ Vue unique</h3><button type="button" class="close-x" onclick="closeModal('view-once-modal')">✕</button></div>
-      <div id="view-once-body" style="display:flex;flex-direction:column;gap:8px"></div>
-      <div class="row-sub">Ce média a été consommé et verrouillé.</div>
-      <button type="button" class="btn-start" onclick="closeModal('view-once-modal')">Fermer</button>
+      <div id="view-once-body"></div>
     </div>
   </div>
 </div>
@@ -472,41 +371,13 @@ const SUPABASE_ANON_KEY = 'sb_publishable_NJz6QSsT-0j_JkJZEOr9jA_K4MiO2v2';
 const VIDEO_BUCKET = 'jootay-videos';
 const RETENTION_MS = 48 * 60 * 60 * 1000;
 
-/* Fond d'accueil inspiré de la photo capuche violette / code binaire */
 const HOME_BG_DATA_URL = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1066">
-  <defs>
-    <radialGradient id="glow" cx="50%" cy="35%" r="55%">
-      <stop offset="0%" stop-color="#9333ea" stop-opacity="0.45"/>
-      <stop offset="60%" stop-color="#1e1b4b" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#05070e" stop-opacity="1"/>
-    </radialGradient>
-    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#c084fc"/>
-      <stop offset="55%" stop-color="#7e22ce"/>
-      <stop offset="100%" stop-color="#3b0764"/>
-    </linearGradient>
-  </defs>
-  <rect width="600" height="1066" fill="#060913"/>
-  <rect width="600" height="1066" fill="url(#glow)"/>
-  <g fill="#60a5fa" fill-opacity="0.16" font-family="monospace" font-size="18">
-    <text x="18" y="42">0 1 1 0 1 0 1 1 1 0 1 1 0 1 0 1 1 1 0</text>
-    <text x="28" y="76">1 0 1 1 0 0 1 0 1 1 0 1 0 0 1 1 0 1 1</text>
-    <text x="12" y="110">0 1 0 1 1 1 0 1 0 1 1 0 1 1 0 1 0 0 1</text>
-    <text x="24" y="144">1 1 0 1 0 1 1 0 0 1 1 0 1 0 1 1 1 0 1</text>
-    <text x="16" y="178">0 1 1 0 1 0 1 1 0 1 0 1 1 0 1 0 1 1 0</text>
-  </g>
-  <path d="M300 130 C185 130 105 260 96 520 L84 820 L132 820 L146 610 C175 685 225 725 300 725 C375 725 425 685 454 610 L468 820 L516 820 L504 520 C495 260 415 130 300 130 Z" fill="url(#hood)" opacity="0.72"/>
+  <defs><radialGradient id="g" cx="50%" cy="35%" r="55%"><stop offset="0%" stop-color="#9333ea" stop-opacity="0.45"/><stop offset="100%" stop-color="#05070e" stop-opacity="1"/></radialGradient></defs>
+  <rect width="600" height="1066" fill="#060913"/><rect width="600" height="1066" fill="url(#g)"/>
+  <path d="M300 130 C185 130 105 260 96 520 L84 820 L132 820 L146 610 C175 685 225 725 300 725 C375 725 425 685 454 610 L468 820 L516 820 L504 520 C495 260 415 130 300 130 Z" fill="#7e22ce" opacity="0.65"/>
   <path d="M300 225 C225 225 178 330 176 500 C205 635 248 695 300 695 C352 695 395 635 424 500 C422 330 375 225 300 225 Z" fill="#070510"/>
-  <g fill="#d8b4fe" fill-opacity="0.55" font-family="monospace" font-size="14" text-anchor="middle">
-    <text x="300" y="455">101011001 0110101</text>
-    <text x="300" y="482">011101010 1101011</text>
-    <text x="300" y="509">110010111 0101100</text>
-    <text x="300" y="536">010111010 1011010</text>
-  </g>
-  <path d="M254 688 L238 1066 M346 688 L362 1066" stroke="#a855f7" stroke-width="7" opacity="0.55"/>
-</svg>
-`);
+</svg>`);
 
 const colorThemes = [
   { id: 'amber', name: 'Ambre', p: '#f59e0b', p2: '#f97316', ink: '#1c1102' },
@@ -515,480 +386,276 @@ const colorThemes = [
   { id: 'coral', name: 'Corail', p: '#fb7185', p2: '#e11d48', ink: '#fff1f2' },
   { id: 'violet', name: 'Violet', p: '#a78bfa', p2: '#7c3aed', ink: '#f5f3ff' }
 ];
-
-function applyThemeColor(id) {
-  const t = colorThemes.find(x => x.id === id) || colorThemes[0];
-  document.documentElement.style.setProperty('--primary', t.p);
-  document.documentElement.style.setProperty('--primary-2', t.p2);
-  document.documentElement.style.setProperty('--primary-ink', t.ink);
-  localStorage.setItem('jootay_accent', t.id);
-  renderThemeSwatches();
-}
-function renderThemeSwatches() {
-  const box = document.getElementById('theme-swatches'); if (!box) return;
-  const current = localStorage.getItem('jootay_accent') || 'amber';
-  box.innerHTML = colorThemes.map(t => `<button type="button" class="swatch ${current === t.id ? 'active' : ''}" title="${t.name}" style="background:linear-gradient(135deg,${t.p},${t.p2})" data-tid="${t.id}"></button>`).join('');
-  box.querySelectorAll('.swatch').forEach(btn => { btn.onclick = () => applyThemeColor(btn.dataset.tid); });
-}
-function toggleDayNight() {
-  const isLight = document.body.classList.toggle('light');
-  localStorage.setItem('jootay_light', isLight ? '1' : '0');
-  const b = document.getElementById('btn-mode'); if (b) b.textContent = isLight ? '🌙' : '☀️';
-}
-function toggleToolsDrawer() {
-  const drawer = document.getElementById('tools-drawer');
-  const arrow = document.getElementById('btn-tools-arrow');
-  if (!drawer) return;
-  const open = drawer.classList.toggle('open');
-  if (arrow) arrow.textContent = open ? '▼' : '▲';
-}
-
-(function setupManifest() {
-  const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512"><rect width="512" height="512" rx="112" fill="#080b16"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="112" font-family="system-ui,sans-serif" font-weight="900" fill="#f59e0b">JT</text></svg>`;
-  const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
-  const manifest = { name: 'Jootay en direct Sénégal et la Diaspora', short_name: 'Jootay', start_url: './', display: 'standalone', background_color: '#080b16', theme_color: '#080b16', icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }] };
-  const link = document.createElement('link'); link.rel = 'manifest';
-  link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
-  document.head.appendChild(link);
-})();
-
-let deferredInstallPrompt = null;
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
-async function triggerInstall() {
-  if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice.catch(() => {}); deferredInstallPrompt = null; }
-  else { alert('Sur Android : menu ⋮ → "Installer l’application". Sur iPhone : Partager → "Sur l’écran d’accueil".'); }
-}
-function hideSplash() { document.getElementById('splash')?.classList.add('hide'); }
-
-let sb = null;
-try { if (window.supabase && typeof window.supabase.createClient === 'function') { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } } catch {}
-
-function getOrCreateCid() { let id = localStorage.getItem('jootay_cid'); if (!id) { id = 'u_' + Math.random().toString(36).slice(2, 10); localStorage.setItem('jootay_cid', id); } return id; }
-const clientId = getOrCreateCid();
-
 const defaultRooms = [
   { id: 'group_entrepreneuriat', name: '🚀 Entrepreneuriat & Startups', topic: 'Pitch, financement, MVP' },
   { id: 'group_etudes', name: '🎓 Études, Bourses & Concours', topic: 'Master, examens, révisions' },
   { id: 'group_business', name: '💼 Business, Commerce & Freelance', topic: 'Vente, import-export, clients' },
-  { id: 'group_foot', name: '⚽ Foot & Lions', topic: 'Matchs, CAN' },
-  { id: 'group_music', name: '🎵 Musique & Mbalax', topic: 'Rap galsen' },
   { id: 'group_tech', name: '💻 Tech & Dev Sénégal', topic: 'Code, IA' },
   { id: 'group_diaspora', name: '🌍 Diaspora & Retour au pays', topic: 'Logement, démarches' }
 ];
 const topicChoices = ['Libre', 'Entrepreneuriat', 'Études', 'Business', 'Tech & IA', 'Sport', 'Culture'];
 const reportReasons = ['Harcèlement ou intimidation','Injures / Discours haineux','Arnaque / Spam / Liens frauduleux','Contenu sexuel ou choquant','Usurpation d’identité'];
-const defaultStickers = [{ label: 'Salut', emoji: '👋' }, { label: 'Lions', emoji: '🦁' }, { label: 'Cœur', emoji: '🧡' }, { label: 'Mdr', emoji: '😂' }, { label: 'Respect', emoji: '🫡' }, { label: 'Feu', emoji: '🔥' }, { label: 'Thiéb', emoji: '🍲' }, { label: 'Wave', emoji: '🐧' }];
-const fallbackQuizPool = [{ q: 'Quelle est la capitale économique du Sénégal ?', options: ['Dakar', 'Thiès', 'Saint-Louis', 'Kaolack'], answer: 'Dakar' }, { q: 'Que signifie MVP en entrepreneuriat ?', options: ['Minimum Viable Product', 'Most Valuable Partner', 'Market Value Plan', 'Mobile Video Platform'], answer: 'Minimum Viable Product' }, { q: 'Quel indicateur mesure la marge brute ?', options: ['CA - Coût des ventes', 'Dettes / Capitaux', 'Clics / Impressions', 'Stock / Jours'], answer: 'CA - Coût des ventes' }];
 const icebreakers = ['Nanga def ? Tu bosses ou tu étudies en ce moment ?','Quel est ton meilleur conseil business au Sénégal ?','Thiéboudienne ou Yassa ce soir ?'];
 
-function safeJson(key, fallback) { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch { return fallback; } }
+let sb = null;
+try { if (window.supabase?.createClient) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch {}
+const clientId = localStorage.getItem('jootay_cid') || (() => { const id = 'u_' + Math.random().toString(36).slice(2, 10); localStorage.setItem('jootay_cid', id); return id; })();
+function safeJson(k, f) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } }
+function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
 const state = {
-  profile: safeJson('jootay_profile', { name: 'Anonyme', city: 'Dakar', bio: '', instagram: '', tiktok: '', twitter: '', whatsapp: '' }),
-  history: safeJson('jootay_history', []),
+  profile: safeJson('jootay_profile', { name: 'Anonyme', city: 'Dakar', bio: '', instagram: '', tiktok: '', twitter: '', whatsapp: '', avatar_url: '' }),
   friends: safeJson('jootay_friends_local', []),
-  localStickers: safeJson('jootay_stickers_local', []),
+  history: safeJson('jootay_history', []),
   openedViewOnce: safeJson('jootay_opened_vo', []),
-  quizScore: safeJson('jootay_quiz_score', { correct: 0, total: 0 }),
   selectedTopic: 'Libre',
   selectedReportReason: reportReasons[0],
-  activeQuiz: null,
   viewOnceMode: false,
   localFirst: localStorage.getItem('jootay_local_first') !== '0',
-  roomId: null, partner: null, mode: 'random',
-  msgChannel: null, queueChannel: null, presenceChannel: null,
-  recorder: null, audioChunks: [], pushedChatState: false
+  roomId: null, partner: null, mode: 'random', msgChannel: null, queueChannel: null, recorder: null, audioChunks: [], pushedChatState: false
 };
 
-function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-function decodeHtmlEntities(str) { const t = document.createElement('textarea'); t.innerHTML = str || ''; return t.value; }
-
-function applyHomeBackground() {
-  const hv = document.getElementById('home-view');
-  if (hv) hv.style.backgroundImage = `url("${HOME_BG_DATA_URL}")`;
-}
+function hideSplash() { document.getElementById('splash')?.classList.add('hide'); }
+function openModal(id) { document.getElementById(id)?.classList.add('open'); if (id === 'theme-modal') renderThemeSwatches(); if (id === 'groups-modal') renderGroups(); if (id === 'friends-modal') renderFriends(); if (id === 'history-modal') renderHistory(); if (id === 'profile-modal') renderMyAvatarPreview(); }
+function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
+function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+function toggleDayNight() { const l = document.body.classList.toggle('light'); localStorage.setItem('jootay_light', l ? '1' : '0'); document.getElementById('btn-mode').textContent = l ? '🌙' : '☀️'; }
+function applyThemeColor(id) { const t = colorThemes.find(x => x.id === id) || colorThemes[0]; document.documentElement.style.setProperty('--primary', t.p); document.documentElement.style.setProperty('--primary-2', t.p2); document.documentElement.style.setProperty('--primary-ink', t.ink); localStorage.setItem('jootay_accent', t.id); renderThemeSwatches(); }
+function renderThemeSwatches() { const b = document.getElementById('theme-swatches'); const c = localStorage.getItem('jootay_accent') || 'amber'; b.innerHTML = colorThemes.map(t => `<button type="button" class="swatch ${c === t.id ? 'active' : ''}" style="background:linear-gradient(135deg,${t.p},${t.p2})" onclick="applyThemeColor('${t.id}')"></button>`).join(''); }
+function triggerInstall() { alert('Utilise le menu de ton navigateur pour installer Jootay.'); }
+function toggleToolsDrawer() { const d = document.getElementById('tools-drawer'); const o = d.classList.toggle('open'); document.getElementById('btn-tools-arrow').textContent = o ? '▼' : '▲'; }
+function toggleViewOnceMode() { state.viewOnceMode = !state.viewOnceMode; document.getElementById('btn-view-once').classList.toggle('active-tool', state.viewOnceMode); addSysMsg(state.viewOnceMode ? 'Mode Vue unique (1x) activé.' : 'Mode Vue unique désactivé.'); }
 
 function setChatWallpaper(modeOrUrl) {
   const cv = document.getElementById('chat-view');
-  if (!cv) return;
-  if (modeOrUrl === 'none') {
-    cv.style.backgroundImage = 'none';
-    localStorage.setItem('jootay_chat_bg', JSON.stringify({ mode: 'none' }));
-  } else if (modeOrUrl === 'cyber') {
-    cv.style.backgroundImage = `url("${HOME_BG_DATA_URL}")`;
-    localStorage.setItem('jootay_chat_bg', JSON.stringify({ mode: 'cyber' }));
-  } else if (modeOrUrl === 'sunset') {
-    cv.style.backgroundImage = 'linear-gradient(160deg,rgba(245,158,11,.24),rgba(251,113,133,.22),rgba(15,23,42,.92))';
-    localStorage.setItem('jootay_chat_bg', JSON.stringify({ mode: 'sunset' }));
-  } else {
-    cv.style.backgroundImage = `url("${modeOrUrl}")`;
-  }
-}
-
-async function handleWallpaperUpload(e) {
-  const file = e.target.files?.[0]; e.target.value = ''; if (!file) return;
-  const id = 'wp_' + Math.random().toString(36).slice(2, 10);
-  const ref = await saveLocalMedia(id, file, file.type);
-  localStorage.setItem('jootay_chat_bg', JSON.stringify({ mode: 'custom', ref }));
-  const url = ref.startsWith('local:') ? await getLocalMediaUrl(ref) : ref;
-  if (url) setChatWallpaper(url);
+  if (modeOrUrl === 'none') { cv.style.backgroundImage = 'none'; localStorage.removeItem('jootay_chat_bg'); }
+  else if (modeOrUrl === 'cyber') { cv.style.backgroundImage = `url("${HOME_BG_DATA_URL}")`; localStorage.setItem('jootay_chat_bg', JSON.stringify({ mode: 'cyber' })); }
+  else if (modeOrUrl === 'sunset') { cv.style.backgroundImage = 'linear-gradient(160deg,rgba(245,158,11,.24),rgba(251,113,133,.22),rgba(15,23,42,.92))'; localStorage.setItem('jootay_chat_bg', JSON.stringify({ mode: 'sunset' })); }
+  else { cv.style.backgroundImage = `url("${modeOrUrl}")`; localStorage.setItem('jootay_chat_bg', JSON.stringify({ mode: 'custom', url: modeOrUrl })); }
   closeModal('wallpaper-modal');
 }
+function handleWallpaperUpload(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setChatWallpaper(r.result); r.readAsDataURL(f); }
 
-function toggleViewOnceMode() {
-  state.viewOnceMode = !state.viewOnceMode;
-  const btn = document.getElementById('btn-view-once');
-  if (btn) btn.classList.toggle('active-tool', state.viewOnceMode);
-  addSysMsg(state.viewOnceMode ? 'Mode Vue unique (1x) activé pour le prochain média.' : 'Mode Vue unique désactivé.');
+function renderMyAvatarPreview() {
+  const box = document.getElementById('my-avatar-preview');
+  if (state.profile.avatar_url) box.innerHTML = `<img src="${state.profile.avatar_url}" alt="avatar" />`;
+  else box.textContent = (state.profile.name || '?')[0].toUpperCase();
 }
+function compressAvatarToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const size = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = size; canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2, sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        resolve(canvas.toDataURL('image/jpeg', 0.78));
+      };
+      img.onerror = reject; img.src = reader.result;
+    };
+    reader.onerror = reject; reader.readAsDataURL(file);
+  });
+}
+async function handleAvatarUpload(e) {
+  const f = e.target.files?.[0]; e.target.value = ''; if (!f) return;
+  try {
+    const dataUrl = await compressAvatarToDataUrl(f);
+    if (sb) {
+      const path = `avatars/${clientId}_${Date.now()}.jpg`;
+      const blob = await (await fetch(dataUrl)).blob();
+      const { error } = await sb.storage.from(VIDEO_BUCKET).upload(path, blob, { contentType: 'image/jpeg', upsert: true });
+      if (!error) {
+        const { data } = sb.storage.from(VIDEO_BUCKET).getPublicUrl(path);
+        state.profile.avatar_url = data.publicUrl;
+        renderMyAvatarPreview();
+        return;
+      }
+    }
+    state.profile.avatar_url = dataUrl;
+    renderMyAvatarPreview();
+  } catch { alert('Impossible de charger cette photo.'); }
+}
+function clearAvatar() { state.profile.avatar_url = ''; renderMyAvatarPreview(); }
+function toggleLocalFirst(c) { state.localFirst = !!c; localStorage.setItem('jootay_local_first', c ? '1' : '0'); }
 
-function renderTopicChips() {
-  const box = document.getElementById('topic-chips'); if (!box) return;
-  box.innerHTML = topicChoices.map((t, i) => `<button type="button" class="chip ${state.selectedTopic === t ? 'active' : ''}" data-idx="${i}">${escapeHtml(t)}</button>`).join('');
-  box.querySelectorAll('.chip').forEach(btn => { btn.onclick = () => { state.selectedTopic = topicChoices[Number(btn.dataset.idx)] || 'Libre'; renderTopicChips(); }; });
-}
-function renderReportReasons() {
-  const box = document.getElementById('report-reasons'); if (!box) return;
-  box.innerHTML = reportReasons.map((r, i) => `<button type="button" class="reason-btn ${state.selectedReportReason === r ? 'active' : ''}" data-idx="${i}">${escapeHtml(r)}</button>`).join('');
-  box.querySelectorAll('.reason-btn').forEach(btn => { btn.onclick = () => { state.selectedReportReason = reportReasons[Number(btn.dataset.idx)] || reportReasons[0]; renderReportReasons(); }; });
-}
-function openReportModal() { renderReportReasons(); const d = document.getElementById('report-details'); if (d) d.value = ''; openModal('report-modal'); }
-
-function openModal(id) {
-  const el = document.getElementById(id); if (!el) return; el.classList.add('open');
-  if (id === 'friends-modal') { renderFriendsLocal(); syncFriendsAsync(); }
-  if (id === 'history-modal') renderHistory();
-  if (id === 'groups-modal') { renderGroupsList([]); syncGroupsAsync(); }
-  if (id === 'quiz-modal') loadNextInfiniteQuiz();
-  if (id === 'stickers-modal') renderStickersModal();
-  if (id === 'report-modal') renderReportReasons();
-  if (id === 'theme-modal') renderThemeSwatches();
-}
-function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
-function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
-
-function requestGoHome() {
-  if (state.roomId && !confirm('Retourner au menu d’accueil ?')) {
-    if (!state.pushedChatState) { history.pushState({ jootayChat: 1 }, ''); state.pushedChatState = true; }
-    return;
+async function saveProfile() {
+  state.profile = {
+    name: document.getElementById('my-name').value.trim() || 'Anonyme',
+    city: document.getElementById('my-city').value.trim() || 'Sénégal',
+    bio: document.getElementById('my-bio').value.trim() || '',
+    instagram: document.getElementById('my-ig').value.trim() || '',
+    tiktok: document.getElementById('my-tt').value.trim() || '',
+    twitter: document.getElementById('my-x').value.trim() || '',
+    whatsapp: document.getElementById('my-wa').value.trim() || '',
+    avatar_url: state.profile.avatar_url || ''
+  };
+  localStorage.setItem('jootay_profile', JSON.stringify(state.profile));
+  closeModal('profile-modal');
+  if (sb) {
+    await sb.from('profiles').upsert({
+      client_id: clientId, name: state.profile.name, city: state.profile.city, bio: state.profile.bio,
+      instagram: state.profile.instagram, tiktok: state.profile.tiktok, twitter: state.profile.twitter,
+      whatsapp: state.profile.whatsapp, avatar_url: state.profile.avatar_url, updated_at: new Date().toISOString()
+    }, { onConflict: 'client_id' }).catch(() => {});
   }
-  goHome();
 }
+
+function setPartnerBarAvatar(name, avatarUrl) {
+  const el = document.getElementById('p-init');
+  if (avatarUrl) el.innerHTML = `<img src="${avatarUrl}" alt="avatar" />`;
+  else el.textContent = (name || '?')[0].toUpperCase();
+}
+function openPartnerProfile() {
+  if (!state.partner) return;
+  const p = state.partner;
+  document.getElementById('pm-name').textContent = p.name;
+  const av = document.getElementById('pm-avatar');
+  if (p.avatar_url) av.innerHTML = `<img src="${p.avatar_url}" alt="avatar" />`;
+  else av.textContent = (p.name || '?')[0].toUpperCase();
+  document.getElementById('pm-city').textContent = p.city || '';
+  document.getElementById('pm-bio').textContent = p.bio || 'Aucune bio.';
+  const lines = [];
+  if (p.instagram) lines.push(`Instagram : ${escapeHtml(p.instagram)}`);
+  if (p.tiktok) lines.push(`TikTok : ${escapeHtml(p.tiktok)}`);
+  if (p.twitter) lines.push(`X : ${escapeHtml(p.twitter)}`);
+  if (p.whatsapp) lines.push(`WhatsApp : ${escapeHtml(p.whatsapp)}`);
+  document.getElementById('pm-socials').innerHTML = lines.length ? lines.map(l => `<div class="row-item">${l}</div>`).join('') : '<div class="row-sub">Aucun réseau renseigné.</div>';
+  openModal('partner-modal');
+}
+
+function requestGoHome() { if (state.roomId && !confirm('Retourner au menu d’accueil ?')) return; goHome(); }
 function requestNextChat() { if (state.roomId && !confirm('Passer au partenaire suivant ?')) return; startMatchmaking(); }
-
-window.addEventListener('popstate', () => {
-  const openModals = document.querySelectorAll('.modal.open');
-  if (openModals.length) { openModals.forEach(m => m.classList.remove('open')); return; }
-  if (state.roomId) { state.pushedChatState = false; goHome(); }
-});
-
 function goHome() {
-  stopVoiceIfRecording(); leaveQueue(); cleanupRoomChannel();
+  if (state.msgChannel && sb) { try { sb.removeChannel(state.msgChannel); } catch {} state.msgChannel = null; }
   state.roomId = null; state.partner = null; state.pushedChatState = false; state.viewOnceMode = false;
   document.getElementById('btn-view-once')?.classList.remove('active-tool');
-  document.getElementById('tools-drawer')?.classList.remove('open');
-  const arrow = document.getElementById('btn-tools-arrow'); if (arrow) arrow.textContent = '▲';
   document.getElementById('app-root')?.classList.remove('in-chat');
-  const cv = document.getElementById('chat-view'); if (cv) cv.style.display = 'none';
-  const pb = document.getElementById('partner-bar'); if (pb) pb.style.display = 'none';
-  const hv = document.getElementById('home-view'); if (hv) hv.style.display = 'flex';
+  document.getElementById('chat-view').style.display = 'none';
+  document.getElementById('partner-bar').style.display = 'none';
+  document.getElementById('home-view').style.display = 'flex';
 }
-
-function openChatView(title, subtitle, initial) {
+function openChatView(title, sub, avatarUrl) {
   document.getElementById('app-root')?.classList.add('in-chat');
   document.getElementById('home-view').style.display = 'none';
   document.getElementById('chat-view').style.display = 'flex';
   document.getElementById('partner-bar').style.display = 'flex';
   document.getElementById('p-name').textContent = title;
-  document.getElementById('p-sub').textContent = subtitle;
-  document.getElementById('p-init').textContent = initial;
+  document.getElementById('p-sub').textContent = sub;
+  setPartnerBarAvatar(title, avatarUrl);
   document.getElementById('messages').innerHTML = '';
   if (!state.pushedChatState) { history.pushState({ jootayChat: 1 }, ''); state.pushedChatState = true; }
 }
 
-function openMediaDB() {
-  return new Promise((resolve, reject) => {
-    if (!('indexedDB' in window)) return reject(new Error('No IDB'));
-    const req = indexedDB.open('jootay_media_db', 1);
-    req.onupgradeneeded = () => req.result.createObjectStore('media', { keyPath: 'id' });
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
+function addSysMsg(text) { const box = document.getElementById('messages'); const el = document.createElement('div'); el.className = 'sys-msg'; el.textContent = text; box.appendChild(el); box.scrollTop = box.scrollHeight; }
+async function renderMessageRow(row) {
+  const box = document.getElementById('messages'); if (!box) return;
+  const el = document.createElement('div');
+  el.className = `bubble ${row.sender_id === clientId ? 'me' : 'them'}`;
+  el.appendChild(document.createTextNode(row.content || ''));
+  if (row.view_once && row.media_url) {
+    const voId = row.vo_id || ('vo_' + Math.random().toString(36).slice(2, 8));
+    const opened = state.openedViewOnce.includes(voId);
+    const card = document.createElement('div');
+    card.className = 'view-once-box' + (opened ? ' opened' : '');
+    card.innerHTML = opened ? '<span class="view-once-badge">🔒 Vue unique ouverte</span>' : '<span class="view-once-badge">1️⃣ Vue unique</span><small>Appuyer</small>';
+    if (!opened) card.onclick = () => {
+      state.openedViewOnce.push(voId);
+      localStorage.setItem('jootay_opened_vo', JSON.stringify(state.openedViewOnce.slice(-100)));
+      card.classList.add('opened'); card.innerHTML = '<span class="view-once-badge">🔒 Vue unique ouverte</span>';
+      document.getElementById('view-once-body').innerHTML = row.kind === 'video' ? `<video src="${row.media_url}" controls autoplay playsinline style="width:100%;border-radius:12px"></video>` : `<img src="${row.media_url}" style="width:100%;border-radius:12px" />`;
+      openModal('view-once-modal');
+    };
+    el.appendChild(card);
+  } else if (row.media_url) {
+    if (row.kind === 'audio') { const a = document.createElement('audio'); a.src = row.media_url; a.controls = true; el.appendChild(a); }
+    else if (row.kind === 'video') { const v = document.createElement('video'); v.src = row.media_url; v.controls = true; el.appendChild(v); }
+    else { const img = document.createElement('img'); img.src = row.media_url; img.className = 'chat-img'; el.appendChild(img); }
+  }
+  box.appendChild(el); box.scrollTop = box.scrollHeight;
 }
-async function saveLocalMedia(id, blobOrFile, mimeType) {
-  try { const db = await openMediaDB(); db.transaction('media', 'readwrite').objectStore('media').put({ id, blob: blobOrFile, type: mimeType || blobOrFile.type, ts: Date.now() }); return 'local:' + id; }
-  catch { return URL.createObjectURL(blobOrFile); }
-}
-async function getLocalMediaUrl(ref) {
-  const id = ref.replace('local:', '');
-  try { const db = await openMediaDB(); return await new Promise(resolve => { const req = db.transaction('media', 'readonly').objectStore('media').get(id); req.onsuccess = () => resolve(req.result?.blob ? URL.createObjectURL(req.result.blob) : null); req.onerror = () => resolve(null); }); }
-  catch { return null; }
-}
-async function deleteLocalMedia(ref) {
-  if (!ref || !ref.startsWith('local:')) return;
-  const id = ref.replace('local:', '');
-  try { const db = await openMediaDB(); db.transaction('media', 'readwrite').objectStore('media').delete(id); } catch {}
-}
-
-function getLocalMessages(roomId) { const all = safeJson('jootay_msgs_local', {}); const cutoff = Date.now() - RETENTION_MS; return (all[roomId] || []).filter(m => (m.ts || Date.now()) >= cutoff); }
-function saveLocalMessage(roomId, row) { const all = safeJson('jootay_msgs_local', {}); const list = getLocalMessages(roomId); list.push({ ...row, ts: Date.now() }); all[roomId] = list.slice(-120); try { localStorage.setItem('jootay_msgs_local', JSON.stringify(all)); } catch {} }
-function toggleLocalFirst(checked) { state.localFirst = !!checked; localStorage.setItem('jootay_local_first', checked ? '1' : '0'); }
-function clearLocalCache() { localStorage.removeItem('jootay_msgs_local'); localStorage.removeItem('jootay_history'); localStorage.removeItem('jootay_opened_vo'); state.history = []; state.openedViewOnce = []; if ('indexedDB' in window) { try { indexedDB.deleteDatabase('jootay_media_db'); } catch {} } renderHistory(); alert('Cache local nettoyé.'); }
-
-async function saveProfile() {
-  state.profile = { name: document.getElementById('my-name').value.trim() || 'Anonyme', city: document.getElementById('my-city').value.trim() || 'Sénégal', bio: document.getElementById('my-bio').value.trim() || '', instagram: document.getElementById('my-ig').value.trim() || '', tiktok: document.getElementById('my-tt').value.trim() || '', twitter: document.getElementById('my-x').value.trim() || '', whatsapp: document.getElementById('my-wa').value.trim() || '' };
-  localStorage.setItem('jootay_profile', JSON.stringify(state.profile));
-  closeModal('profile-modal'); if (sb) { try { await upsertProfile(); } catch {} }
-}
-async function upsertProfile() {
-  if (!sb) return;
-  await sb.from('profiles').upsert({ client_id: clientId, name: state.profile.name || 'Anonyme', city: state.profile.city || 'Dakar', bio: state.profile.bio || '', instagram: state.profile.instagram || '', tiktok: state.profile.tiktok || '', twitter: state.profile.twitter || '', whatsapp: state.profile.whatsapp || '', updated_at: new Date().toISOString() }, { onConflict: 'client_id' });
-}
-function setupPresence() {
-  if (!sb) return;
-  try {
-    state.presenceChannel = sb.channel('jootay_online', { config: { presence: { key: clientId } } });
-    state.presenceChannel.on('presence', { event: 'sync' }, () => { const el = document.getElementById('online-count'); if (el) el.textContent = Object.keys(state.presenceChannel.presenceState()).length || 1; }).subscribe(async s => { if (s === 'SUBSCRIBED') await state.presenceChannel.track({ online: true }); });
-  } catch {}
-}
-
-function renderGroupsList(customGroups) {
-  const container = document.getElementById('groups-list'); if (!container) return;
-  const all = [...(customGroups || []).map(g => ({ id: g.id, name: '✨ ' + g.name, topic: g.topic || 'Groupe 48h' })), ...defaultRooms];
-  container.innerHTML = all.map((r, i) => `<div class="row-item"><div><strong>${escapeHtml(r.name)}</strong><div class="row-sub">${escapeHtml(r.topic)}</div></div><button type="button" class="btn-mini btn-add" data-gidx="${i}">Rejoindre</button></div>`).join('');
-  container.querySelectorAll('.btn-add').forEach(btn => { btn.onclick = () => { const room = all[Number(btn.dataset.gidx)]; if (room) joinGroup(room.id, room.name); }; });
-}
-async function syncGroupsAsync() { if (!sb) return; try { const cutoff = new Date(Date.now() - RETENTION_MS).toISOString(); const { data } = await sb.from('custom_groups').select('*').gte('created_at', cutoff).order('created_at', { ascending: false }); if (Array.isArray(data)) renderGroupsList(data); } catch {} }
-async function createCustomGroup() { const name = document.getElementById('new-group-name').value.trim(); const topic = document.getElementById('new-group-topic').value.trim(); if (!name) return; const id = 'grp_' + Math.random().toString(36).slice(2, 10); document.getElementById('new-group-name').value = ''; document.getElementById('new-group-topic').value = ''; if (sb) { try { await sb.from('custom_groups').insert({ id, name, topic, creator_id: clientId }); } catch {} } syncGroupsAsync(); }
-async function leaveQueue() { if (!sb) return; try { if (state.queueChannel) { await sb.removeChannel(state.queueChannel); state.queueChannel = null; } await sb.from('queue').delete().eq('client_id', clientId); } catch {} }
-async function startMatchmaking() {
-  leaveQueue();
-  const gender = document.getElementById('filter-gender').value; const city = document.getElementById('filter-city').value;
-  const interests = [state.selectedTopic, document.getElementById('filter-interests').value.trim()].filter(Boolean).join(' • ');
-  if (!sb) return joinGroup('local_salon', `Salon ${state.selectedTopic}`);
-  openChatView('Recherche...', `Sujet : ${state.selectedTopic}`, '⏳');
-  addSysMsg(`Recherche d’un partenaire (${state.selectedTopic})...`);
-  try {
-    const cutoff = new Date(Date.now() - RETENTION_MS).toISOString();
-    const { data: waiting } = await sb.from('queue').select('*').neq('client_id', clientId).is('matched_room', null).gte('created_at', cutoff).limit(1);
-    if (waiting && waiting.length > 0) {
-      const peer = waiting[0]; const roomId = 'room_' + [clientId, peer.client_id].sort().join('_') + '_' + Date.now();
-      await sb.from('queue').update({ matched_room: roomId }).eq('client_id', peer.client_id);
-      await enterRandomRoom(roomId, peer.client_id); return;
-    }
-    await sb.from('queue').upsert({ client_id: clientId, gender, city, interests, matched_room: null, created_at: new Date().toISOString() });
-    state.queueChannel = sb.channel('queue_' + clientId).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'queue', filter: `client_id=eq.${clientId}` }, async payload => {
-      const roomId = payload.new.matched_room;
-      if (roomId) { await sb.from('queue').delete().eq('client_id', clientId); const partnerId = roomId.replace('room_', '').split('_').find(id => id !== clientId); await enterRandomRoom(roomId, partnerId); }
-    }).subscribe();
-  } catch { addSysMsg('Connexion lente : bascule possible vers Groupes.'); }
-}
-async function enterRandomRoom(roomId, partnerId) {
-  state.mode = 'random'; let partner = { client_id: partnerId, name: 'Inconnu', city: 'Sénégal', bio: '' };
-  try { const { data } = await sb.from('profiles').select('*').eq('client_id', partnerId).limit(1); if (data?.[0]) partner = data[0]; } catch {}
-  state.partner = partner; state.history.unshift({ name: partner.name, city: partner.city, ts: Date.now(), time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) });
-  state.history = state.history.slice(0, 25); localStorage.setItem('jootay_history', JSON.stringify(state.history));
-  openChatView(partner.name, `${partner.city} • ${state.selectedTopic}`, partner.name[0].toUpperCase());
-  const bf = document.getElementById('btn-friend'); if (bf) { bf.style.display = 'inline-block'; bf.disabled = state.friends.some(f => f.friend_id === partner.client_id); }
-  subscribeRoom(roomId);
-}
-function joinGroup(roomId, title) { closeModal('groups-modal'); leaveQueue(); state.mode = 'group'; state.partner = { client_id: roomId, name: title, city: 'Salon public', bio: title }; openChatView(title, 'Groupe (48h)', '💬'); const bf = document.getElementById('btn-friend'); if (bf) bf.style.display = 'none'; subscribeRoom(roomId); }
-function cleanupRoomChannel() { if (sb && state.msgChannel) { try { sb.removeChannel(state.msgChannel); } catch {} state.msgChannel = null; } }
-async function subscribeRoom(roomId) {
-  cleanupRoomChannel(); state.roomId = roomId; getLocalMessages(roomId).forEach(renderMessageRow);
-  if (!sb) return;
-  try {
-    const cutoff = new Date(Date.now() - RETENTION_MS).toISOString();
-    const { data } = await sb.from('messages').select('*').eq('room_id', roomId).gte('created_at', cutoff).order('id', { ascending: true }).limit(80);
-    (data || []).forEach(renderMessageRow);
-    state.msgChannel = sb.channel('msgs_' + roomId).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `room_id=eq.${roomId}` }, payload => {
-      if (payload.new.sender_id !== clientId) { saveLocalMessage(roomId, payload.new); renderMessageRow(payload.new); }
-    }).subscribe();
-  } catch {}
-}
-
-function stopVoiceIfRecording() { if (state.recorder && state.recorder.state === 'recording') { try { state.recorder.stop(); } catch {} } }
-async function toggleVoiceRecording() {
+async function emitMessage(kind, content, extra = {}) {
   if (!state.roomId) return;
-  const btn = document.getElementById('btn-voice');
-  const icon = document.getElementById('voice-icon');
-  if (state.recorder && state.recorder.state === 'recording') { state.recorder.stop(); return; }
-  if (!navigator.mediaDevices?.getUserMedia) return addSysMsg('Vocal non supporté.');
+  const row = { room_id: state.roomId, sender_id: clientId, sender_name: state.profile.name, kind, content, media_url: extra.media_url || null, view_once: !!extra.view_once, vo_id: extra.vo_id || null };
+  await renderMessageRow(row);
+  if (sb && !extra.view_once) await sb.from('messages').insert({ room_id: row.room_id, sender_id: row.sender_id, sender_name: row.sender_name, kind, content, media_url: row.media_url }).catch(() => {});
+}
+function sendMessage() { const i = document.getElementById('msg-input'); const t = i.value.trim(); if (!t) return; i.value = ''; emitMessage('text', t); }
+function sendIcebreaker() { emitMessage('ice', icebreakers[Math.floor(Math.random() * icebreakers.length)]); }
+function shareLocation() { navigator.geolocation?.getCurrentPosition(p => emitMessage('text', `📍 https://www.google.com/maps?q=${p.coords.latitude},${p.coords.longitude}`)); }
+function handleMediaUpload(e) {
+  const f = e.target.files?.[0]; e.target.value = ''; if (!f || !state.roomId) return;
+  const isVO = state.viewOnceMode; state.viewOnceMode = false; document.getElementById('btn-view-once')?.classList.remove('active-tool');
+  const r = new FileReader();
+  r.onload = () => emitMessage(f.type.startsWith('video/') ? 'video' : 'image', isVO ? '1️⃣ Vue unique' : '📎 Média', { media_url: r.result, view_once: isVO, vo_id: 'vo_' + Date.now() });
+  r.readAsDataURL(f);
+}
+async function toggleVoiceRecording() {
+  if (state.recorder?.state === 'recording') { state.recorder.stop(); return; }
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     state.audioChunks = []; const rec = new MediaRecorder(stream); state.recorder = rec;
-    rec.ondataavailable = e => { if (e.data?.size > 0) state.audioChunks.push(e.data); };
-    rec.onstop = async () => {
-      stream.getTracks().forEach(t => t.stop()); btn?.classList.remove('recording'); if (icon) icon.textContent = '🎤';
-      const blob = new Blob(state.audioChunks, { type: rec.mimeType || 'audio/webm' }); state.recorder = null;
-      if (!blob.size) return;
-      const localRef = await saveLocalMedia('v_' + Math.random().toString(36).slice(2, 10), blob, blob.type);
-      if (state.localFirst || !sb) return emitMessage('audio', '🎤 Vocal (local)', { media_url: localRef });
-      const ext = blob.type.includes('mp4') ? 'm4a' : 'webm';
-      const path = `${state.roomId}/${clientId}_${Date.now()}.${ext}`;
-      const { error } = await sb.storage.from(VIDEO_BUCKET).upload(path, blob, { contentType: blob.type });
-      if (error) return emitMessage('audio', '🎤 Vocal (local)', { media_url: localRef });
-      const { data } = sb.storage.from(VIDEO_BUCKET).getPublicUrl(path);
-      await emitMessage('audio', '🎤 Message vocal', { media_url: data.publicUrl });
-    };
-    rec.start(); btn?.classList.add('recording'); if (icon) icon.textContent = '⏹';
-    addSysMsg('Enregistrement vocal en cours... appuie sur ⏹ pour envoyer.');
-  } catch { addSysMsg('Accès micro refusé.'); }
+    rec.ondataavailable = e => e.data?.size && state.audioChunks.push(e.data);
+    rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); document.getElementById('btn-voice').classList.remove('recording'); const blob = new Blob(state.audioChunks, { type: rec.mimeType || 'audio/webm' }); emitMessage('audio', '🎤 Vocal', { media_url: URL.createObjectURL(blob) }); };
+    rec.start(); document.getElementById('btn-voice').classList.add('recording');
+  } catch { addSysMsg('Micro indisponible.'); }
 }
 
-function updateQuizScoreBanner() { const el = document.getElementById('quiz-score-banner'); if (el) el.textContent = `Score : ${state.quizScore.correct} / ${state.quizScore.total} • Source : Open Trivia DB + local`; }
-async function fetchInfiniteQuizQuestion() {
-  const cat = document.getElementById('quiz-category')?.value || 'any';
-  const catParam = cat === 'any' ? '' : `&category=${encodeURIComponent(cat)}`;
-  try { const res = await fetch(`https://opentdb.com/api.php?amount=1&type=multiple${catParam}`); const json = await res.json(); const item = json?.results?.[0]; if (item) { const q = decodeHtmlEntities(item.question); const answer = decodeHtmlEntities(item.correct_answer); const opts = [answer, ...(item.incorrect_answers || []).map(decodeHtmlEntities)].sort(() => Math.random() - 0.5); return { q, options: opts, answer }; } } catch {}
-  const f = fallbackQuizPool[Math.floor(Math.random() * fallbackQuizPool.length)];
-  return { ...f, options: [...f.options].sort(() => Math.random() - 0.5) };
-}
-async function loadNextInfiniteQuiz() { const box = document.getElementById('quiz-preview'); if (!box) return; box.textContent = 'Chargement...'; const qItem = await fetchInfiniteQuizQuestion(); state.activeQuiz = qItem; box.innerHTML = `<div class="quiz-q">🎯 ${escapeHtml(qItem.q)}</div>` + qItem.options.map(o => `<div class="quiz-opt">${escapeHtml(o)}</div>`).join(''); }
-async function sendActiveQuizToChat() { if (!state.roomId || !state.activeQuiz) return; closeModal('quiz-modal'); await emitMessage('quiz', JSON.stringify(state.activeQuiz)); }
-
-async function openViewOnceMedia(voId, kind, mediaUrl) {
-  if (state.openedViewOnce.includes(voId)) return;
-  state.openedViewOnce.push(voId);
-  try { localStorage.setItem('jootay_opened_vo', JSON.stringify(state.openedViewOnce.slice(-100))); } catch {}
-  const body = document.getElementById('view-once-body');
-  if (!body) return;
-  if (kind === 'video') body.innerHTML = `<video src="${mediaUrl}" controls autoplay playsinline style="width:100%;max-height:340px;border-radius:12px;background:#000"></video>`;
-  else body.innerHTML = `<img src="${mediaUrl}" style="width:100%;max-height:360px;object-fit:contain;border-radius:12px" />`;
-  openModal('view-once-modal');
-  const card = document.querySelector(`[data-vo="${voId}"]`);
-  if (card) { card.classList.add('opened'); card.innerHTML = `<span class="view-once-badge">🔒 Vue unique ouverte</span>`; }
-  if (mediaUrl?.startsWith('blob:')) setTimeout(() => deleteLocalMedia('local:' + voId), 1500);
-}
-
-async function renderMessageRow(row) {
-  const box = document.getElementById('messages'); if (!box) return;
-  if (row.kind === 'sys') { const el = document.createElement('div'); el.className = 'sys-msg'; el.textContent = row.content; box.appendChild(el); }
-  else {
-    const who = row.sender_id === clientId ? 'me' : 'them';
-    const el = document.createElement('div'); el.className = `bubble ${who}` + (row.kind === 'sticker' ? ' sticker-bubble' : '');
-    if (who === 'them' && state.mode === 'group') { const tag = document.createElement('div'); tag.className = 'sender-tag'; tag.textContent = row.sender_name; el.appendChild(tag); }
-    if (row.kind === 'sticker') {
-      if (row.media_url) { const img = document.createElement('img'); img.className = 'sticker-img'; img.src = row.media_url.startsWith('local:') ? (await getLocalMediaUrl(row.media_url) || '') : row.media_url; el.appendChild(img); }
-      else { const sp = document.createElement('span'); sp.className = 'sticker-emoji'; sp.textContent = row.content || '🎭'; el.appendChild(sp); }
-    } else if (row.kind === 'quiz') {
-      let quiz = { q: row.content, options: [], answer: '' }; try { quiz = JSON.parse(row.content); } catch {}
-      const card = document.createElement('div'); card.className = 'quiz-card';
-      const meta = document.createElement('div'); meta.className = 'quiz-meta'; meta.innerHTML = `<span>🎯 Quiz</span><span>Score: ${state.quizScore.correct}/${state.quizScore.total}</span>`; card.appendChild(meta);
-      const qEl = document.createElement('div'); qEl.className = 'quiz-q'; qEl.textContent = quiz.q; card.appendChild(qEl);
-      let answered = false;
-      const nextBtn = document.createElement('button'); nextBtn.type = 'button'; nextBtn.className = 'quiz-next'; nextBtn.textContent = '➡️ Quiz suivant'; nextBtn.style.display = 'none';
-      nextBtn.onclick = async () => { nextBtn.textContent = 'Chargement...'; const nextQ = await fetchInfiniteQuizQuestion(); await emitMessage('quiz', JSON.stringify(nextQ)); };
-      (quiz.options || []).forEach(opt => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-opt'; b.textContent = opt;
-        b.onclick = async () => { if (answered) return; answered = true; state.quizScore.total += 1; const isOk = quiz.answer && opt === quiz.answer; if (isOk) state.quizScore.correct += 1; localStorage.setItem('jootay_quiz_score', JSON.stringify(state.quizScore)); updateQuizScoreBanner(); meta.innerHTML = `<span>🎯 Quiz</span><span>Score: ${state.quizScore.correct}/${state.quizScore.total}</span>`; b.classList.add(isOk || !quiz.answer ? 'picked' : 'wrong'); nextBtn.style.display = 'block'; await emitMessage('text', `🎯 ${opt}${quiz.answer ? (isOk ? ' ✅' : ` ❌ (Rép: ${quiz.answer})`) : ''}`); };
-        card.appendChild(b);
-      });
-      card.appendChild(nextBtn); el.appendChild(card);
-    } else { el.appendChild(document.createTextNode(row.content || '')); }
-
-    let mediaUrl = row.media_url; if (mediaUrl && mediaUrl.startsWith('local:')) mediaUrl = await getLocalMediaUrl(mediaUrl);
-
-    if (row.view_once && (row.kind === 'image' || row.kind === 'video')) {
-      const voId = row.vo_id || (row.media_url || '').replace('local:', '') || ('vo_' + Math.random().toString(36).slice(2, 8));
-      const alreadyOpened = state.openedViewOnce.includes(voId);
-      const boxVo = document.createElement('div');
-      boxVo.className = 'view-once-box' + (alreadyOpened ? ' opened' : '');
-      boxVo.dataset.vo = voId;
-      boxVo.innerHTML = alreadyOpened
-        ? `<span class="view-once-badge">🔒 Vue unique ouverte</span>`
-        : `<span class="view-once-badge">1️⃣ Vue unique (${row.kind === 'video' ? 'Vidéo' : 'Photo'})</span><small>Appuyer</small>`;
-      if (!alreadyOpened && mediaUrl) boxVo.onclick = () => openViewOnceMedia(voId, row.kind, mediaUrl);
-      el.appendChild(boxVo);
-    } else {
-      if (row.kind === 'audio' && mediaUrl) { const aud = document.createElement('audio'); aud.src = mediaUrl; aud.controls = true; el.appendChild(aud); }
-      if (row.kind === 'image' && mediaUrl) { const img = document.createElement('img'); img.src = mediaUrl; img.className = 'chat-img'; img.loading = 'lazy'; img.onclick = () => window.open(mediaUrl, '_blank'); el.appendChild(img); }
-      if (row.kind === 'video' && mediaUrl) { const vid = document.createElement('video'); vid.src = mediaUrl; vid.controls = true; vid.playsInline = true; el.appendChild(vid); }
-    }
-    if (row.kind === 'location' && row.lat != null && row.lng != null) { const a = document.createElement('a'); a.className = 'map-link'; a.href = `https://www.google.com/maps?q=${row.lat},${row.lng}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Ouvrir dans Google Maps'; el.appendChild(a); }
-    box.appendChild(el);
+async function startMatchmaking() {
+  if (!sb) return joinGroup('local_salon', `Salon ${state.selectedTopic}`);
+  openChatView('Recherche...', state.selectedTopic, '');
+  addSysMsg(`Recherche d’un partenaire (${state.selectedTopic})...`);
+  const cutoff = new Date(Date.now() - RETENTION_MS).toISOString();
+  const { data: waiting } = await sb.from('queue').select('*').neq('client_id', clientId).is('matched_room', null).gte('created_at', cutoff).limit(1);
+  if (waiting?.[0]) {
+    const peer = waiting[0];
+    const rid = 'room_' + [clientId, peer.client_id].sort().join('_') + '_' + Date.now();
+    await sb.from('queue').update({ matched_room: rid }).eq('client_id', peer.client_id);
+    await enterRandomRoom(rid, peer.client_id);
+    return;
   }
-  box.scrollTop = box.scrollHeight;
+  await sb.from('queue').upsert({ client_id: clientId, gender: document.getElementById('filter-gender').value, city: document.getElementById('filter-city').value, interests: state.selectedTopic, matched_room: null, created_at: new Date().toISOString() });
+  state.queueChannel = sb.channel('queue_' + clientId).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'queue', filter: `client_id=eq.${clientId}` }, async p => {
+    if (p.new.matched_room) { await sb.from('queue').delete().eq('client_id', clientId); const pid = p.new.matched_room.replace('room_', '').split('_').find(x => x !== clientId); await enterRandomRoom(p.new.matched_room, pid); }
+  }).subscribe();
 }
-function addSysMsg(text) { renderMessageRow({ kind: 'sys', content: text }); }
-async function emitMessage(kind, content, extra = {}) {
-  if (!state.roomId) return;
-  const row = { room_id: state.roomId, sender_id: clientId, sender_name: state.profile.name, kind, content, media_url: extra.media_url || null, lat: extra.lat ?? null, lng: extra.lng ?? null, view_once: !!extra.view_once, vo_id: extra.vo_id || null };
-  saveLocalMessage(state.roomId, row); await renderMessageRow(row);
-  if (!sb) return;
-  const syncRow = { room_id: row.room_id, sender_id: row.sender_id, sender_name: row.sender_name, kind: row.kind, content: row.view_once ? '1️⃣ Vue unique' : row.content, media_url: row.media_url, lat: row.lat, lng: row.lng };
-  if (syncRow.media_url && syncRow.media_url.startsWith('local:')) { syncRow.media_url = null; syncRow.content = row.view_once ? '1️⃣ Vue unique (locale)' : (kind === 'sticker' ? '🎭 Sticker local' : '📎 Média local'); }
-  try { await sb.from('messages').insert(syncRow); } catch {}
+async function enterRandomRoom(roomId, partnerId) {
+  let partner = { client_id: partnerId, name: 'Inconnu', city: 'Sénégal', bio: '', avatar_url: '' };
+  if (sb && partnerId) { const { data } = await sb.from('profiles').select('*').eq('client_id', partnerId).limit(1); if (data?.[0]) partner = data[0]; }
+  state.mode = 'random'; state.partner = partner; state.roomId = roomId;
+  state.history.unshift({ name: partner.name, city: partner.city, time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) });
+  localStorage.setItem('jootay_history', JSON.stringify(state.history.slice(0, 25)));
+  openChatView(partner.name, `${partner.city} • ${state.selectedTopic}`, partner.avatar_url);
+  document.getElementById('btn-friend').disabled = state.friends.some(f => f.friend_id === partner.client_id);
+  state.msgChannel = sb.channel('msgs_' + roomId).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `room_id=eq.${roomId}` }, p => { if (p.new.sender_id !== clientId) renderMessageRow(p.new); }).subscribe();
 }
-function sendMessage() { const i = document.getElementById('msg-input'); const t = i.value.trim(); if (!t || !state.roomId) return; i.value = ''; emitMessage('text', t); }
-function sendIcebreaker() { if (state.roomId) emitMessage('ice', icebreakers[Math.floor(Math.random() * icebreakers.length)]); }
+function joinGroup(id, name) { closeModal('groups-modal'); state.mode = 'group'; state.roomId = id; state.partner = { client_id: id, name, city: 'Salon public' }; openChatView(name, 'Groupe 48h', ''); document.getElementById('btn-friend').style.display = 'none'; }
+function renderGroups() { document.getElementById('groups-list').innerHTML = defaultRooms.map(r => `<div class="row-item"><div><strong>${escapeHtml(r.name)}</strong><div class="row-sub">${escapeHtml(r.topic)}</div></div><button type="button" class="btn-mini btn-add" onclick="joinGroup('${r.id}','${escapeHtml(r.name)}')">Rejoindre</button></div>`).join(''); }
+function renderFriends() { document.getElementById('friends-count').textContent = state.friends.length; document.getElementById('friends-list').innerHTML = state.friends.length ? state.friends.map(f => `<div class="row-item"><div><strong>${escapeHtml(f.friend_name)}</strong><div class="row-sub">${escapeHtml(f.friend_city)}</div></div></div>`).join('') : '<div class="empty-state">Aucun ami.</div>'; }
+function renderHistory() { document.getElementById('history-list').innerHTML = state.history.length ? state.history.map(h => `<div class="row-item"><div><strong>${escapeHtml(h.name)}</strong><div class="row-sub">${escapeHtml(h.city)} • ${escapeHtml(h.time || '')}</div></div></div>`).join('') : '<div class="empty-state">Aucune discussion passée.</div>'; }
+function addCurrentPartnerFriend() { if (!state.partner) return; state.friends = [{ friend_id: state.partner.client_id, friend_name: state.partner.name, friend_city: state.partner.city || 'Sénégal' }, ...state.friends.filter(f => f.friend_id !== state.partner.client_id)]; localStorage.setItem('jootay_friends_local', JSON.stringify(state.friends)); renderFriends(); document.getElementById('btn-friend').disabled = true; }
+function openReportModal() { document.getElementById('report-reasons').innerHTML = reportReasons.map(r => `<button type="button" class="reason-btn ${state.selectedReportReason === r ? 'active' : ''}" onclick="state.selectedReportReason='${r}';openReportModal()">${r}</button>`).join(''); openModal('report-modal'); }
+async function submitReport() { if (sb && state.partner) await sb.from('reports').insert({ reporter_id: clientId, target_id: state.partner.client_id, room_id: state.roomId }).catch(() => {}); closeModal('report-modal'); addSysMsg(`Signalement envoyé (${state.selectedReportReason}).`); }
 
-function renderStickersModal() {
-  const defBox = document.getElementById('default-stickers');
-  defBox.innerHTML = defaultStickers.map((s, i) => `<button type="button" class="sticker-btn" data-sidx="${i}"><span>${s.emoji}</span><small>${escapeHtml(s.label)}</small></button>`).join('');
-  defBox.querySelectorAll('.sticker-btn').forEach(btn => { btn.onclick = () => { closeModal('stickers-modal'); emitMessage('sticker', defaultStickers[Number(btn.dataset.sidx)].emoji); }; });
-  const cusBox = document.getElementById('custom-stickers');
-  cusBox.innerHTML = state.localStickers.map((st, idx) => `<button type="button" class="sticker-btn" data-cidx="${idx}"><img src="${st.dataUrl}" alt="sticker" /><small>Perso</small></button>`).join('');
-  cusBox.querySelectorAll('.sticker-btn').forEach(btn => { btn.onclick = () => { const st = state.localStickers[Number(btn.dataset.cidx)]; if (st) { closeModal('stickers-modal'); emitMessage('sticker', '🎭', { media_url: st.dataUrl }); } }; });
-}
-function downloadStickerPack(packName) {
-  const items = packName === 'Business' ? ['💼', '📈', '🤝', '💡'] : ['🦁', '🍲', '🐧', '🔥'];
-  items.forEach((em, i) => {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" rx="48" fill="#151f36"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="140">${em}</text></svg>`;
-    const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    state.localStickers.unshift({ dataUrl: url, ts: Date.now() + i });
-    const a = document.createElement('a'); a.href = url; a.download = `jootay-${packName.toLowerCase()}-${i + 1}.svg`; document.body.appendChild(a); a.click(); a.remove();
-  });
-  state.localStickers = state.localStickers.slice(0, 20); try { localStorage.setItem('jootay_stickers_local', JSON.stringify(state.localStickers)); } catch {} renderStickersModal();
-}
-function saveLocalSticker(e) { const file = e.target.files?.[0]; e.target.value = ''; if (!file) return; const reader = new FileReader(); reader.onload = () => { state.localStickers.unshift({ dataUrl: reader.result, ts: Date.now() }); state.localStickers = state.localStickers.slice(0, 20); try { localStorage.setItem('jootay_stickers_local', JSON.stringify(state.localStickers)); } catch { alert('Stockage local plein.'); } renderStickersModal(); }; reader.readAsDataURL(file); }
-function shareLocation() { if (!state.roomId || !navigator.geolocation) return addSysMsg('Géolocalisation indisponible.'); navigator.geolocation.getCurrentPosition(pos => emitMessage('location', '📍 Localisation partagée', { lat: pos.coords.latitude, lng: pos.coords.longitude }), () => addSysMsg('Permission localisation refusée.')); }
-async function handleMediaUpload(e) {
-  const file = e.target.files?.[0]; e.target.value = ''; if (!file || !state.roomId) return;
-  const isImage = file.type.startsWith('image/'); const isVideo = file.type.startsWith('video/'); if (!isImage && !isVideo) return addSysMsg('Image ou vidéo uniquement.');
-  const voId = 'vo_' + Math.random().toString(36).slice(2, 10);
-  const viewOnce = state.viewOnceMode;
-  state.viewOnceMode = false;
-  document.getElementById('btn-view-once')?.classList.remove('active-tool');
-  const localRef = await saveLocalMedia(voId, file, file.type);
-  if (state.localFirst || !sb || viewOnce) {
-    return emitMessage(isImage ? 'image' : 'video', viewOnce ? '1️⃣ Vue unique' : (isImage ? '📷 Photo (locale)' : '🎥 Vidéo (locale)'), { media_url: localRef, view_once: viewOnce, vo_id: voId });
-  }
-  const ext = (file.name.split('.').pop() || (isImage ? 'jpg' : 'mp4')).replace(/[^a-z0-9]/gi, '');
-  const path = `${state.roomId}/${clientId}_${Date.now()}.${ext}`;
-  const { error } = await sb.storage.from(VIDEO_BUCKET).upload(path, file, { contentType: file.type });
-  if (error) return emitMessage(isImage ? 'image' : 'video', '📎 Média conservé en local', { media_url: localRef });
-  const { data } = sb.storage.from(VIDEO_BUCKET).getPublicUrl(path);
-  await emitMessage(isImage ? 'image' : 'video', isImage ? '📷 Photo' : '🎥 Vidéo', { media_url: data.publicUrl });
-}
-async function submitReport() { if (!state.partner) return; const details = document.getElementById('report-details')?.value.trim() || ''; if (sb) { try { await sb.from('reports').insert({ reporter_id: clientId, target_id: state.partner.client_id, room_id: state.roomId }); } catch {} } closeModal('report-modal'); addSysMsg(`Signalement envoyé (${state.selectedReportReason}${details ? ' — ' + details : ''}).`); }
-
-function upsertFriendLocal(friend_id, friend_name, friend_city) { state.friends = state.friends.filter(f => f.friend_id !== friend_id); state.friends.unshift({ friend_id, friend_name, friend_city }); localStorage.setItem('jootay_friends_local', JSON.stringify(state.friends)); }
-function renderFriendsLocal() { const fc = document.getElementById('friends-count'); if (fc) fc.textContent = state.friends.length; const box = document.getElementById('friends-list'); if (!box) return; box.innerHTML = state.friends.length ? state.friends.map((f, i) => `<div class="row-item"><div><strong>${escapeHtml(f.friend_name)}</strong><div class="row-sub">${escapeHtml(f.friend_city)} • ${escapeHtml(f.friend_id)}</div></div><button type="button" class="btn-mini btn-view" data-fidx="${i}">Discuter</button></div>`).join('') : '<div class="empty-state">Aucun ami pour le moment.</div>'; box.querySelectorAll('.btn-view').forEach(btn => { btn.onclick = () => { const f = state.friends[Number(btn.dataset.fidx)]; if (f) openFriendRoom(f.friend_id, f.friend_name, f.friend_city); }; }); }
-async function syncFriendsAsync() { if (!sb) return; try { const { data } = await sb.from('friendships').select('*').eq('owner_id', clientId); if (Array.isArray(data) && data.length) { state.friends = data; localStorage.setItem('jootay_friends_local', JSON.stringify(state.friends)); renderFriendsLocal(); } } catch {} }
-async function addFriendByQuery() { const q = document.getElementById('friend-query').value.trim(); const statusEl = document.getElementById('add-friend-status'); if (!q) return; let target = { client_id: q, name: q, city: 'Sénégal' }; if (sb) { try { const { data } = await sb.from('profiles').select('*').or(`client_id.eq.${q},name.eq.${q}`).limit(1); if (data?.[0]) target = data[0]; } catch {} } upsertFriendLocal(target.client_id, target.name, target.city); if (sb) { try { await sb.from('friendships').upsert({ owner_id: clientId, friend_id: target.client_id, friend_name: target.name, friend_city: target.city }, { onConflict: 'owner_id,friend_id' }); } catch {} } statusEl.textContent = `${target.name} ajouté à tes amis !`; document.getElementById('friend-query').value = ''; renderFriendsLocal(); }
-async function addCurrentPartnerFriend() { if (!state.partner || state.mode === 'group') return; upsertFriendLocal(state.partner.client_id, state.partner.name, state.partner.city); if (sb) { try { await sb.from('friendships').upsert({ owner_id: clientId, friend_id: state.partner.client_id, friend_name: state.partner.name, friend_city: state.partner.city }, { onConflict: 'owner_id,friend_id' }); } catch {} } const bf = document.getElementById('btn-friend'); if (bf) bf.disabled = true; renderFriendsLocal(); addSysMsg(`${state.partner.name} ajouté à tes amis.`); }
-function openFriendRoom(friendId, name, city) { closeModal('friends-modal'); const roomId = 'dm_' + [clientId, friendId].sort().join('_'); state.mode = 'random'; state.partner = { client_id: friendId, name, city, bio: 'Ami Jootay' }; openChatView(name, city, name[0].toUpperCase()); const bf = document.getElementById('btn-friend'); if (bf) { bf.style.display = 'inline-block'; bf.disabled = true; } subscribeRoom(roomId); }
-function renderHistory() { const box = document.getElementById('history-list'); if (!box) return; box.innerHTML = state.history.length ? state.history.map(h => `<div class="row-item"><div><strong>${escapeHtml(h.name)}</strong><div class="row-sub">${escapeHtml(h.city)} • ${escapeHtml(h.time || '')}</div></div></div>`).join('') : '<div class="empty-state">Aucune discussion passée (48h).</div>'; }
-function openPartnerProfile() { if (!state.partner) return; const p = state.partner; document.getElementById('pm-name').textContent = p.name; document.getElementById('pm-city').textContent = p.city || ''; document.getElementById('pm-bio').textContent = p.bio || 'Aucune bio.'; const lines = []; if (p.instagram) lines.push(`Instagram : ${escapeHtml(p.instagram)}`); if (p.tiktok) lines.push(`TikTok : ${escapeHtml(p.tiktok)}`); if (p.twitter) lines.push(`X : ${escapeHtml(p.twitter)}`); if (p.whatsapp) lines.push(`WhatsApp : ${escapeHtml(p.whatsapp)}`); document.getElementById('pm-socials').innerHTML = lines.length ? lines.map(l => `<div class="row-item">${l}</div>`).join('') : '<div class="row-sub">Aucun réseau renseigné.</div>'; openModal('partner-modal'); }
-
-document.addEventListener('DOMContentLoaded', async () => {
-  setTimeout(hideSplash, 1000);
-  applyHomeBackground();
-  if (localStorage.getItem('jootay_light') === '1') { document.body.classList.add('light'); const b = document.getElementById('btn-mode'); if (b) b.textContent = '🌙'; }
+window.addEventListener('popstate', () => { const m = document.querySelector('.modal.open'); if (m) { m.classList.remove('open'); return; } if (state.roomId) goHome(); });
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(hideSplash, 900);
+  document.getElementById('home-view').style.backgroundImage = `url("${HOME_BG_DATA_URL}")`;
+  if (localStorage.getItem('jootay_light') === '1') { document.body.classList.add('light'); document.getElementById('btn-mode').textContent = '🌙'; }
   applyThemeColor(localStorage.getItem('jootay_accent') || 'amber');
   const savedBg = safeJson('jootay_chat_bg', null);
-  if (savedBg?.mode === 'custom' && savedBg.ref) { const u = await getLocalMediaUrl(savedBg.ref); if (u) setChatWallpaper(u); }
-  else if (savedBg?.mode) setChatWallpaper(savedBg.mode);
-
-  document.getElementById('btn-home')?.addEventListener('click', requestGoHome);
-  renderTopicChips(); updateQuizScoreBanner(); renderFriendsLocal(); renderHistory(); renderReportReasons();
-  const cidEl = document.getElementById('my-cid-label'); if (cidEl) cidEl.textContent = clientId;
-  const tEl = document.getElementById('local-first-toggle'); if (tEl) tEl.checked = state.localFirst;
-  const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
-  setV('my-name', state.profile.name); setV('my-city', state.profile.city); setV('my-bio', state.profile.bio);
-  setV('my-ig', state.profile.instagram); setV('my-tt', state.profile.tiktok); setV('my-x', state.profile.twitter); setV('my-wa', state.profile.whatsapp);
-  if (sb) { setTimeout(() => { upsertProfile().catch(() => {}); syncFriendsAsync(); syncGroupsAsync(); setupPresence(); }, 300); }
+  if (savedBg?.mode) setChatWallpaper(savedBg.url || savedBg.mode);
+  document.getElementById('btn-home').onclick = requestGoHome;
+  document.getElementById('topic-chips').innerHTML = topicChoices.map(t => `<button type="button" class="chip ${t === state.selectedTopic ? 'active' : ''}" onclick="state.selectedTopic='${t}';document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.textContent==='${t}'))">${t}</button>`).join('');
+  document.getElementById('my-cid-label').textContent = clientId;
+  document.getElementById('local-first-toggle').checked = state.localFirst;
+  ['name','city','bio','instagram','tiktok','twitter','whatsapp'].forEach(k => { const el = document.getElementById('my-' + (k === 'instagram' ? 'ig' : k === 'tiktok' ? 'tt' : k === 'twitter' ? 'x' : k === 'whatsapp' ? 'wa' : k)); if (el) el.value = state.profile[k] || ''; });
+  renderFriends();
+  if (sb) { const ch = sb.channel('jootay_online', { config: { presence: { key: clientId } } }); ch.on('presence', { event: 'sync' }, () => { document.getElementById('online-count').textContent = Object.keys(ch.presenceState()).length || 1; }).subscribe(async s => { if (s === 'SUBSCRIBED') await ch.track({ online: true }); }); }
 });
 </script>
 </body>
