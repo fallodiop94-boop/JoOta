@@ -17,6 +17,7 @@ header{padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--bord
 .online-pill{font-size:.68rem;font-weight:700;background:rgba(16,185,129,.15);color:#34d399;padding:3px 7px;border-radius:99px;display:flex;align-items:center;gap:4px}
 .dot{width:6px;height:6px;background:#10b981;border-radius:50%;animation:blink 1.5s infinite}
 .header-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;position:relative;z-index:45;pointer-events:auto}
+.app.in-chat .header-actions .chat-hide{display:none}
 .nav-pill{background:var(--card);color:var(--text);border:1px solid var(--border);padding:6px 8px;border-radius:99px;font-size:.71rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap;pointer-events:auto}
 .nav-pill:active{transform:scale(.97);background:#1f2d47}
 .nav-pill.icon-only{width:32px;height:32px;padding:0;justify-content:center}
@@ -39,11 +40,14 @@ header{padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--bord
 .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .field label{display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px}
 select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.92rem;outline:0}
+.topic-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--bg);border:1px solid var(--border);color:var(--muted);padding:6px 10px;border-radius:99px;font-size:.76rem;font-weight:700;cursor:pointer}
+.chip.active{border-color:var(--primary);color:#34d399;background:rgba(16,185,129,.14)}
 .btn-start{width:100%;padding:13px;border-radius:14px;border:none;background:var(--primary);color:#052e16;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(16,185,129,.25)}
 .wave-btn{width:100%;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;padding:12px 14px;border-radius:14px;font-size:.84rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 #chat-view{display:none;flex:1;flex-direction:column;overflow:hidden;position:relative;z-index:10}
 #messages{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
-.bubble{max-width:82%;padding:10px 13px;border-radius:18px;font-size:.92rem;line-height:1.4;word-wrap:break-word}
+.bubble{max-width:84%;padding:10px 13px;border-radius:18px;font-size:.92rem;line-height:1.4;word-wrap:break-word}
 .bubble.me{align-self:flex-end;background:var(--primary);color:#052e16;font-weight:500;border-bottom-right-radius:4px}
 .bubble.them{align-self:flex-start;background:var(--card);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:4px}
 .bubble.sticker-bubble{background:transparent!important;border:none!important;padding:4px!important;max-width:170px}
@@ -55,9 +59,12 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
 .sticker-emoji{font-size:4.2rem;line-height:1.05;display:block;text-align:center}
 .bubble a.map-link{display:inline-block;margin-top:6px;font-size:.82rem;font-weight:700;color:inherit;text-decoration:underline}
 .quiz-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--secondary);font-weight:700}
 .quiz-q{font-weight:800;font-size:.9rem;color:var(--text)}
 .quiz-opt{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 10px;text-align:left;font-size:.84rem;cursor:pointer;font-weight:600}
 .quiz-opt.picked{border-color:var(--primary);background:rgba(16,185,129,.18)}
+.quiz-opt.wrong{border-color:var(--danger);background:rgba(239,68,68,.18)}
+.quiz-next{background:rgba(56,189,248,.18);color:#7dd3fc;border:1px solid rgba(56,189,248,.4);border-radius:10px;padding:7px 10px;font-size:.8rem;font-weight:800;cursor:pointer;margin-top:4px}
 .composer{padding:7px 8px;background:var(--bg);border-top:1px solid var(--border);display:flex;gap:4px;align-items:center}
 .btn-next{background:var(--danger);color:#fff;border:none;padding:8px 9px;border-radius:12px;font-weight:700;font-size:.75rem;cursor:pointer;flex-shrink:0}
 .composer input{flex:1;padding:9px 11px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:.88rem;min-width:0}
@@ -80,21 +87,23 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
 .sticker-btn small{font-size:.66rem;color:var(--muted);margin-top:4px}
 .sticker-btn img{width:56px;height:56px;object-fit:contain;border-radius:8px}
 .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);padding:10px 12px;border-radius:12px;border:1px solid var(--border);font-size:.84rem}
+.reason-btn{width:100%;text-align:left;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:11px 12px;border-radius:12px;font-weight:700;cursor:pointer}
+.reason-btn.active{border-color:var(--danger);background:rgba(239,68,68,.18);color:#fca5a5}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app" id="app-root">
   <header>
     <div class="brand" onclick="requestGoHome()">
       <div class="brand-title">Joo<span>tay</span></div>
       <div class="online-pill"><span class="dot"></span> <span id="online-count">1</span></div>
     </div>
     <div class="header-actions">
-      <button type="button" class="nav-pill" onclick="openModal('groups-modal')">💬 Groupes</button>
-      <button type="button" class="nav-pill" onclick="openModal('history-modal')">🕒 Passés</button>
-      <button type="button" class="nav-pill" onclick="openModal('friends-modal')">👥 Amis (<span id="friends-count">0</span>)</button>
-      <button type="button" class="nav-pill" onclick="openModal('add-friend-modal')">➕ Ami</button>
+      <button type="button" class="nav-pill chat-hide" onclick="openModal('groups-modal')">💬 Groupes</button>
+      <button type="button" class="nav-pill chat-hide" onclick="openModal('history-modal')">🕒 Passés</button>
+      <button type="button" class="nav-pill chat-hide" onclick="openModal('friends-modal')">👥 Amis (<span id="friends-count">0</span>)</button>
+      <button type="button" class="nav-pill chat-hide" onclick="openModal('add-friend-modal')">➕ Ami</button>
       <button type="button" class="nav-pill icon-only" title="Mon Profil" onclick="openModal('profile-modal')">👤</button>
     </div>
   </header>
@@ -110,7 +119,7 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
     <div class="p-btns">
       <button type="button" class="btn-mini btn-view" onclick="openPartnerProfile()">Profil</button>
       <button type="button" id="btn-friend" class="btn-mini btn-add" onclick="addCurrentPartnerFriend()">+ Ami</button>
-      <button type="button" class="btn-mini btn-rep" onclick="reportUser()">🚩</button>
+      <button type="button" class="btn-mini btn-rep" onclick="openReportModal()">🚩</button>
     </div>
   </div>
 
@@ -118,7 +127,7 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
     <div class="hero-box">
       <div class="hero-badge">🇸🇳 100 % Anonyme • Stockage local & Auto-purge 48h</div>
       <h1>Waxtaan en direct avec le Sénégal</h1>
-      <p>Rencontres aléatoires, groupes thématiques, stickers & quiz.</p>
+      <p>Rencontres aléatoires, salons thématiques, quiz infinis & stickers.</p>
     </div>
 
     <div class="card">
@@ -144,8 +153,12 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
         </select>
       </div>
       <div class="field">
+        <label>🗂️ Sujet de discussion</label>
+        <div class="topic-chips" id="topic-chips"></div>
+      </div>
+      <div class="field">
         <label>🎯 Centres d'intérêt</label>
-        <input type="text" id="filter-interests" placeholder="Ex: football, musique, anime, tech..." />
+        <input type="text" id="filter-interests" placeholder="Ex: startup, bourses, e-commerce..." />
       </div>
       <button type="button" class="btn-start" id="btn-start" onclick="startMatchmaking()">🚀 Lancer la discussion</button>
     </div>
@@ -162,7 +175,7 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
       <button type="button" class="btn-next" onclick="requestNextChat()">Suivant</button>
       <button type="button" id="btn-ice" class="btn-icon" title="Brise-glace" onclick="sendIcebreaker()">💡</button>
       <button type="button" class="btn-icon" title="Stickers" onclick="openModal('stickers-modal')">🎭</button>
-      <button type="button" class="btn-icon" title="Quiz" onclick="openModal('quiz-modal')">🎯</button>
+      <button type="button" class="btn-icon" title="Quiz infini" onclick="openModal('quiz-modal')">🎯</button>
       <button type="button" class="btn-icon" title="Localisation" onclick="shareLocation()">📍</button>
       <button type="button" class="btn-icon" title="Photo ou vidéo" onclick="document.getElementById('media-input').click()">📎</button>
       <input type="file" id="media-input" accept="image/*,video/*" style="display:none" onchange="handleMediaUpload(event)" />
@@ -171,7 +184,7 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
     </div>
   </div>
 
-  <!-- PROFIL + STOCKAGE LOCAL -->
+  <!-- PROFIL -->
   <div class="modal" id="profile-modal" onclick="closeOnBackdrop(event, 'profile-modal')">
     <div class="modal-box">
       <div class="modal-top"><h3>👤 Mon Profil</h3><button type="button" class="close-x" onclick="closeModal('profile-modal')">✕</button></div>
@@ -195,14 +208,18 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
     </div>
   </div>
 
-  <!-- STICKERS WHATSAPP + PERSO LOCAL -->
+  <!-- STICKERS + PACKS TÉLÉCHARGEABLES -->
   <div class="modal" id="stickers-modal" onclick="closeOnBackdrop(event, 'stickers-modal')">
     <div class="modal-box">
       <div class="modal-top"><h3>🎭 Stickers</h3><button type="button" class="close-x" onclick="closeModal('stickers-modal')">✕</button></div>
-      <div class="row-sub">Pack Jootay + tes stickers enregistrés sur ton téléphone (0 Mo BDD).</div>
+      <div class="row-sub">Télécharge un pack en local (PNG) ou ajoute tes propres images.</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn-mini btn-view" onclick="downloadStickerPack('Galsen')">⬇️ Pack Galsen</button>
+        <button type="button" class="btn-mini btn-view" onclick="downloadStickerPack('Business')">⬇️ Pack Business</button>
+      </div>
       <div id="default-stickers" class="sticker-grid"></div>
       <div class="field">
-        <label>Ajouter un sticker depuis mon stockage local</label>
+        <label>Importer un sticker depuis mon stockage local</label>
         <input type="file" id="sticker-file" accept="image/*" onchange="saveLocalSticker(event)" />
       </div>
       <div id="custom-stickers" class="sticker-grid"></div>
@@ -222,820 +239,35 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
     </div>
   </div>
 
-  <!-- GROUPES -->
+  <!-- GROUPES & SALONS -->
   <div class="modal" id="groups-modal" onclick="closeOnBackdrop(event, 'groups-modal')">
     <div class="modal-box">
-      <div class="modal-top"><h3>💬 Groupes</h3><button type="button" class="close-x" onclick="closeModal('groups-modal')">✕</button></div>
+      <div class="modal-top"><h3>💬 Salons & Groupes</h3><button type="button" class="close-x" onclick="closeModal('groups-modal')">✕</button></div>
       <div class="card" style="padding:12px;gap:8px">
         <div class="field"><label>Créer un groupe (48h)</label><input type="text" id="new-group-name" placeholder="Nom du groupe..." /></div>
         <input type="text" id="new-group-topic" placeholder="Thème (optionnel)" />
         <button type="button" class="btn-mini btn-add" onclick="createCustomGroup()">+ Créer le groupe</button>
       </div>
-      <div id="groups-list">
-        <div class="row-item"><div><strong>⚽ Foot & Lions</strong><div class="row-sub">Matchs, CAN</div></div><button type="button" class="btn-mini btn-add" onclick="joinGroup('group_foot','Foot & Lions')">Rejoindre</button></div>
-        <div class="row-item"><div><strong>🎵 Musique & Mbalax</strong><div class="row-sub">Rap galsen</div></div><button type="button" class="btn-mini btn-add" onclick="joinGroup('group_music','Musique & Mbalax')">Rejoindre</button></div>
-        <div class="row-item"><div><strong>💻 Tech & Dev Sénégal</strong><div class="row-sub">Code, IA</div></div><button type="button" class="btn-mini btn-add" onclick="joinGroup('group_tech','Tech & Dev Sénégal')">Rejoindre</button></div>
-      </div>
+      <div id="groups-list"></div>
     </div>
   </div>
 
-  <!-- QUIZ -->
+  <!-- QUIZ INFINI -->
   <div class="modal" id="quiz-modal" onclick="closeOnBackdrop(event, 'quiz-modal')">
     <div class="modal-box">
-      <div class="modal-top"><h3>🎯 Lancer un Quiz</h3><button type="button" class="close-x" onclick="closeModal('quiz-modal')">✕</button></div>
-      <div id="quiz-list" style="display:flex;flex-direction:column;gap:8px"></div>
-      <button type="button" class="btn-start" onclick="sendRandomQuiz()">🎲 Envoyer un Quiz au hasard</button>
-    </div>
-  </div>
-
-  <!-- AMIS -->
-  <div class="modal" id="friends-modal" onclick="closeOnBackdrop(event, 'friends-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>👥 Mes Amis</h3><button type="button" class="close-x" onclick="closeModal('friends-modal')">✕</button></div>
-      <div id="friends-list"></div>
-    </div>
-  </div>
-
-  <!-- PASSÉS -->
-  <div class="modal" id="history-modal" onclick="closeOnBackdrop(event, 'history-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>🕒 Discussions passées</h3><button type="button" class="close-x" onclick="closeModal('history-modal')">✕</button></div>
-      <div id="history-list"></div>
-    </div>
-  </div>
-
-  <!-- PROFIL PARTENAIRE -->
-  <div class="modal" id="partner-modal" onclick="closeOnBackdrop(event, 'partner-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3 id="pm-name">Profil</h3><button type="button" class="close-x" onclick="closeModal('partner-modal')">✕</button></div>
-      <div id="pm-city" class="row-sub"></div>
-      <p id="pm-bio" style="font-size:.9rem;line-height:1.4"></p>
-      <div id="pm-socials" class="social-list"></div>
-      <button type="button" class="btn-start" onclick="closeModal('partner-modal')">Retour</button>
-    </div>
-  </div>
-
-  <!-- DON -->
-  <div class="modal" id="donate-modal" onclick="closeOnBackdrop(event, 'donate-modal')">
-    <div class="modal-box">
-      <div class="modal-top"><h3>🐧 Soutenir Jootay</h3><button type="button" class="close-x" onclick="closeModal('donate-modal')">✕</button></div>
-      <p style="font-size:.9rem;color:var(--muted);line-height:1.4">Jootay est gratuit et sans publicité.</p>
-      <button type="button" class="btn-start" onclick="closeModal('donate-modal')">Merci !</button>
-    </div>
-  </div>
-</div>
-
-<script>
-const SUPABASE_URL = 'https://glqdhvrlkarrvfqfwvav.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_NJz6QSsT-0j_JkJZEOr9jA_K4MiO2v2';
-const VIDEO_BUCKET = 'jootay-videos';
-const RETENTION_MS = 48 * 60 * 60 * 1000;
-
-let sb = null;
-try {
-  if (window.supabase && typeof window.supabase.createClient === 'function') {
-    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  }
-} catch (err) {
-  console.warn('Supabase init fallback:', err);
-}
-
-const clientId = localStorage.getItem('jootay_cid') || (() => {
-  const id = 'u_' + crypto.randomUUID().slice(0, 8);
-  localStorage.setItem('jootay_cid', id);
-  return id;
-})();
-
-const defaultStickers = [
-  { label: 'Waxtaan', emoji: '🗣️' },
-  { label: 'Lions', emoji: '🦁' },
-  { label: 'Cœur', emoji: '💚' },
-  { label: 'Mdr', emoji: '😂' },
-  { label: 'Respect', emoji: '🫡' },
-  { label: 'Feu', emoji: '🔥' },
-  { label: 'Thiéb', emoji: '🍲' },
-  { label: 'Wave', emoji: '🐧' }
-];
-
-const quizBank = [
-  { q: 'Ton plat sénégalais préféré ?', options: ['Thiéboudienne', 'Yassa poulet', 'Mafé', 'Soupou Kandia'] },
-  { q: 'Pour une sortie le week-end ?', options: ['Plage', 'Resto / Dibiterie', 'Cinéma / Netflix', 'Rester chill'] },
-  { q: 'Team du soir ou du matin ?', options: ['Couche-tard', 'Lève-tôt', 'Entre les deux'] },
-  { q: 'Quel genre de musique écoutes-tu ?', options: ['Mbalax', 'Rap Galsen', 'Afrobeat', 'Autre'] }
-];
-
-const icebreakers = [
-  'Nanga def ? Tu es de quelle ville ?',
-  'Thiéboudienne ou Yassa ce soir ?',
-  'Quel son tourne en boucle chez toi ?'
-];
-
-const state = {
-  profile: JSON.parse(localStorage.getItem('jootay_profile') || '{"name":"Anonyme","city":"Dakar","bio":"","instagram":"","tiktok":"","twitter":"","whatsapp":""}'),
-  history: JSON.parse(localStorage.getItem('jootay_history') || '[]'),
-  friends: JSON.parse(localStorage.getItem('jootay_friends_local') || '[]'),
-  localStickers: JSON.parse(localStorage.getItem('jootay_stickers_local') || '[]'),
-  localFirst: localStorage.getItem('jootay_local_first') !== '0',
-  roomId: null,
-  partner: null,
-  mode: 'random',
-  msgChannel: null,
-  queueChannel: null,
-  presenceChannel: null,
-  guardPushed: false
-};
-
-// IndexedDB pour stocker photos/vidéos en local sans saturer la BDD
-function openMediaDB() {
-  return new Promise((resolve, reject) => {
-    if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
-    const req = indexedDB.open('jootay_media_db', 1);
-    req.onupgradeneeded = () => req.result.createObjectStore('media', { keyPath: 'id' });
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
-}
-
-async function saveLocalMedia(id, file) {
-  try {
-    const db = await openMediaDB();
-    const tx = db.transaction('media', 'readwrite');
-    tx.objectStore('media').put({ id, blob: file, type: file.type, ts: Date.now() });
-    return 'local:' + id;
-  } catch {
-    return URL.createObjectURL(file);
-  }
-}
-
-async function getLocalMediaUrl(ref) {
-  const id = ref.replace('local:', '');
-  try {
-    const db = await openMediaDB();
-    return await new Promise((resolve) => {
-      const req = db.transaction('media', 'readonly').objectStore('media').get(id);
-      req.onsuccess = () => resolve(req.result?.blob ? URL.createObjectURL(req.result.blob) : null);
-      req.onerror = () => resolve(null);
-    });
-  } catch {
-    return null;
-  }
-}
-
-function getLocalMessages(roomId) {
-  const all = JSON.parse(localStorage.getItem('jootay_msgs_local') || '{}');
-  const cutoff = Date.now() - RETENTION_MS;
-  return (all[roomId] || []).filter(m => (m.ts || Date.now()) >= cutoff);
-}
-
-function saveLocalMessage(roomId, row) {
-  const all = JSON.parse(localStorage.getItem('jootay_msgs_local') || '{}');
-  const list = getLocalMessages(roomId);
-  list.push({ ...row, ts: Date.now() });
-  all[roomId] = list.slice(-120);
-  localStorage.setItem('jootay_msgs_local', JSON.stringify(all));
-}
-
-function isExpired48h(iso) {
-  return iso ? (Date.now() - new Date(iso).getTime()) > RETENTION_MS : false;
-}
-
-function armBackGuard() {
-  if (!state.guardPushed) {
-    history.pushState({ jootayChat: true }, '', location.href);
-    state.guardPushed = true;
-  }
-}
-
-window.addEventListener('popstate', () => {
-  state.guardPushed = false;
-  const openModalEl = document.querySelector('.modal.open');
-  if (openModalEl) {
-    openModalEl.classList.remove('open');
-    armBackGuard();
-    return;
-  }
-  if (state.roomId) {
-    if (!confirm('Quitter la discussion en cours ?')) {
-      armBackGuard();
-      return;
-    }
-    goHome(true);
-  }
-});
-
-async function init() {
-  document.getElementById('my-cid-label').textContent = clientId;
-  document.getElementById('local-first-toggle').checked = state.localFirst;
-  document.getElementById('my-name').value = state.profile.name || '';
-  document.getElementById('my-city').value = state.profile.city || '';
-  document.getElementById('my-bio').value = state.profile.bio || '';
-  document.getElementById('my-ig').value = state.profile.instagram || '';
-  document.getElementById('my-tt').value = state.profile.tiktok || '';
-  document.getElementById('my-x').value = state.profile.twitter || '';
-  document.getElementById('my-wa').value = state.profile.whatsapp || '';
-
-  state.history = state.history.filter(h => !h.ts || (Date.now() - h.ts) <= RETENTION_MS);
-  localStorage.setItem('jootay_history', JSON.stringify(state.history));
-  renderFriendsLocal();
-  renderHistory();
-  armBackGuard();
-
-  if (!sb) return;
-  try {
-    await upsertProfile();
-    await loadFriends();
-    await loadCustomGroups();
-    setupPresence();
-  } catch (err) {
-    console.warn('Supabase sync non bloquant:', err);
-  }
-}
-
-function toggleLocalFirst(checked) {
-  state.localFirst = !!checked;
-  localStorage.setItem('jootay_local_first', checked ? '1' : '0');
-}
-
-function clearLocalCache() {
-  localStorage.removeItem('jootay_msgs_local');
-  localStorage.removeItem('jootay_history');
-  state.history = [];
-  if ('indexedDB' in window) {
-    try { indexedDB.deleteDatabase('jootay_media_db'); } catch {}
-  }
-  renderHistory();
-  alert('Cache local nettoyé.');
-}
-
-async function upsertProfile() {
-  if (!sb) return;
-  await sb.from('profiles').upsert({
-    client_id: clientId,
-    name: state.profile.name || 'Anonyme',
-    city: state.profile.city || 'Dakar',
-    bio: state.profile.bio || '',
-    instagram: state.profile.instagram || '',
-    tiktok: state.profile.tiktok || '',
-    twitter: state.profile.twitter || '',
-    whatsapp: state.profile.whatsapp || '',
-    updated_at: new Date().toISOString()
-  }, { onConflict: 'client_id' });
-}
-
-function setupPresence() {
-  if (!sb) return;
-  state.presenceChannel = sb.channel('jootay_online', { config: { presence: { key: clientId } } });
-  state.presenceChannel
-    .on('presence', { event: 'sync' }, () => {
-      const count = Object.keys(state.presenceChannel.presenceState()).length || 1;
-      document.getElementById('online-count').textContent = count;
-    })
-    .subscribe(async (status) => {
-      if (status === 'SUBSCRIBED') await state.presenceChannel.track({ online: true });
-    });
-}
-
-function requestGoHome() {
-  if (state.roomId && !confirm('Retourner à l’accueil et quitter la discussion ?')) return;
-  goHome(true);
-}
-function requestNextChat() {
-  if (state.roomId && !confirm('Passer au partenaire suivant ?')) return;
-  startMatchmaking();
-}
-
-function goHome(skipConfirm) {
-  if (!skipConfirm && state.roomId && !confirm('Quitter la discussion ?')) return;
-  leaveQueue();
-  cleanupRoomChannel();
-  state.roomId = null;
-  state.partner = null;
-  document.getElementById('chat-view').style.display = 'none';
-  document.getElementById('partner-bar').style.display = 'none';
-  document.getElementById('home-view').style.display = 'flex';
-}
-
-function openModal(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.classList.add('open');
-  try {
-    if (id === 'friends-modal') loadFriends();
-    if (id === 'history-modal') renderHistory();
-    if (id === 'groups-modal') loadCustomGroups();
-    if (id === 'quiz-modal') openQuizList();
-    if (id === 'stickers-modal') renderStickersModal();
-  } catch (err) {
-    console.warn('Modal sync fallback:', err);
-  }
-}
-function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
-function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
-
-async function saveProfile() {
-  state.profile = {
-    name: document.getElementById('my-name').value.trim() || 'Anonyme',
-    city: document.getElementById('my-city').value.trim() || 'Sénégal',
-    bio: document.getElementById('my-bio').value.trim() || '',
-    instagram: document.getElementById('my-ig').value.trim() || '',
-    tiktok: document.getElementById('my-tt').value.trim() || '',
-    twitter: document.getElementById('my-x').value.trim() || '',
-    whatsapp: document.getElementById('my-wa').value.trim() || ''
-  };
-  localStorage.setItem('jootay_profile', JSON.stringify(state.profile));
-  try { await upsertProfile(); } catch {}
-  closeModal('profile-modal');
-}
-
-async function leaveQueue() {
-  if (!sb) return;
-  try {
-    if (state.queueChannel) { await sb.removeChannel(state.queueChannel); state.queueChannel = null; }
-    await sb.from('queue').delete().eq('client_id', clientId);
-  } catch {}
-}
-
-async function startMatchmaking() {
-  await leaveQueue();
-  const gender = document.getElementById('filter-gender').value;
-  const city = document.getElementById('filter-city').value;
-  const interests = document.getElementById('filter-interests').value.trim();
-
-  if (!sb) {
-    return joinGroup('local_salon', 'Salon local (hors-ligne)');
-  }
-
-  try {
-    const cutoff = new Date(Date.now() - RETENTION_MS).toISOString();
-    const { data: waiting } = await sb.from('queue').select('*').neq('client_id', clientId).is('matched_room', null).gte('created_at', cutoff).limit(1);
-    if (waiting && waiting.length > 0) {
-      const peer = waiting[0];
-      const roomId = 'room_' + [clientId, peer.client_id].sort().join('_') + '_' + Date.now();
-      await sb.from('queue').update({ matched_room: roomId }).eq('client_id', peer.client_id);
-      await enterRandomRoom(roomId, peer.client_id);
-      return;
-    }
-    await sb.from('queue').upsert({ client_id: clientId, gender, city, interests, matched_room: null, created_at: new Date().toISOString() });
-    openChatView('Recherche...', 'En attente d’un partenaire', '⏳');
-    addSysMsg('Recherche d’un partenaire en direct...');
-    armBackGuard();
-
-    state.queueChannel = sb.channel('queue_' + clientId)
-      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'queue', filter: `client_id=eq.${clientId}` }, async (payload) => {
-        const roomId = payload.new.matched_room;
-        if (roomId) {
-          await sb.from('queue').delete().eq('client_id', clientId);
-          const partnerId = roomId.replace('room_', '').split('_').find(id => id !== clientId);
-          await enterRandomRoom(roomId, partnerId);
-        }
-      }).subscribe();
-  } catch {
-    joinGroup('local_salon', 'Salon local');
-  }
-}
-
-async function enterRandomRoom(roomId, partnerId) {
-  state.mode = 'random';
-  let partner = { client_id: partnerId, name: 'Inconnu', city: 'Sénégal', bio: '' };
-  try {
-    const { data: pRows } = await sb.from('profiles').select('*').eq('client_id', partnerId).limit(1);
-    if (pRows?.[0]) partner = pRows[0];
-  } catch {}
-  state.partner = partner;
-  state.history.unshift({ name: partner.name, city: partner.city, ts: Date.now(), time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) });
-  state.history = state.history.slice(0, 25);
-  localStorage.setItem('jootay_history', JSON.stringify(state.history));
-  openChatView(partner.name, partner.city, partner.name[0].toUpperCase());
-  document.getElementById('btn-friend').disabled = state.friends.some(f => f.friend_id === partner.client_id);
-  armBackGuard();
-  await subscribeRoom(roomId);
-}
-
-async function createCustomGroup() {
-  const name = document.getElementById('new-group-name').value.trim();
-  const topic = document.getElementById('new-group-topic').value.trim();
-  if (!name) return;
-  const id = 'grp_' + crypto.randomUUID().slice(0, 8);
-  if (sb) {
-    try { await sb.from('custom_groups').insert({ id, name, topic, creator_id: clientId }); } catch {}
-  }
-  document.getElementById('new-group-name').value = '';
-  document.getElementById('new-group-topic').value = '';
-  await loadCustomGroups();
-}
-
-async function loadCustomGroups() {
-  const container = document.getElementById('groups-list');
-  const defaults = `
-    <div class="row-item"><div><strong>⚽ Foot & Lions</strong><div class="row-sub">Matchs, CAN</div></div><button type="button" class="btn-mini btn-add" onclick="joinGroup('group_foot','Foot & Lions')">Rejoindre</button></div>
-    <div class="row-item"><div><strong>🎵 Musique & Mbalax</strong><div class="row-sub">Rap galsen</div></div><button type="button" class="btn-mini btn-add" onclick="joinGroup('group_music','Musique & Mbalax')">Rejoindre</button></div>
-    <div class="row-item"><div><strong>💻 Tech & Dev Sénégal</strong><div class="row-sub">Code, IA</div></div><button type="button" class="btn-mini btn-add" onclick="joinGroup('group_tech','Tech & Dev Sénégal')">Rejoindre</button></div>
-  `;
-  if (!sb) { container.innerHTML = defaults; return; }
-  try {
-    const cutoff = new Date(Date.now() - RETENTION_MS).toISOString();
-    const { data } = await sb.from('custom_groups').select('*').gte('created_at', cutoff).order('created_at', { ascending: false });
-    const customs = (data || []).map(g => `
-      <div class="row-item"><div><strong>✨ ${escapeHtml(g.name)}</strong><div class="row-sub">${escapeHtml(g.topic || 'Groupe 48h')}</div></div><button type="button" class="btn-mini btn-add" onclick="joinGroup('${g.id}','${escapeJs(g.name)}')">Rejoindre</button></div>
-    `).join('');
-    container.innerHTML = customs + defaults;
-  } catch { container.innerHTML = defaults; }
-}
-
-async function joinGroup(roomId, title) {
-  closeModal('groups-modal');
-  await leaveQueue();
-  state.mode = 'group';
-  state.partner = { client_id: roomId, name: title, city: 'Salon public', bio: title };
-  openChatView(title, 'Groupe (48h)', '💬');
-  document.getElementById('btn-friend').disabled = true;
-  armBackGuard();
-  await subscribeRoom(roomId);
-}
-
-function cleanupRoomChannel() {
-  if (sb && state.msgChannel) { sb.removeChannel(state.msgChannel); state.msgChannel = null; }
-}
-
-async function subscribeRoom(roomId) {
-  cleanupRoomChannel();
-  state.roomId = roomId;
-  getLocalMessages(roomId).forEach(renderMessageRow);
-
-  if (!sb) return;
-  try {
-    const cutoff = new Date(Date.now() - RETENTION_MS).toISOString();
-    const { data: historyMsgs } = await sb.from('messages').select('*').eq('room_id', roomId).gte('created_at', cutoff).order('id', { ascending: true }).limit(80);
-    (historyMsgs || []).forEach(renderMessageRow);
-    state.msgChannel = sb.channel('msgs_' + roomId)
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `room_id=eq.${roomId}` }, (payload) => {
-        if (!isExpired48h(payload.new.created_at) && payload.new.sender_id !== clientId) {
-          saveLocalMessage(roomId, payload.new);
-          renderMessageRow(payload.new);
-        }
-      }).subscribe();
-  } catch {}
-}
-
-function openChatView(title, subtitle, initial) {
-  document.getElementById('home-view').style.display = 'none';
-  document.getElementById('chat-view').style.display = 'flex';
-  document.getElementById('partner-bar').style.display = 'flex';
-  document.getElementById('p-name').textContent = title;
-  document.getElementById('p-sub').textContent = subtitle;
-  document.getElementById('p-init').textContent = initial;
-  document.getElementById('messages').innerHTML = '';
-}
-
-async function renderMessageRow(row) {
-  const box = document.getElementById('messages');
-  if (!box) return;
-  if (row.kind === 'sys') {
-    const el = document.createElement('div');
-    el.className = 'sys-msg';
-    el.textContent = row.content;
-    box.appendChild(el);
-  } else {
-    const who = row.sender_id === clientId ? 'me' : 'them';
-    const el = document.createElement('div');
-    el.className = `bubble ${who}` + (row.kind === 'sticker' ? ' sticker-bubble' : '');
-    if (who === 'them' && state.mode === 'group') {
-      const tag = document.createElement('div');
-      tag.className = 'sender-tag';
-      tag.textContent = row.sender_name;
-      el.appendChild(tag);
-    }
-
-    if (row.kind === 'sticker') {
-      if (row.media_url) {
-        const img = document.createElement('img');
-        img.className = 'sticker-img';
-        img.src = row.media_url.startsWith('local:') ? (await getLocalMediaUrl(row.media_url) || '') : row.media_url;
-        el.appendChild(img);
-      } else {
-        const sp = document.createElement('span');
-        sp.className = 'sticker-emoji';
-        sp.textContent = row.content || '🎭';
-        el.appendChild(sp);
-      }
-    } else if (row.kind === 'quiz') {
-      let quiz = { q: row.content, options: [] };
-      try { quiz = JSON.parse(row.content); } catch {}
-      const card = document.createElement('div');
-      card.className = 'quiz-card';
-      const qEl = document.createElement('div');
-      qEl.className = 'quiz-q';
-      qEl.textContent = '🎯 ' + quiz.q;
-      card.appendChild(qEl);
-      (quiz.options || []).forEach(opt => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'quiz-opt';
-        b.textContent = opt;
-        b.onclick = () => {
-          card.querySelectorAll('.quiz-opt').forEach(btn => btn.classList.remove('picked'));
-          b.classList.add('picked');
-          emitMessage('text', `🎯 Réponse au quiz "${quiz.q}" : ${opt}`);
-        };
-        card.appendChild(b);
-      });
-      el.appendChild(card);
-    } else {
-      el.appendChild(document.createTextNode(row.content || ''));
-    }
-
-    let mediaUrl = row.media_url;
-    if (mediaUrl && mediaUrl.startsWith('local:')) {
-      mediaUrl = await getLocalMediaUrl(mediaUrl);
-    }
-    if (row.kind === 'image' && mediaUrl) {
-      const img = document.createElement('img');
-      img.src = mediaUrl;
-      img.className = 'chat-img';
-      img.loading = 'lazy';
-      img.onclick = () => window.open(mediaUrl, '_blank');
-      el.appendChild(img);
-    }
-    if (row.kind === 'video' && mediaUrl) {
-      const vid = document.createElement('video');
-      vid.src = mediaUrl;
-      vid.controls = true;
-      vid.playsInline = true;
-      el.appendChild(vid);
-    }
-    if (row.kind === 'location' && row.lat != null && row.lng != null) {
-      const a = document.createElement('a');
-      a.className = 'map-link';
-      a.href = `https://www.google.com/maps?q=${row.lat},${row.lng}`;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = 'Ouvrir dans Google Maps';
-      el.appendChild(a);
-    }
-    box.appendChild(el);
-  }
-  box.scrollTop = box.scrollHeight;
-}
-
-function addSysMsg(text) { renderMessageRow({ kind: 'sys', content: text }); }
-
-async function emitMessage(kind, content, extra = {}) {
-  if (!state.roomId) return;
-  const row = {
-    room_id: state.roomId,
-    sender_id: clientId,
-    sender_name: state.profile.name,
-    kind,
-    content,
-    media_url: extra.media_url || null,
-    lat: extra.lat ?? null,
-    lng: extra.lng ?? null
-  };
-  saveLocalMessage(state.roomId, row);
-  await renderMessageRow(row);
-
-  if (!sb) return;
-  const syncRow = { ...row };
-  if (syncRow.media_url && syncRow.media_url.startsWith('local:')) {
-    syncRow.media_url = null;
-    syncRow.content = (kind === 'sticker' ? '🎭 Sticker local' : '📎 Média local (stockage appareil)');
-  }
-  try { await sb.from('messages').insert(syncRow); } catch {}
-}
-
-async function sendMessage() {
-  const input = document.getElementById('msg-input');
-  const text = input.value.trim();
-  if (!text || !state.roomId) return;
-  input.value = '';
-  await emitMessage('text', text);
-}
-
-async function sendIcebreaker() {
-  if (!state.roomId) return;
-  const q = icebreakers[Math.floor(Math.random() * icebreakers.length)];
-  await emitMessage('ice', q);
-}
-
-function renderStickersModal() {
-  const defBox = document.getElementById('default-stickers');
-  defBox.innerHTML = defaultStickers.map(s => `
-    <button type="button" class="sticker-btn" onclick="sendStickerEmoji('${escapeJs(s.emoji)}')">
-      <span>${s.emoji}</span><small>${escapeHtml(s.label)}</small>
-    </button>
-  `).join('');
-
-  const cusBox = document.getElementById('custom-stickers');
-  if (!state.localStickers.length) {
-    cusBox.innerHTML = '';
-    return;
-  }
-  cusBox.innerHTML = state.localStickers.map((st, idx) => `
-    <button type="button" class="sticker-btn" onclick="sendStickerData(${idx})">
-      <img src="${st.dataUrl}" alt="sticker" /><small>Perso</small>
-    </button>
-  `).join('');
-}
-
-async function saveLocalSticker(e) {
-  const file = e.target.files?.[0];
-  e.target.value = '';
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    state.localStickers.unshift({ dataUrl: reader.result, ts: Date.now() });
-    state.localStickers = state.localStickers.slice(0, 16);
-    try { localStorage.setItem('jootay_stickers_local', JSON.stringify(state.localStickers)); } catch { alert('Stockage local plein pour ce sticker.'); }
-    renderStickersModal();
-  };
-  reader.readAsDataURL(file);
-}
-
-async function sendStickerEmoji(emoji) {
-  closeModal('stickers-modal');
-  await emitMessage('sticker', emoji);
-}
-
-async function sendStickerData(idx) {
-  const st = state.localStickers[idx];
-  if (!st) return;
-  closeModal('stickers-modal');
-  await emitMessage('sticker', '🎭', { media_url: st.dataUrl });
-}
-
-function openQuizList() {
-  const box = document.getElementById('quiz-list');
-  box.innerHTML = quizBank.map((item, i) => `
-    <div class="row-item">
-      <div style="font-size:.86rem"><strong>${escapeHtml(item.q)}</strong></div>
-      <button type="button" class="btn-mini btn-add" onclick="sendQuiz(${i})">Envoyer</button>
-    </div>
-  `).join('');
-}
-async function sendQuiz(index) {
-  if (!state.roomId) return;
-  closeModal('quiz-modal');
-  const item = quizBank[index];
-  if (item) await emitMessage('quiz', JSON.stringify(item));
-}
-async function sendRandomQuiz() { await sendQuiz(Math.floor(Math.random() * quizBank.length)); }
-
-function shareLocation() {
-  if (!state.roomId || !navigator.geolocation) return addSysMsg('Géolocalisation indisponible.');
-  navigator.geolocation.getCurrentPosition(
-    (pos) => emitMessage('location', '📍 Localisation partagée', { lat: pos.coords.latitude, lng: pos.coords.longitude }),
-    () => addSysMsg('Permission localisation refusée.')
-  );
-}
-
-async function handleMediaUpload(e) {
-  const file = e.target.files?.[0];
-  e.target.value = '';
-  if (!file || !state.roomId) return;
-  const isImage = file.type.startsWith('image/');
-  const isVideo = file.type.startsWith('video/');
-  if (!isImage && !isVideo) return addSysMsg('Image ou vidéo uniquement.');
-
-  const mediaId = 'm_' + crypto.randomUUID().slice(0, 10);
-  const localRef = await saveLocalMedia(mediaId, file);
-
-  if (state.localFirst || !sb) {
-    await emitMessage(isImage ? 'image' : 'video', isImage ? '📷 Photo (locale)' : '🎥 Vidéo (locale)', { media_url: localRef });
-    return;
-  }
-
-  addSysMsg('Envoi vers Supabase...');
-  const ext = (file.name.split('.').pop() || (isImage ? 'jpg' : 'mp4')).replace(/[^a-z0-9]/gi, '');
-  const path = `${state.roomId}/${clientId}_${Date.now()}.${ext}`;
-  const { error } = await sb.storage.from(VIDEO_BUCKET).upload(path, file, { contentType: file.type });
-  if (error) {
-    await emitMessage(isImage ? 'image' : 'video', '📎 Média conservé en local', { media_url: localRef });
-    return;
-  }
-  const { data } = sb.storage.from(VIDEO_BUCKET).getPublicUrl(path);
-  await emitMessage(isImage ? 'image' : 'video', isImage ? '📷 Photo' : '🎥 Vidéo', { media_url: data.publicUrl });
-}
-
-async function addFriendByQuery() {
-  const q = document.getElementById('friend-query').value.trim();
-  const statusEl = document.getElementById('add-friend-status');
-  if (!q) return;
-  let target = { client_id: q, name: q, city: 'Sénégal' };
-  if (sb) {
-    try {
-      const { data } = await sb.from('profiles').select('*').or(`client_id.eq.${q},name.eq.${q}`).limit(1);
-      if (data?.[0]) target = data[0];
-      else { statusEl.textContent = 'Aucun profil trouvé sur Supabase.'; return; }
-    } catch {}
-  }
-  upsertFriendLocal(target.client_id, target.name, target.city);
-  if (sb) {
-    try { await sb.from('friendships').upsert({ owner_id: clientId, friend_id: target.client_id, friend_name: target.name, friend_city: target.city }, { onConflict: 'owner_id,friend_id' }); } catch {}
-  }
-  statusEl.textContent = `${target.name} ajouté à tes amis !`;
-  document.getElementById('friend-query').value = '';
-  renderFriendsLocal();
-}
-
-function upsertFriendLocal(friend_id, friend_name, friend_city) {
-  state.friends = state.friends.filter(f => f.friend_id !== friend_id);
-  state.friends.unshift({ friend_id, friend_name, friend_city });
-  localStorage.setItem('jootay_friends_local', JSON.stringify(state.friends));
-}
-
-function renderFriendsLocal() {
-  document.getElementById('friends-count').textContent = state.friends.length;
-  const box = document.getElementById('friends-list');
-  if (!box) return;
-  if (!state.friends.length) {
-    box.innerHTML = '<div class="empty-state">Aucun ami pour le moment.</div>';
-    return;
-  }
-  box.innerHTML = state.friends.map(f => `
-    <div class="row-item">
-      <div><strong>${escapeHtml(f.friend_name)}</strong><div class="row-sub">${escapeHtml(f.friend_city)} • ${escapeHtml(f.friend_id)}</div></div>
-      <button type="button" class="btn-mini btn-view" onclick="openFriendRoom('${escapeJs(f.friend_id)}','${escapeJs(f.friend_name)}','${escapeJs(f.friend_city)}')">Discuter</button>
-    </div>
-  `).join('');
-}
-
-async function addCurrentPartnerFriend() {
-  if (!state.partner || state.mode === 'group') return;
-  upsertFriendLocal(state.partner.client_id, state.partner.name, state.partner.city);
-  if (sb) {
-    try { await sb.from('friendships').upsert({ owner_id: clientId, friend_id: state.partner.client_id, friend_name: state.partner.name, friend_city: state.partner.city }, { onConflict: 'owner_id,friend_id' }); } catch {}
-  }
-  document.getElementById('btn-friend').disabled = true;
-  renderFriendsLocal();
-  addSysMsg(`${state.partner.name} ajouté à tes amis.`);
-}
-
-async function loadFriends() {
-  renderFriendsLocal();
-  if (!sb) return;
-  try {
-    const { data } = await sb.from('friendships').select('*').eq('owner_id', clientId);
-    if (Array.isArray(data) && data.length) {
-      state.friends = data;
-      localStorage.setItem('jootay_friends_local', JSON.stringify(state.friends));
-      renderFriendsLocal();
-    }
-  } catch {}
-}
-
-async function openFriendRoom(friendId, name, city) {
-  closeModal('friends-modal');
-  const roomId = 'dm_' + [clientId, friendId].sort().join('_');
-  state.mode = 'random';
-  state.partner = { client_id: friendId, name, city, bio: 'Ami Jootay' };
-  openChatView(name, city, name[0].toUpperCase());
-  document.getElementById('btn-friend').disabled = true;
-  armBackGuard();
-  await subscribeRoom(roomId);
-}
-
-function renderHistory() {
-  const box = document.getElementById('history-list');
-  if (!state.history.length) {
-    box.innerHTML = '<div class="empty-state">Aucune discussion passée (48h).</div>';
-    return;
-  }
-  box.innerHTML = state.history.map(h => `
-    <div class="row-item"><div><strong>${escapeHtml(h.name)}</strong><div class="row-sub">${escapeHtml(h.city)} • ${escapeHtml(h.time || '')}</div></div></div>
-  `).join('');
-}
-
-function openPartnerProfile() {
-  if (!state.partner) return;
-  const p = state.partner;
-  document.getElementById('pm-name').textContent = p.name;
-  document.getElementById('pm-city').textContent = p.city || '';
-  document.getElementById('pm-bio').textContent = p.bio || 'Aucune bio.';
-  const lines = [];
-  if (p.instagram) lines.push(`Instagram : ${escapeHtml(p.instagram)}`);
-  if (p.tiktok) lines.push(`TikTok : ${escapeHtml(p.tiktok)}`);
-  if (p.twitter) lines.push(`X : ${escapeHtml(p.twitter)}`);
-  if (p.whatsapp) lines.push(`WhatsApp : ${escapeHtml(p.whatsapp)}`);
-  document.getElementById('pm-socials').innerHTML = lines.length ? lines.map(l => `<div class="row-item">${l}</div>`).join('') : '<div class="row-sub">Aucun réseau renseigné.</div>';
-  openModal('partner-modal');
-}
-
-async function reportUser() {
-  if (!state.partner) return;
-  if (sb) {
-    try { await sb.from('reports').insert({ reporter_id: clientId, target_id: state.partner.client_id, room_id: state.roomId }); } catch {}
-  }
-  addSysMsg('Signalement enregistré.');
-}
-
-function escapeHtml(s) {
-  return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-function escapeJs(s) {
-  return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-}
-
-init();
-</script>
-</body>
-</html>
+      <div class="modal-top"><h3>🎯 Quiz Infini</h3><button type="button" class="close-x" onclick="closeModal('quiz-modal')">✕</button></div>
+      <div class="row-sub" id="quiz-score-banner">Score : 0 / 0 • Source : Open Trivia DB + local</div>
+      <div class="field">
+        <label>Catégorie</label>
+        <select id="quiz-category" onchange="loadNextInfiniteQuiz()">
+          <option value="any">Toutes catégories</option>
+          <option value="9">Culture générale</option>
+          <option value="18">Informatique & Tech</option>
+          <option value="21">Sport</option>
+          <option value="22">Géographie</option>
+          <option value="23">Histoire</option>
+        </select>
+      </div>
+      <div id="quiz-preview" class="quiz-card">Chargement...</div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn-mini btn-view" style="flex:1" onclick="l
