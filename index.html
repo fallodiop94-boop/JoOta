@@ -1,87 +1,133 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Jootay en direct Sénégal et la Diaspora</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#070b14;--surface:#0f1623;--card:#162033;--border:rgba(255,255,255,.12);--primary:#10b981;--secondary:#38bdf8;--danger:#ef4444;--text:#f8fafc;--muted:#94a3b8}
+:root{
+  --bg:#05070c;--surface:#0b101b;--card:#121a2b;--card-2:#18233a;
+  --border:rgba(255,255,255,.11);--primary:#10b981;--secondary:#38bdf8;
+  --danger:#ef4444;--warn:#f59e0b;--text:#f8fafc;--muted:#94a3b8;
+  --chat-bg:#04060a;--bubble-them:#121a2b;--glass:rgba(11,16,27,.84)
+}
+html[data-theme="light"]{
+  --bg:#f1f5f9;--surface:#ffffff;--card:#f8fafc;--card-2:#e2e8f0;
+  --border:rgba(15,23,42,.12);--primary:#059669;--secondary:#0284c7;
+  --danger:#dc2626;--warn:#d97706;--text:#0f172a;--muted:#475569;
+  --chat-bg:#e8eef5;--bubble-them:#ffffff;--glass:rgba(255,255,255,.88)
+}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--text);display:flex;justify-content:center;height:100dvh;overflow:hidden}
+body{background:var(--bg);color:var(--text);display:flex;justify-content:center;height:100dvh;overflow:hidden;transition:background .25s,color .25s}
 .app{width:100%;max-width:540px;display:flex;flex-direction:column;background:var(--surface);height:100dvh;position:relative;border-left:1px solid var(--border);border-right:1px solid var(--border)}
-header{padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:6px;position:relative;z-index:40}
+header{padding:9px 11px;background:var(--glass);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:6px;position:relative;z-index:40}
 .brand{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;flex-shrink:0}
-.brand-title{font-size:1.25rem;font-weight:900;color:var(--text);letter-spacing:-0.5px}
+.brand-title{font-size:1.2rem;font-weight:900;color:var(--text);letter-spacing:-0.5px}
 .brand-title span{color:var(--primary)}
-.online-pill{font-size:.68rem;font-weight:700;background:rgba(16,185,129,.15);color:#34d399;padding:3px 7px;border-radius:99px;display:flex;align-items:center;gap:4px}
+.online-pill{font-size:.66rem;font-weight:700;background:rgba(16,185,129,.16);color:#34d399;padding:3px 7px;border-radius:99px;display:flex;align-items:center;gap:4px}
+html[data-theme="light"] .online-pill{color:#047857}
 .dot{width:6px;height:6px;background:#10b981;border-radius:50%;animation:blink 1.5s infinite}
-.header-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;position:relative;z-index:45}
+.header-actions{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;position:relative;z-index:45}
+.header-actions::-webkit-scrollbar{display:none}
 .app.in-chat .header-actions .chat-hide{display:none}
-.nav-pill{background:var(--card);color:var(--text);border:1px solid var(--border);padding:6px 8px;border-radius:99px;font-size:.71rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap}
-.nav-pill:active{transform:scale(.96);background:#1f2d47}
+.nav-pill{background:var(--card);color:var(--text);border:1px solid var(--border);padding:6px 8px;border-radius:99px;font-size:.7rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0}
+.nav-pill:active{transform:scale(.96);background:var(--card-2)}
 .nav-pill.icon-only{width:32px;height:32px;padding:0;justify-content:center}
-#partner-bar{display:none;padding:10px 12px;background:#131c2e;border-bottom:1px solid var(--border);justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:25}
+.btn-quiz-brain{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border:1px solid rgba(255,255,255,.18);padding:6px 9px;border-radius:99px;font-size:.72rem;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0;box-shadow:0 4px 14px rgba(239,68,68,.35)}
+.btn-quiz-brain:active{transform:scale(.95)}
+.avatar-mini-btn{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--primary);background:var(--card);overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0}
+.avatar-mini-btn img{width:100%;height:100%;object-fit:cover}
+
+#partner-bar{display:none;padding:9px 12px;background:var(--card);border-bottom:1px solid var(--border);justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:25}
 .p-info{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;min-width:0}
-.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#10b981,#0284c7);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;flex-shrink:0;color:#fff}
-.p-name{font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p-sub{font-size:.72rem;color:var(--secondary)}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#10b981,#0284c7);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;flex-shrink:0;color:#fff;overflow:hidden;border:1px solid var(--border)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.p-name{font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-sub{font-size:.71rem;color:var(--secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p-btns{display:flex;gap:5px;flex-shrink:0}
-.btn-mini{padding:7px 9px;border-radius:10px;border:none;font-size:.74rem;font-weight:700;cursor:pointer}
-.btn-view{background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35)}
+.btn-mini{padding:7px 9px;border-radius:10px;border:none;font-size:.73rem;font-weight:700;cursor:pointer}
+.btn-view{background:rgba(56,189,248,.16);color:var(--secondary);border:1px solid rgba(56,189,248,.35)}
 .btn-add{background:var(--primary);color:#052e16}
-.btn-add:disabled{background:var(--card);color:var(--muted)}
-.btn-rep{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
-#home-view{flex:1;padding:15px 14px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between;gap:13px;position:relative;z-index:10}
+.btn-add:disabled{background:var(--card-2);color:var(--muted)}
+.btn-rep{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
+html[data-theme="light"] .btn-rep{color:#b91c1c}
+
+#home-view{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between;gap:12px;position:relative;z-index:10}
 .hero-box{text-align:center}
-.hero-badge{display:inline-block;background:rgba(56,189,248,.12);color:var(--secondary);font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:8px}
-.hero-box h1{font-size:1.4rem;font-weight:800;line-height:1.25;margin-bottom:6px}
-.hero-box p{font-size:.84rem;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.field label{display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px}
-select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.92rem;outline:0}
+.hero-badge{display:inline-block;background:rgba(56,189,248,.13);color:var(--secondary);font-size:.71rem;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:7px}
+.hero-box h1{font-size:1.35rem;font-weight:800;line-height:1.25;margin-bottom:5px}
+.hero-box p{font-size:.82rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:13px;display:flex;flex-direction:column;gap:10px}
+.field label{display:block;font-size:.74rem;font-weight:700;color:var(--muted);margin-bottom:5px}
+select,input[type=text],textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.9rem;outline:0}
 .topic-chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:var(--bg);border:1px solid var(--border);color:var(--muted);padding:6px 10px;border-radius:99px;font-size:.76rem;font-weight:700;cursor:pointer}
-.chip.active{border-color:var(--primary);color:#34d399;background:rgba(16,185,129,.14)}
-.btn-start{width:100%;padding:13px;border-radius:14px;border:none;background:var(--primary);color:#052e16;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(16,185,129,.25)}
-.wave-btn{width:100%;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;padding:12px 14px;border-radius:14px;font-size:.84rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-#chat-view{display:none;flex:1;flex-direction:column;overflow:hidden;position:relative;z-index:10}
+.chip{background:var(--bg);border:1px solid var(--border);color:var(--muted);padding:6px 10px;border-radius:99px;font-size:.75rem;font-weight:700;cursor:pointer}
+.chip.active{border-color:var(--primary);color:var(--primary);background:rgba(16,185,129,.14)}
+.btn-start{width:100%;padding:12px;border-radius:14px;border:none;background:var(--primary);color:#052e16;font-size:.98rem;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(16,185,129,.25)}
+.home-footer-row{display:flex;gap:8px}
+.wave-btn{flex:1;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);color:var(--secondary);padding:11px 13px;border-radius:14px;font-size:.82rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.privacy-link-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:11px 12px;border-radius:14px;font-size:.78rem;font-weight:700;cursor:pointer}
+
+#chat-view{display:none;flex:1;flex-direction:column;overflow:hidden;position:relative;z-index:10;background:var(--chat-bg)}
 #messages{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
-.bubble{max-width:84%;padding:10px 13px;border-radius:18px;font-size:.92rem;line-height:1.4;word-wrap:break-word}
+.bubble{max-width:84%;padding:10px 13px;border-radius:18px;font-size:.91rem;line-height:1.4;word-wrap:break-word;position:relative}
 .bubble.me{align-self:flex-end;background:var(--primary);color:#052e16;font-weight:500;border-bottom-right-radius:4px}
-.bubble.them{align-self:flex-start;background:var(--card);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:4px}
+.bubble.them{align-self:flex-start;background:var(--bubble-them);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:4px}
 .bubble.sticker-bubble{background:transparent!important;border:none!important;padding:4px!important;max-width:170px}
-.sender-tag{font-size:.7rem;font-weight:700;color:var(--secondary);margin-bottom:3px}
-.sys-msg{align-self:center;font-size:.76rem;color:var(--muted);background:rgba(255,255,255,.06);padding:6px 12px;border-radius:99px;text-align:center}
+.sender-tag{font-size:.69rem;font-weight:700;color:var(--secondary);margin-bottom:3px}
+.msg-meta{font-size:.62rem;opacity:.65;margin-top:4px;text-align:right;cursor:pointer}
+.sys-msg{align-self:center;font-size:.75rem;color:var(--muted);background:rgba(148,163,184,.12);padding:6px 12px;border-radius:99px;text-align:center}
 .bubble video{width:100%;max-height:240px;border-radius:12px;margin-top:6px;background:#000}
 .bubble audio{width:100%;max-width:250px;height:36px;margin-top:6px;display:block}
 .bubble img.chat-img{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:6px;display:block;cursor:pointer}
 .bubble img.sticker-img{width:136px;height:136px;object-fit:contain;display:block;border-radius:14px}
 .sticker-emoji{font-size:4.2rem;line-height:1.05;display:block;text-align:center}
 .bubble a.map-link{display:inline-block;margin-top:6px;font-size:.82rem;font-weight:700;color:inherit;text-decoration:underline}
+
+.typing-bar{display:none;padding:0 14px 6px;font-size:.76rem;color:var(--secondary);align-items:center;gap:6px}
+.typing-bar.active{display:flex}
+.typing-dots span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--secondary);animation:bounce 1.2s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+
+.partner-left-banner{display:none;margin:0 10px 8px;padding:10px 12px;border-radius:14px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.partner-left-banner.active{display:flex}
+.partner-left-banner strong{font-size:.82rem;color:#fca5a5}
+html[data-theme="light"] .partner-left-banner strong{color:#991b1b}
+.banner-actions{display:flex;gap:6px}
+.btn-reconnect{background:var(--primary);color:#052e16;border:none;padding:7px 11px;border-radius:10px;font-size:.76rem;font-weight:800;cursor:pointer}
+
 .quiz-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;margin-top:6px;display:flex;flex-direction:column;gap:6px}
 .quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--secondary);font-weight:700}
 .quiz-q{font-weight:800;font-size:.9rem;color:var(--text)}
 .quiz-opt{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 10px;text-align:left;font-size:.84rem;cursor:pointer;font-weight:600}
 .quiz-opt.picked{border-color:var(--primary);background:rgba(16,185,129,.18)}
 .quiz-opt.wrong{border-color:var(--danger);background:rgba(239,68,68,.18)}
-.quiz-next{background:rgba(56,189,248,.18);color:#7dd3fc;border:1px solid rgba(56,189,248,.4);border-radius:10px;padding:7px 10px;font-size:.8rem;font-weight:800;cursor:pointer;margin-top:4px}
-.composer{padding:7px 8px;background:var(--bg);border-top:1px solid var(--border);display:flex;gap:4px;align-items:center}
-.btn-next{background:var(--danger);color:#fff;border:none;padding:8px 9px;border-radius:12px;font-weight:700;font-size:.75rem;cursor:pointer;flex-shrink:0}
-.composer input{flex:1;padding:9px 11px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:.88rem;min-width:0}
-.btn-icon{width:32px;height:32px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:.86rem;cursor:pointer;flex-shrink:0;background:var(--card);color:var(--text);border:1px solid var(--border)}
-.btn-icon.recording{background:var(--danger);color:#fff;border-color:var(--danger);animation:blink 1s infinite}
-#btn-ice{color:#fbbf24}
-#btn-send{background:var(--primary);color:#052e16;font-weight:800;border:none}
-.modal{display:none;position:fixed;inset:0;background:rgba(7,11,20,.92);z-index:100;justify-content:center;align-items:center;padding:14px}
+.quiz-next{background:rgba(56,189,248,.18);color:var(--secondary);border:1px solid rgba(56,189,248,.4);border-radius:10px;padding:7px 10px;font-size:.8rem;font-weight:800;cursor:pointer;margin-top:4px}
+
+.composer-wrap{background:var(--surface);border-top:1px solid var(--border);position:relative;z-index:20}
+.options-drawer{display:none;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--border);gap:8px;align-items:center;justify-content:space-around;flex-wrap:wrap}
+.options-drawer.open{display:flex}
+.opt-tile{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:12px;font-size:.69rem;font-weight:700;cursor:pointer;min-width:58px}
+.opt-tile span{font-size:1.1rem}
+.opt-tile.recording{background:var(--danger);color:#fff;border-color:var(--danger);animation:blink 1s infinite}
+.composer{padding:7px 8px;display:flex;gap:5px;align-items:center}
+.btn-next{background:var(--danger);color:#fff;border:none;padding:8px 9px;border-radius:12px;font-weight:700;font-size:.74rem;cursor:pointer;flex-shrink:0}
+.btn-drawer-toggle{width:34px;height:34px;border-radius:11px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.95rem;font-weight:800;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.composer input{flex:1;padding:9px 12px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.9rem;min-width:0;outline:0}
+.btn-icon{width:34px;height:34px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:.9rem;cursor:pointer;flex-shrink:0}
+#btn-send{background:var(--primary);color:#052e16;font-weight:800}
+
+.modal{display:none;position:fixed;inset:0;background:rgba(4,7,14,.84);backdrop-filter:blur(6px);z-index:100;justify-content:center;align-items:center;padding:14px}
 .modal.open{display:flex}
-.modal-box{background:var(--card);border:1px solid var(--border);border-radius:18px;width:100%;max-width:450px;padding:16px;display:flex;flex-direction:column;gap:11px;max-height:88dvh;overflow-y:auto}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:20px;width:100%;max-width:450px;padding:16px;display:flex;flex-direction:column;gap:11px;max-height:88dvh;overflow-y:auto}
 .modal-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px}
 .close-x{background:var(--bg);color:var(--text);border:1px solid var(--border);padding:6px 10px;border-radius:10px;cursor:pointer;font-weight:700}
 .row-item{background:var(--bg);padding:10px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);gap:8px}
 .row-sub{font-size:.74rem;color:var(--muted)}
 .empty-state{text-align:center;color:var(--muted);font-size:.86rem;padding:14px 6px}
-.id-chip{font-size:.75rem;color:var(--secondary);background:var(--bg);padding:8px 10px;border-radius:10px;border:1px solid var(--border);word-break:break-all}
+.id-chip{font-size:.75rem;color:var(--secondary);background:var(--bg);padding:8px 10px;border-radius:10px;border:1px solid var(--border);word-break:break-all;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .social-list{display:flex;flex-direction:column;gap:6px;font-size:.86rem}
 .sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .sticker-btn{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:74px}
@@ -91,7 +137,12 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
 .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);padding:10px 12px;border-radius:12px;border:1px solid var(--border);font-size:.84rem}
 .reason-btn{width:100%;text-align:left;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:11px 12px;border-radius:12px;font-weight:700;cursor:pointer}
 .reason-btn.active{border-color:var(--danger);background:rgba(239,68,68,.18);color:#fca5a5}
+.avatar-upload-row{display:flex;align-items:center;gap:12px;background:var(--bg);padding:10px;border-radius:14px;border:1px solid var(--border)}
+.avatar-preview-lg{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--primary);background:var(--card-2);flex-shrink:0}
+.privacy-list{display:flex;flex-direction:column;gap:8px;font-size:.83rem;line-height:1.45;color:var(--muted)}
+.privacy-list strong{color:var(--text)}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
 </style>
 </head>
 <body>
@@ -102,11 +153,16 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
       <div class="online-pill"><span class="dot"></span> <span id="online-count">1</span></div>
     </div>
     <div class="header-actions">
+      <button type="button" class="btn-quiz-brain" title="Quiz Waxtane" onclick="openModal('quiz-modal')">🧠 Quiz</button>
+      <button type="button" class="nav-pill icon-only" id="btn-theme" title="Mode Nuit / Jour" onclick="toggleTheme()">🌙</button>
       <button type="button" class="nav-pill chat-hide" onclick="openModal('groups-modal')">💬 Groupes</button>
       <button type="button" class="nav-pill chat-hide" onclick="openModal('history-modal')">🕒 Passés</button>
-      <button type="button" class="nav-pill chat-hide" onclick="openModal('friends-modal')">👥 Amis (<span id="friends-count">0</span>)</button>
+      <button type="button" class="nav-pill chat-hide" onclick="openModal('friends-modal')">👥 (<span id="friends-count">0</span>)</button>
       <button type="button" class="nav-pill chat-hide" onclick="openModal('add-friend-modal')">➕ Ami</button>
-      <button type="button" class="nav-pill icon-only" title="Mon Profil" onclick="openModal('profile-modal')">👤</button>
+      <button type="button" class="avatar-mini-btn" title="Mon Profil" onclick="openModal('profile-modal')">
+        <img id="hdr-avatar-img" alt="Profil" style="display:none" />
+        <span id="hdr-avatar-fallback" style="font-size:.82rem;font-weight:800">👤</span>
+      </button>
     </div>
   </header>
 
@@ -129,7 +185,7 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
     <div class="hero-box">
       <div class="hero-badge">🇸🇳 100 % Anonyme • Stockage local & Auto-purge 48h</div>
       <h1>Jootay en direct Sénégal et la Diaspora</h1>
-      <p>Rencontres aléatoires, salons thématiques, quiz infinis, vocal & stickers.</p>
+      <p>Rencontres aléatoires, salons thématiques, quiz 🧠, vocal & stickers.</p>
     </div>
 
     <div class="card">
@@ -166,25 +222,69 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
       <button type="button" class="btn-start" id="btn-start" onclick="startMatchmaking()">🚀 Lancer la discussion</button>
     </div>
 
-    <button type="button" class="wave-btn" onclick="openModal('donate-modal')">
-      <span>🐧 Soutenir Jootay (Wave)</span>
-      <span>→</span>
-    </button>
+    <div class="home-footer-row">
+      <button type="button" class="wave-btn" onclick="openModal('donate-modal')">
+        <span>🐧 Soutenir Jootay (Wave)</span>
+        <span>→</span>
+      </button>
+      <button type="button" class="privacy-link-btn" onclick="openModal('privacy-modal')">🔒 Confidentialité</button>
+    </div>
   </div>
 
   <div id="chat-view">
     <div id="messages"></div>
-    <div class="composer">
-      <button type="button" class="btn-next" onclick="requestNextChat()">Suivant</button>
-      <button type="button" id="btn-ice" class="btn-icon" title="Brise-glace" onclick="sendIcebreaker()">💡</button>
-      <button type="button" id="btn-voice" class="btn-icon" title="Enregistrer un vocal" onclick="toggleVoiceRecording()">🎤</button>
-      <button type="button" class="btn-icon" title="Stickers" onclick="openModal('stickers-modal')">🎭</button>
-      <button type="button" class="btn-icon" title="Quiz infini" onclick="openModal('quiz-modal')">🎯</button>
-      <button type="button" class="btn-icon" title="Localisation" onclick="shareLocation()">📍</button>
-      <button type="button" class="btn-icon" title="Photo ou vidéo" onclick="document.getElementById('media-input').click()">📎</button>
-      <input type="file" id="media-input" accept="image/*,video/*" style="display:none" onchange="handleMediaUpload(event)" />
-      <input type="text" id="msg-input" placeholder="Message..." onkeydown="if(event.key==='Enter')sendMessage()" />
-      <button type="button" id="btn-send" class="btn-icon" onclick="sendMessage()">➤</button>
+    <div id="typing-bar" class="typing-bar">
+      <span id="typing-label">L'inconnu est en train d'écrire</span>
+      <span class="typing-dots"><span></span><span></span><span></span></span>
+    </div>
+    <div id="partner-left-banner" class="partner-left-banner">
+      <strong>⚠️ L’interlocuteur a quitté la discussion.</strong>
+      <div class="banner-actions">
+        <button type="button" class="btn-reconnect" onclick="reconnectPartner()">🔄 Reconnexion</button>
+        <button type="button" class="btn-mini btn-rep" onclick="openReportModal()">🚩 Signaler</button>
+      </div>
+    </div>
+    <div class="composer-wrap">
+      <div id="options-drawer" class="options-drawer">
+        <button type="button" class="opt-tile" onclick="sendIcebreaker();toggleOptionsDrawer(false)"><span>💡</span>Idée</button>
+        <button type="button" class="opt-tile" id="btn-voice" onclick="toggleVoiceRecording()"><span>🎤</span>Vocal</button>
+        <button type="button" class="opt-tile" onclick="openModal('stickers-modal');toggleOptionsDrawer(false)"><span>🎭</span>Stickers</button>
+        <button type="button" class="opt-tile" onclick="shareLocation();toggleOptionsDrawer(false)"><span>📍</span>Lieu</button>
+        <button type="button" class="opt-tile" onclick="document.getElementById('media-input').click();toggleOptionsDrawer(false)"><span>📎</span>Média</button>
+      </div>
+      <div class="composer">
+        <button type="button" class="btn-next" onclick="requestNextChat()">Suivant</button>
+        <button type="button" class="btn-drawer-toggle" id="btn-drawer-toggle" title="Plus d'options" onclick="toggleOptionsDrawer()">▴</button>
+        <input type="file" id="media-input" accept="image/*,video/*" style="display:none" onchange="handleMediaUpload(event)" />
+        <input type="text" id="msg-input" placeholder="Message..." oninput="notifyTyping()" onkeydown="if(event.key==='Enter')sendMessage()" />
+        <button type="button" id="btn-send" class="btn-icon" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION QUITTER -->
+  <div class="modal" id="leave-confirm-modal" onclick="closeOnBackdrop(event, 'leave-confirm-modal')">
+    <div class="modal-box" style="max-width:360px;text-align:center">
+      <div class="modal-top"><h3>Quitter la discussion ?</h3><button type="button" class="close-x" onclick="closeModal('leave-confirm-modal')">✕</button></div>
+      <p style="font-size:.88rem;color:var(--muted);line-height:1.45">Voulez-vous vraiment quitter cette discussion et retourner à l’accueil ?</p>
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <button type="button" class="close-x" style="flex:1;padding:11px" onclick="closeModal('leave-confirm-modal')">Rester</button>
+        <button type="button" class="btn-mini btn-rep" style="flex:1;padding:11px" onclick="confirmGoHome()">Quitter vers l’accueil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RÈGLES DE CONFIDENTIALITÉ -->
+  <div class="modal" id="privacy-modal" onclick="closeOnBackdrop(event, 'privacy-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3>🔒 Confidentialité Jootay</h3><button type="button" class="close-x" onclick="closeModal('privacy-modal')">✕</button></div>
+      <div class="privacy-list">
+        <div><strong>1. Anonymat par défaut :</strong> aucun numéro ou e-mail obligatoire pour discuter. Votre ID local reste modifiable.</div>
+        <div><strong>2. Stockage local & auto-purge 48h :</strong> vos vocaux, photos, stickers perso et historiques locaux restent sur votre appareil et expirent après 48h.</div>
+        <div><strong>3. Photo de profil :</strong> vous contrôlez votre avatar ; évitez d’exposer des documents sensibles ou votre adresse exacte.</div>
+        <div><strong>4. Sécurité & signalement :</strong> tout harcèlement, arnaque ou contenu illicite peut être signalé via 🚩.</div>
+      </div>
+      <button type="button" class="btn-start" onclick="acceptPrivacy()">J’accepte et je continue</button>
     </div>
   </div>
 
@@ -192,7 +292,21 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
   <div class="modal" id="profile-modal" onclick="closeOnBackdrop(event, 'profile-modal')">
     <div class="modal-box">
       <div class="modal-top"><h3>👤 Mon Profil</h3><button type="button" class="close-x" onclick="closeModal('profile-modal')">✕</button></div>
-      <div class="id-chip">Mon ID Jootay : <strong id="my-cid-label"></strong></div>
+      <div class="id-chip">
+        <span style="overflow:hidden;text-overflow:ellipsis">ID : <strong id="my-cid-label"></strong></span>
+        <button type="button" class="btn-mini btn-view" onclick="copyMyCid()">Copier</button>
+      </div>
+      <div class="avatar-upload-row">
+        <img id="my-avatar-preview" class="avatar-preview-lg" alt="Avatar" />
+        <div style="display:flex;flex-direction:column;gap:6px;flex:1">
+          <strong style="font-size:.84rem">Photo de profil</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn-mini btn-view" onclick="document.getElementById('avatar-file-input').click()">📷 Choisir</button>
+            <button type="button" class="btn-mini btn-rep" onclick="removeAvatar()">Supprimer</button>
+          </div>
+          <input type="file" id="avatar-file-input" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)" />
+        </div>
+      </div>
       <div class="toggle-row">
         <div>
           <strong>Éco base de données (Stockage local)</strong>
@@ -259,7 +373,7 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
   <!-- QUIZ INFINI -->
   <div class="modal" id="quiz-modal" onclick="closeOnBackdrop(event, 'quiz-modal')">
     <div class="modal-box">
-      <div class="modal-top"><h3>🎯 Quiz Infini</h3><button type="button" class="close-x" onclick="closeModal('quiz-modal')">✕</button></div>
+      <div class="modal-top"><h3>🧠 Quiz Waxtane</h3><button type="button" class="close-x" onclick="closeModal('quiz-modal')">✕</button></div>
       <div class="row-sub" id="quiz-score-banner">Score : 0 / 0 • Source : Open Trivia DB + local</div>
       <div class="field">
         <label>Catégorie</label>
@@ -311,8 +425,13 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
   <div class="modal" id="partner-modal" onclick="closeOnBackdrop(event, 'partner-modal')">
     <div class="modal-box">
       <div class="modal-top"><h3 id="pm-name">Profil</h3><button type="button" class="close-x" onclick="closeModal('partner-modal')">✕</button></div>
-      <div id="pm-city" class="row-sub"></div>
-      <p id="pm-bio" style="font-size:.9rem;line-height:1.4"></p>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div id="pm-avatar" class="avatar" style="width:56px;height:56px;font-size:1.25rem">?</div>
+        <div>
+          <div id="pm-city" class="row-sub"></div>
+          <p id="pm-bio" style="font-size:.88rem;line-height:1.4;margin-top:3px"></p>
+        </div>
+      </div>
       <div id="pm-socials" class="social-list"></div>
       <button type="button" class="btn-start" onclick="closeModal('partner-modal')">Retour</button>
     </div>
@@ -324,6 +443,14 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
       <div class="modal-top"><h3>🐧 Soutenir Jootay</h3><button type="button" class="close-x" onclick="closeModal('donate-modal')">✕</button></div>
       <p style="font-size:.9rem;color:var(--muted);line-height:1.4">Jootay est gratuit et sans publicité.</p>
       <button type="button" class="btn-start" onclick="closeModal('donate-modal')">Merci !</button>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX IMAGE -->
+  <div class="modal" id="lightbox-modal" onclick="closeOnBackdrop(event, 'lightbox-modal')">
+    <div class="modal-box" style="background:transparent;border:none;box-shadow:none;padding:0;align-items:center">
+      <img id="lightbox-img" style="max-width:100%;max-height:78dvh;border-radius:14px;object-fit:contain" alt="Aperçu" />
+      <button type="button" class="close-x" style="margin-top:10px" onclick="closeModal('lightbox-modal')">Fermer</button>
     </div>
   </div>
 </div>
@@ -360,45 +487,27 @@ const defaultRooms = [
   { id: 'group_tech', name: '💻 Tech & Dev Sénégal', topic: 'Code, IA' },
   { id: 'group_diaspora', name: '🌍 Diaspora & Retour au pays', topic: 'Logement, démarches' }
 ];
-
 const topicChoices = ['Libre', 'Entrepreneuriat', 'Études', 'Business', 'Tech & IA', 'Sport', 'Culture'];
-const reportReasons = [
-  'Harcèlement ou intimidation',
-  'Injures / Discours haineux',
-  'Arnaque / Spam / Liens frauduleux',
-  'Contenu sexuel ou choquant',
-  'Usurpation d’identité'
-];
+const reportReasons = ['Harcèlement ou intimidation', 'Injures / Discours haineux', 'Arnaque / Spam / Liens frauduleux', 'Contenu sexuel ou choquant', 'Usurpation d’identité'];
 const defaultStickers = [
-  { label: 'Waxtaan', emoji: '🗣️' },
-  { label: 'Lions', emoji: '🦁' },
-  { label: 'Cœur', emoji: '💚' },
-  { label: 'Mdr', emoji: '😂' },
-  { label: 'Respect', emoji: '🫡' },
-  { label: 'Feu', emoji: '🔥' },
-  { label: 'Thiéb', emoji: '🍲' },
-  { label: 'Wave', emoji: '🐧' }
+  { label: 'Waxtaan', emoji: '🗣️' }, { label: 'Lions', emoji: '🦁' }, { label: 'Cœur', emoji: '💚' }, { label: 'Mdr', emoji: '😂' },
+  { label: 'Respect', emoji: '🫡' }, { label: 'Feu', emoji: '🔥' }, { label: 'Thiéb', emoji: '🍲' }, { label: 'Wave', emoji: '🐧' }
 ];
 const fallbackQuizPool = [
   { q: 'Quelle est la capitale économique du Sénégal ?', options: ['Dakar', 'Thiès', 'Saint-Louis', 'Kaolack'], answer: 'Dakar' },
   { q: 'Que signifie MVP en entrepreneuriat ?', options: ['Minimum Viable Product', 'Most Valuable Partner', 'Market Value Plan', 'Mobile Video Platform'], answer: 'Minimum Viable Product' },
   { q: 'Quel indicateur mesure la marge brute ?', options: ['CA - Coût des ventes', 'Dettes / Capitaux', 'Clics / Impressions', 'Stock / Jours'], answer: 'CA - Coût des ventes' }
 ];
-const icebreakers = [
-  'Nanga def ? Tu bosses ou tu étudies en ce moment ?',
-  'Quel est ton meilleur conseil business au Sénégal ?',
-  'Thiéboudienne ou Yassa ce soir ?'
-];
+const icebreakers = ['Nanga def ? Tu bosses ou tu étudies en ce moment ?', 'Quel est ton meilleur conseil business au Sénégal ?', 'Thiéboudienne ou Yassa ce soir ?'];
 
 function safeJson(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch { return fallback; }
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
 }
 
 const state = {
-  profile: safeJson('jootay_profile', { name: 'Anonyme', city: 'Dakar', bio: '', instagram: '', tiktok: '', twitter: '', whatsapp: '' }),
+  theme: localStorage.getItem('jootay_theme') || 'dark',
+  privacyAccepted: localStorage.getItem('jootay_privacy_ok') === '1',
+  profile: safeJson('jootay_profile', { name: 'Anonyme', city: 'Dakar', bio: '', avatar: '', instagram: '', tiktok: '', twitter: '', whatsapp: '' }),
   history: safeJson('jootay_history', []),
   friends: safeJson('jootay_friends_local', []),
   localStickers: safeJson('jootay_stickers_local', []),
@@ -410,54 +519,108 @@ const state = {
   roomId: null,
   partner: null,
   mode: 'random',
+  partnerLeft: false,
   msgChannel: null,
   queueChannel: null,
   presenceChannel: null,
   recorder: null,
-  audioChunks: []
+  audioChunks: [],
+  typingTimer: null,
+  remoteTypingTimer: null
 };
 
 function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function decodeHtmlEntities(str) { const t = document.createElement('textarea'); t.innerHTML = str || ''; return t.value; }
 
+function applyTheme(theme) {
+  state.theme = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', state.theme);
+  localStorage.setItem('jootay_theme', state.theme);
+  const btn = document.getElementById('btn-theme');
+  if (btn) btn.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+}
+function toggleTheme() { applyTheme(state.theme === 'dark' ? 'light' : 'dark'); }
+
+function acceptPrivacy() {
+  state.privacyAccepted = true;
+  localStorage.setItem('jootay_privacy_ok', '1');
+  closeModal('privacy-modal');
+}
+
+function renderAvatarVisuals() {
+  const av = state.profile.avatar || '';
+  const hdrImg = document.getElementById('hdr-avatar-img');
+  const hdrFb = document.getElementById('hdr-avatar-fallback');
+  const prev = document.getElementById('my-avatar-preview');
+  if (av) {
+    if (hdrImg) { hdrImg.src = av; hdrImg.style.display = 'block'; }
+    if (hdrFb) hdrFb.style.display = 'none';
+    if (prev) prev.src = av;
+  } else {
+    if (hdrImg) { hdrImg.style.display = 'none'; hdrImg.removeAttribute('src'); }
+    if (hdrFb) { hdrFb.style.display = 'block'; hdrFb.textContent = (state.profile.name || '👤')[0].toUpperCase(); }
+    if (prev) prev.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" fill="#18233a"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="60">👤</text></svg>');
+  }
+}
+
+function handleAvatarUpload(e) {
+  const file = e.target.files?.[0]; e.target.value = ''; if (!file) return;
+  const img = new Image();
+  const reader = new FileReader();
+  reader.onload = () => {
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const size = 240;
+      canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      state.profile.avatar = canvas.toDataURL('image/jpeg', 0.82);
+      renderAvatarVisuals();
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function removeAvatar() { state.profile.avatar = ''; renderAvatarVisuals(); }
+
+function copyMyCid() {
+  navigator.clipboard?.writeText(clientId).catch(() => {});
+  addSysMsg('ID Jootay copié.');
+}
+
+function toggleOptionsDrawer(force) {
+  const drawer = document.getElementById('options-drawer');
+  const btn = document.getElementById('btn-drawer-toggle');
+  if (!drawer) return;
+  const open = typeof force === 'boolean' ? force : !drawer.classList.contains('open');
+  drawer.classList.toggle('open', open);
+  if (btn) btn.textContent = open ? '▾' : '▴';
+}
+
 function renderTopicChips() {
   const box = document.getElementById('topic-chips');
   if (!box) return;
-  box.innerHTML = topicChoices.map((t, i) =>
-    `<button type="button" class="chip ${state.selectedTopic === t ? 'active' : ''}" data-idx="${i}">${escapeHtml(t)}</button>`
-  ).join('');
+  box.innerHTML = topicChoices.map((t, i) => `<button type="button" class="chip ${state.selectedTopic === t ? 'active' : ''}" data-idx="${i}">${escapeHtml(t)}</button>`).join('');
   box.querySelectorAll('.chip').forEach(btn => {
-    btn.onclick = () => {
-      state.selectedTopic = topicChoices[Number(btn.dataset.idx)] || 'Libre';
-      renderTopicChips();
-    };
+    btn.onclick = () => { state.selectedTopic = topicChoices[Number(btn.dataset.idx)] || 'Libre'; renderTopicChips(); };
   });
 }
 
 function renderReportReasons() {
   const box = document.getElementById('report-reasons');
   if (!box) return;
-  box.innerHTML = reportReasons.map((r, i) =>
-    `<button type="button" class="reason-btn ${state.selectedReportReason === r ? 'active' : ''}" data-idx="${i}">${escapeHtml(r)}</button>`
-  ).join('');
+  box.innerHTML = reportReasons.map((r, i) => `<button type="button" class="reason-btn ${state.selectedReportReason === r ? 'active' : ''}" data-idx="${i}">${escapeHtml(r)}</button>`).join('');
   box.querySelectorAll('.reason-btn').forEach(btn => {
-    btn.onclick = () => {
-      state.selectedReportReason = reportReasons[Number(btn.dataset.idx)] || reportReasons[0];
-      renderReportReasons();
-    };
+    btn.onclick = () => { state.selectedReportReason = reportReasons[Number(btn.dataset.idx)] || reportReasons[0]; renderReportReasons(); };
   });
 }
-
-function openReportModal() {
-  renderReportReasons();
-  const d = document.getElementById('report-details');
-  if (d) d.value = '';
-  openModal('report-modal');
-}
+function openReportModal() { renderReportReasons(); const d = document.getElementById('report-details'); if (d) d.value = ''; openModal('report-modal'); }
 
 function openModal(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
+  const el = document.getElementById(id); if (!el) return;
   el.classList.add('open');
   if (id === 'friends-modal') { renderFriendsLocal(); syncFriendsAsync(); }
   if (id === 'history-modal') renderHistory();
@@ -465,15 +628,35 @@ function openModal(id) {
   if (id === 'quiz-modal') loadNextInfiniteQuiz();
   if (id === 'stickers-modal') renderStickersModal();
   if (id === 'report-modal') renderReportReasons();
+  if (id === 'profile-modal') renderAvatarVisuals();
 }
 function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
 function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
 
-function requestGoHome() { if (state.roomId && !confirm('Retourner à l’accueil et quitter la discussion ?')) return; goHome(); }
-function requestNextChat() { if (state.roomId && !confirm('Passer au partenaire suivant ?')) return; startMatchmaking(); }
+function requestGoHome() {
+  if (!state.roomId) return confirmGoHome();
+  openModal('leave-confirm-modal');
+}
+function confirmGoHome() {
+  closeModal('leave-confirm-modal');
+  notifyRoomEvent('leave');
+  goHome();
+}
+function requestNextChat() {
+  if (state.roomId && !state.partnerLeft && !confirm('Passer au partenaire suivant ?')) return;
+  notifyRoomEvent('leave');
+  startMatchmaking();
+}
+function reconnectPartner() {
+  setPartnerLeftBanner(false);
+  startMatchmaking();
+}
 
 function goHome() {
   stopVoiceIfRecording();
+  toggleOptionsDrawer(false);
+  setTypingIndicator(false);
+  setPartnerLeftBanner(false);
   leaveQueue(); cleanupRoomChannel();
   state.roomId = null; state.partner = null;
   document.getElementById('app-root')?.classList.remove('in-chat');
@@ -482,15 +665,44 @@ function goHome() {
   const hv = document.getElementById('home-view'); if (hv) hv.style.display = 'flex';
 }
 
-function openChatView(title, subtitle, initial) {
+function setPartnerLeftBanner(active) {
+  state.partnerLeft = !!active;
+  document.getElementById('partner-left-banner')?.classList.toggle('active', !!active);
+  const sub = document.getElementById('p-sub');
+  if (sub && state.partner) {
+    sub.textContent = active ? 'Déconnecté' : (state.mode === 'group' ? 'Groupe (48h)' : `${state.partner.city || 'En ligne'} • ${state.selectedTopic}`);
+  }
+}
+
+function setTypingIndicator(active, name) {
+  const bar = document.getElementById('typing-bar');
+  const lbl = document.getElementById('typing-label');
+  if (!bar) return;
+  if (lbl && name) lbl.textContent = `${name} est en train d'écrire`;
+  bar.classList.toggle('active', !!active);
+}
+
+function setAvatarElement(el, avatarUrl, fallbackText) {
+  if (!el) return;
+  if (avatarUrl) {
+    el.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="avatar" />`;
+  } else {
+    el.textContent = fallbackText || '?';
+  }
+}
+
+function openChatView(title, subtitle, initial, avatarUrl = '') {
   document.getElementById('app-root')?.classList.add('in-chat');
   document.getElementById('home-view').style.display = 'none';
   document.getElementById('chat-view').style.display = 'flex';
   document.getElementById('partner-bar').style.display = 'flex';
   document.getElementById('p-name').textContent = title;
   document.getElementById('p-sub').textContent = subtitle;
-  document.getElementById('p-init').textContent = initial;
+  setAvatarElement(document.getElementById('p-init'), avatarUrl, initial);
   document.getElementById('messages').innerHTML = '';
+  setTypingIndicator(false);
+  setPartnerLeftBanner(false);
+  toggleOptionsDrawer(false);
 }
 
 function openMediaDB() {
@@ -502,7 +714,6 @@ function openMediaDB() {
     req.onerror = () => reject(req.error);
   });
 }
-
 async function saveLocalMedia(id, blobOrFile, mimeType) {
   try {
     const db = await openMediaDB();
@@ -510,7 +721,6 @@ async function saveLocalMedia(id, blobOrFile, mimeType) {
     return 'local:' + id;
   } catch { return URL.createObjectURL(blobOrFile); }
 }
-
 async function getLocalMediaUrl(ref) {
   const id = ref.replace('local:', '');
   try {
@@ -522,13 +732,11 @@ async function getLocalMediaUrl(ref) {
     });
   } catch { return null; }
 }
-
 function getLocalMessages(roomId) {
   const all = safeJson('jootay_msgs_local', {});
   const cutoff = Date.now() - RETENTION_MS;
   return (all[roomId] || []).filter(m => (m.ts || Date.now()) >= cutoff);
 }
-
 function saveLocalMessage(roomId, row) {
   const all = safeJson('jootay_msgs_local', {});
   const list = getLocalMessages(roomId);
@@ -536,7 +744,6 @@ function saveLocalMessage(roomId, row) {
   all[roomId] = list.slice(-120);
   try { localStorage.setItem('jootay_msgs_local', JSON.stringify(all)); } catch {}
 }
-
 function toggleLocalFirst(checked) { state.localFirst = !!checked; localStorage.setItem('jootay_local_first', checked ? '1' : '0'); }
 function clearLocalCache() {
   localStorage.removeItem('jootay_msgs_local');
@@ -552,16 +759,17 @@ async function saveProfile() {
     name: document.getElementById('my-name').value.trim() || 'Anonyme',
     city: document.getElementById('my-city').value.trim() || 'Sénégal',
     bio: document.getElementById('my-bio').value.trim() || '',
+    avatar: state.profile.avatar || '',
     instagram: document.getElementById('my-ig').value.trim() || '',
     tiktok: document.getElementById('my-tt').value.trim() || '',
     twitter: document.getElementById('my-x').value.trim() || '',
     whatsapp: document.getElementById('my-wa').value.trim() || ''
   };
   localStorage.setItem('jootay_profile', JSON.stringify(state.profile));
+  renderAvatarVisuals();
   closeModal('profile-modal');
   if (sb) { try { await upsertProfile(); } catch {} }
 }
-
 async function upsertProfile() {
   if (!sb) return;
   await sb.from('profiles').upsert({
@@ -589,23 +797,15 @@ function setupPresence() {
 }
 
 function renderGroupsList(customGroups) {
-  const container = document.getElementById('groups-list');
-  if (!container) return;
+  const container = document.getElementById('groups-list'); if (!container) return;
   const all = [...(customGroups || []).map(g => ({ id: g.id, name: '✨ ' + g.name, topic: g.topic || 'Groupe 48h' })), ...defaultRooms];
   container.innerHTML = all.map((r, i) => `
-    <div class="row-item">
-      <div><strong>${escapeHtml(r.name)}</strong><div class="row-sub">${escapeHtml(r.topic)}</div></div>
-      <button type="button" class="btn-mini btn-add" data-gidx="${i}">Rejoindre</button>
-    </div>
+    <div class="row-item"><div><strong>${escapeHtml(r.name)}</strong><div class="row-sub">${escapeHtml(r.topic)}</div></div><button type="button" class="btn-mini btn-add" data-gidx="${i}">Rejoindre</button></div>
   `).join('');
   container.querySelectorAll('.btn-add').forEach(btn => {
-    btn.onclick = () => {
-      const room = all[Number(btn.dataset.gidx)];
-      if (room) joinGroup(room.id, room.name);
-    };
+    btn.onclick = () => { const room = all[Number(btn.dataset.gidx)]; if (room) joinGroup(room.id, room.name); };
   });
 }
-
 async function syncGroupsAsync() {
   if (!sb) return;
   try {
@@ -614,7 +814,6 @@ async function syncGroupsAsync() {
     if (Array.isArray(data)) renderGroupsList(data);
   } catch {}
 }
-
 async function createCustomGroup() {
   const name = document.getElementById('new-group-name').value.trim();
   const topic = document.getElementById('new-group-topic').value.trim();
@@ -639,11 +838,9 @@ async function startMatchmaking() {
   const gender = document.getElementById('filter-gender').value;
   const city = document.getElementById('filter-city').value;
   const interests = [state.selectedTopic, document.getElementById('filter-interests').value.trim()].filter(Boolean).join(' • ');
-
   if (!sb) return joinGroup('local_salon', `Salon ${state.selectedTopic}`);
   openChatView('Recherche...', `Sujet : ${state.selectedTopic}`, '⏳');
   addSysMsg(`Recherche d’un partenaire (${state.selectedTopic})...`);
-
   try {
     const cutoff = new Date(Date.now() - RETENTION_MS).toISOString();
     const { data: waiting } = await sb.from('queue').select('*').neq('client_id', clientId).is('matched_room', null).gte('created_at', cutoff).limit(1);
@@ -669,16 +866,13 @@ async function startMatchmaking() {
 
 async function enterRandomRoom(roomId, partnerId) {
   state.mode = 'random';
-  let partner = { client_id: partnerId, name: 'Inconnu', city: 'Sénégal', bio: '' };
-  try {
-    const { data } = await sb.from('profiles').select('*').eq('client_id', partnerId).limit(1);
-    if (data?.[0]) partner = data[0];
-  } catch {}
+  let partner = { client_id: partnerId, name: 'Inconnu', city: 'Sénégal', bio: '', avatar: '' };
+  try { const { data } = await sb.from('profiles').select('*').eq('client_id', partnerId).limit(1); if (data?.[0]) partner = { ...partner, ...data[0] }; } catch {}
   state.partner = partner;
   state.history.unshift({ name: partner.name, city: partner.city, ts: Date.now(), time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) });
   state.history = state.history.slice(0, 25);
   localStorage.setItem('jootay_history', JSON.stringify(state.history));
-  openChatView(partner.name, `${partner.city} • ${state.selectedTopic}`, partner.name[0].toUpperCase());
+  openChatView(partner.name, `${partner.city} • ${state.selectedTopic}`, partner.name[0].toUpperCase(), partner.avatar || '');
   const bf = document.getElementById('btn-friend');
   if (bf) { bf.style.display = 'inline-block'; bf.disabled = state.friends.some(f => f.friend_id === partner.client_id); }
   subscribeRoom(roomId);
@@ -688,11 +882,22 @@ function joinGroup(roomId, title) {
   closeModal('groups-modal');
   leaveQueue();
   state.mode = 'group';
-  state.partner = { client_id: roomId, name: title, city: 'Salon public', bio: title };
-  openChatView(title, 'Groupe (48h)', '💬');
-  const bf = document.getElementById('btn-friend');
-  if (bf) bf.style.display = 'none';
+  state.partner = { client_id: roomId, name: title, city: 'Salon public', bio: title, avatar: '' };
+  openChatView(title, 'Groupe (48h)', '💬', '');
+  const bf = document.getElementById('btn-friend'); if (bf) bf.style.display = 'none';
   subscribeRoom(roomId);
+}
+
+function notifyRoomEvent(event) {
+  if (!sb || !state.msgChannel || !state.roomId) return;
+  try { state.msgChannel.send({ type: 'broadcast', event, payload: { sender_id: clientId, sender_name: state.profile.name, avatar: state.profile.avatar || '' } }); } catch {}
+}
+
+function notifyTyping() {
+  if (!state.roomId) return;
+  clearTimeout(state.typingTimer);
+  notifyRoomEvent('typing');
+  state.typingTimer = setTimeout(() => {}, 1200);
 }
 
 function cleanupRoomChannel() { if (sb && state.msgChannel) { try { sb.removeChannel(state.msgChannel); } catch {} state.msgChannel = null; } }
@@ -708,27 +913,35 @@ async function subscribeRoom(roomId) {
     (data || []).forEach(renderMessageRow);
     state.msgChannel = sb.channel('msgs_' + roomId)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `room_id=eq.${roomId}` }, (payload) => {
-        if (payload.new.sender_id !== clientId) { saveLocalMessage(roomId, payload.new); renderMessageRow(payload.new); }
-      }).subscribe();
+        if (payload.new.sender_id !== clientId) {
+          setTypingIndicator(false);
+          saveLocalMessage(roomId, payload.new);
+          renderMessageRow(payload.new);
+        }
+      })
+      .on('broadcast', { event: 'typing' }, (payload) => {
+        if (payload?.payload?.sender_id === clientId || state.mode === 'group') return;
+        const who = payload?.payload?.sender_name || state.partner?.name || "L'inconnu";
+        setTypingIndicator(true, who);
+        clearTimeout(state.remoteTypingTimer);
+        state.remoteTypingTimer = setTimeout(() => setTypingIndicator(false), 2400);
+      })
+      .on('broadcast', { event: 'leave' }, (payload) => {
+        if (payload?.payload?.sender_id === clientId || state.mode === 'group') return;
+        setTypingIndicator(false);
+        addSysMsg('L’interlocuteur a quitté la discussion.');
+        setPartnerLeftBanner(true);
+      })
+      .subscribe();
   } catch {}
 }
 
-function stopVoiceIfRecording() {
-  if (state.recorder && state.recorder.state === 'recording') {
-    try { state.recorder.stop(); } catch {}
-  }
-}
-
+function stopVoiceIfRecording() { if (state.recorder && state.recorder.state === 'recording') { try { state.recorder.stop(); } catch {} } }
 async function toggleVoiceRecording() {
   if (!state.roomId) return;
   const btn = document.getElementById('btn-voice');
-  if (state.recorder && state.recorder.state === 'recording') {
-    state.recorder.stop();
-    return;
-  }
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    return addSysMsg('Enregistrement vocal non supporté sur ce navigateur.');
-  }
+  if (state.recorder && state.recorder.state === 'recording') { state.recorder.stop(); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return addSysMsg('Enregistrement vocal non supporté.');
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     state.audioChunks = [];
@@ -738,14 +951,12 @@ async function toggleVoiceRecording() {
     rec.onstop = async () => {
       stream.getTracks().forEach(t => t.stop());
       btn?.classList.remove('recording');
-      if (btn) btn.textContent = '🎤';
       const blob = new Blob(state.audioChunks, { type: rec.mimeType || 'audio/webm' });
       state.recorder = null;
       if (!blob.size) return;
       const localRef = await saveLocalMedia('v_' + Math.random().toString(36).slice(2, 10), blob, blob.type);
-      if (state.localFirst || !sb) {
-        return emitMessage('audio', '🎤 Vocal (local)', { media_url: localRef });
-      }
+      toggleOptionsDrawer(false);
+      if (state.localFirst || !sb) return emitMessage('audio', '🎤 Vocal (local)', { media_url: localRef });
       const ext = blob.type.includes('mp4') ? 'm4a' : 'webm';
       const path = `${state.roomId}/${clientId}_${Date.now()}.${ext}`;
       const { error } = await sb.storage.from(VIDEO_BUCKET).upload(path, blob, { contentType: blob.type });
@@ -755,18 +966,14 @@ async function toggleVoiceRecording() {
     };
     rec.start();
     btn?.classList.add('recording');
-    if (btn) btn.textContent = '⏹';
-    addSysMsg('Enregistrement vocal en cours... appuie sur ⏹ pour envoyer.');
-  } catch {
-    addSysMsg('Accès micro refusé.');
-  }
+    addSysMsg('Vocal en cours... rappuie sur Vocal pour envoyer.');
+  } catch { addSysMsg('Accès micro refusé.'); }
 }
 
 function updateQuizScoreBanner() {
   const el = document.getElementById('quiz-score-banner');
   if (el) el.textContent = `Score : ${state.quizScore.correct} / ${state.quizScore.total} • Source : Open Trivia DB + local`;
 }
-
 async function fetchInfiniteQuizQuestion() {
   const cat = document.getElementById('quiz-category')?.value || 'any';
   const catParam = cat === 'any' ? '' : `&category=${encodeURIComponent(cat)}`;
@@ -784,16 +991,13 @@ async function fetchInfiniteQuizQuestion() {
   const f = fallbackQuizPool[Math.floor(Math.random() * fallbackQuizPool.length)];
   return { ...f, options: [...f.options].sort(() => Math.random() - 0.5) };
 }
-
 async function loadNextInfiniteQuiz() {
-  const box = document.getElementById('quiz-preview');
-  if (!box) return;
+  const box = document.getElementById('quiz-preview'); if (!box) return;
   box.textContent = 'Chargement...';
   const qItem = await fetchInfiniteQuizQuestion();
   state.activeQuiz = qItem;
-  box.innerHTML = `<div class="quiz-q">🎯 ${escapeHtml(qItem.q)}</div>` + qItem.options.map(o => `<div class="quiz-opt">${escapeHtml(o)}</div>`).join('');
+  box.innerHTML = `<div class="quiz-q">🧠 ${escapeHtml(qItem.q)}</div>` + qItem.options.map(o => `<div class="quiz-opt">${escapeHtml(o)}</div>`).join('');
 }
-
 async function sendActiveQuizToChat() {
   if (!state.roomId || !state.activeQuiz) return;
   closeModal('quiz-modal');
@@ -801,8 +1005,7 @@ async function sendActiveQuizToChat() {
 }
 
 async function renderMessageRow(row) {
-  const box = document.getElementById('messages');
-  if (!box) return;
+  const box = document.getElementById('messages'); if (!box) return;
   if (row.kind === 'sys') {
     const el = document.createElement('div'); el.className = 'sys-msg'; el.textContent = row.content; box.appendChild(el);
   } else {
@@ -825,58 +1028,54 @@ async function renderMessageRow(row) {
       try { quiz = JSON.parse(row.content); } catch {}
       const card = document.createElement('div'); card.className = 'quiz-card';
       const meta = document.createElement('div'); meta.className = 'quiz-meta';
-      meta.innerHTML = `<span>🎯 Quiz</span><span>Score: ${state.quizScore.correct}/${state.quizScore.total}</span>`;
+      meta.innerHTML = `<span>🧠 Quiz</span><span>Score: ${state.quizScore.correct}/${state.quizScore.total}</span>`;
       card.appendChild(meta);
       const qEl = document.createElement('div'); qEl.className = 'quiz-q'; qEl.textContent = quiz.q; card.appendChild(qEl);
-
       let answered = false;
       const nextBtn = document.createElement('button');
-      nextBtn.type = 'button'; nextBtn.className = 'quiz-next'; nextBtn.textContent = '➡️ Quiz suivant';
-      nextBtn.style.display = 'none';
-      nextBtn.onclick = async () => {
-        nextBtn.textContent = 'Chargement...';
-        const nextQ = await fetchInfiniteQuizQuestion();
-        await emitMessage('quiz', JSON.stringify(nextQ));
-      };
+      nextBtn.type = 'button'; nextBtn.className = 'quiz-next'; nextBtn.textContent = '➡️ Quiz suivant'; nextBtn.style.display = 'none';
+      nextBtn.onclick = async () => { nextBtn.textContent = 'Chargement...'; const nextQ = await fetchInfiniteQuizQuestion(); await emitMessage('quiz', JSON.stringify(nextQ)); };
       (quiz.options || []).forEach(opt => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-opt'; b.textContent = opt;
         b.onclick = async () => {
-          if (answered) return;
-          answered = true;
-          state.quizScore.total += 1;
+          if (answered) return; answered = true; state.quizScore.total += 1;
           const isOk = quiz.answer && opt === quiz.answer;
           if (isOk) state.quizScore.correct += 1;
           localStorage.setItem('jootay_quiz_score', JSON.stringify(state.quizScore));
           updateQuizScoreBanner();
-          meta.innerHTML = `<span>🎯 Quiz</span><span>Score: ${state.quizScore.correct}/${state.quizScore.total}</span>`;
+          meta.innerHTML = `<span>🧠 Quiz</span><span>Score: ${state.quizScore.correct}/${state.quizScore.total}</span>`;
           b.classList.add(isOk || !quiz.answer ? 'picked' : 'wrong');
           nextBtn.style.display = 'block';
-          await emitMessage('text', `🎯 ${opt}${quiz.answer ? (isOk ? ' ✅' : ` ❌ (Rép: ${quiz.answer})`) : ''}`);
+          await emitMessage('text', `🧠 ${opt}${quiz.answer ? (isOk ? ' ✅' : ` ❌ (Rép: ${quiz.answer})`) : ''}`);
         };
         card.appendChild(b);
       });
-      card.appendChild(nextBtn);
-      el.appendChild(card);
+      card.appendChild(nextBtn); el.appendChild(card);
     } else {
       el.appendChild(document.createTextNode(row.content || ''));
     }
 
     let mediaUrl = row.media_url;
     if (mediaUrl && mediaUrl.startsWith('local:')) mediaUrl = await getLocalMediaUrl(mediaUrl);
-    if (row.kind === 'audio' && mediaUrl) {
-      const aud = document.createElement('audio'); aud.src = mediaUrl; aud.controls = true; el.appendChild(aud);
-    }
+    if (row.kind === 'audio' && mediaUrl) { const aud = document.createElement('audio'); aud.src = mediaUrl; aud.controls = true; el.appendChild(aud); }
     if (row.kind === 'image' && mediaUrl) {
       const img = document.createElement('img'); img.src = mediaUrl; img.className = 'chat-img'; img.loading = 'lazy';
-      img.onclick = () => window.open(mediaUrl, '_blank'); el.appendChild(img);
+      img.onclick = () => { const lb = document.getElementById('lightbox-img'); if (lb) lb.src = mediaUrl; openModal('lightbox-modal'); };
+      el.appendChild(img);
     }
-    if (row.kind === 'video' && mediaUrl) {
-      const vid = document.createElement('video'); vid.src = mediaUrl; vid.controls = true; vid.playsInline = true; el.appendChild(vid);
-    }
+    if (row.kind === 'video' && mediaUrl) { const vid = document.createElement('video'); vid.src = mediaUrl; vid.controls = true; vid.playsInline = true; el.appendChild(vid); }
     if (row.kind === 'location' && row.lat != null && row.lng != null) {
       const a = document.createElement('a'); a.className = 'map-link';
       a.href = `https://www.google.com/maps?q=${row.lat},${row.lng}`; a.target = '_blank'; a.rel = 'noopener';
       a.textContent = 'Ouvrir dans Google Maps'; el.appendChild(a);
+    }
+    if (row.kind === 'text' || row.kind === 'ice') {
+      const meta = document.createElement('div');
+      meta.className = 'msg-meta';
+      const timeStr = new Date(row.ts || Date.now()).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      meta.textContent = `${timeStr} • Copier`;
+      meta.onclick = () => { navigator.clipboard?.writeText(row.content || '').catch(() => {}); meta.textContent = `${timeStr} • Copié`; };
+      el.appendChild(meta);
     }
     box.appendChild(el);
   }
@@ -884,34 +1083,31 @@ async function renderMessageRow(row) {
 }
 
 function addSysMsg(text) { renderMessageRow({ kind: 'sys', content: text }); }
-
 async function emitMessage(kind, content, extra = {}) {
   if (!state.roomId) return;
-  const row = { room_id: state.roomId, sender_id: clientId, sender_name: state.profile.name, kind, content, media_url: extra.media_url || null, lat: extra.lat ?? null, lng: extra.lng ?? null };
+  const row = { room_id: state.roomId, sender_id: clientId, sender_name: state.profile.name, kind, content, media_url: extra.media_url || null, lat: extra.lat ?? null, lng: extra.lng ?? null, ts: Date.now() };
   saveLocalMessage(state.roomId, row);
   await renderMessageRow(row);
   if (!sb) return;
-  const syncRow = { ...row };
+  const syncRow = { room_id: row.room_id, sender_id: row.sender_id, sender_name: row.sender_name, kind: row.kind, content: row.content, media_url: row.media_url, lat: row.lat, lng: row.lng };
   if (syncRow.media_url && syncRow.media_url.startsWith('local:')) { syncRow.media_url = null; syncRow.content = (kind === 'sticker' ? '🎭 Sticker local' : '📎 Média local'); }
   try { await sb.from('messages').insert(syncRow); } catch {}
 }
 
-function sendMessage() { const i = document.getElementById('msg-input'); const t = i.value.trim(); if (!t || !state.roomId) return; i.value = ''; emitMessage('text', t); }
+function sendMessage() {
+  const i = document.getElementById('msg-input'); const t = i.value.trim(); if (!t || !state.roomId) return;
+  i.value = ''; setTypingIndicator(false); emitMessage('text', t);
+}
 function sendIcebreaker() { if (state.roomId) emitMessage('ice', icebreakers[Math.floor(Math.random() * icebreakers.length)]); }
 
 function renderStickersModal() {
   const defBox = document.getElementById('default-stickers');
   defBox.innerHTML = defaultStickers.map((s, i) => `<button type="button" class="sticker-btn" data-sidx="${i}"><span>${s.emoji}</span><small>${escapeHtml(s.label)}</small></button>`).join('');
-  defBox.querySelectorAll('.sticker-btn').forEach(btn => {
-    btn.onclick = () => { closeModal('stickers-modal'); emitMessage('sticker', defaultStickers[Number(btn.dataset.sidx)].emoji); };
-  });
+  defBox.querySelectorAll('.sticker-btn').forEach(btn => { btn.onclick = () => { closeModal('stickers-modal'); emitMessage('sticker', defaultStickers[Number(btn.dataset.sidx)].emoji); }; });
   const cusBox = document.getElementById('custom-stickers');
   cusBox.innerHTML = state.localStickers.map((st, idx) => `<button type="button" class="sticker-btn" data-cidx="${idx}"><img src="${st.dataUrl}" alt="sticker" /><small>Perso</small></button>`).join('');
-  cusBox.querySelectorAll('.sticker-btn').forEach(btn => {
-    btn.onclick = () => { const st = state.localStickers[Number(btn.dataset.cidx)]; if (st) { closeModal('stickers-modal'); emitMessage('sticker', '🎭', { media_url: st.dataUrl }); } };
-  });
+  cusBox.querySelectorAll('.sticker-btn').forEach(btn => { btn.onclick = () => { const st = state.localStickers[Number(btn.dataset.cidx)]; if (st) { closeModal('stickers-modal'); emitMessage('sticker', '🎭', { media_url: st.dataUrl }); } }; });
 }
-
 function downloadStickerPack(packName) {
   const items = packName === 'Business' ? ['💼', '📈', '🤝', '💡'] : ['🦁', '🍲', '🐧', '🔥'];
   items.forEach((em, i) => {
@@ -925,7 +1121,6 @@ function downloadStickerPack(packName) {
   try { localStorage.setItem('jootay_stickers_local', JSON.stringify(state.localStickers)); } catch {}
   renderStickersModal();
 }
-
 function saveLocalSticker(e) {
   const file = e.target.files?.[0]; e.target.value = ''; if (!file) return;
   const reader = new FileReader();
@@ -937,7 +1132,6 @@ function saveLocalSticker(e) {
   };
   reader.readAsDataURL(file);
 }
-
 function shareLocation() {
   if (!state.roomId || !navigator.geolocation) return addSysMsg('Géolocalisation indisponible.');
   navigator.geolocation.getCurrentPosition(
@@ -945,7 +1139,6 @@ function shareLocation() {
     () => addSysMsg('Permission localisation refusée.')
   );
 }
-
 async function handleMediaUpload(e) {
   const file = e.target.files?.[0]; e.target.value = ''; if (!file || !state.roomId) return;
   const isImage = file.type.startsWith('image/'); const isVideo = file.type.startsWith('video/');
@@ -974,78 +1167,54 @@ function upsertFriendLocal(friend_id, friend_name, friend_city) {
   state.friends.unshift({ friend_id, friend_name, friend_city });
   localStorage.setItem('jootay_friends_local', JSON.stringify(state.friends));
 }
-
 function renderFriendsLocal() {
   const fc = document.getElementById('friends-count'); if (fc) fc.textContent = state.friends.length;
   const box = document.getElementById('friends-list'); if (!box) return;
   box.innerHTML = state.friends.length ? state.friends.map((f, i) => `
     <div class="row-item"><div><strong>${escapeHtml(f.friend_name)}</strong><div class="row-sub">${escapeHtml(f.friend_city)} • ${escapeHtml(f.friend_id)}</div></div><button type="button" class="btn-mini btn-view" data-fidx="${i}">Discuter</button></div>
   `).join('') : '<div class="empty-state">Aucun ami pour le moment.</div>';
-  box.querySelectorAll('.btn-view').forEach(btn => {
-    btn.onclick = () => {
-      const f = state.friends[Number(btn.dataset.fidx)];
-      if (f) openFriendRoom(f.friend_id, f.friend_name, f.friend_city);
-    };
-  });
+  box.querySelectorAll('.btn-view').forEach(btn => { btn.onclick = () => { const f = state.friends[Number(btn.dataset.fidx)]; if (f) openFriendRoom(f.friend_id, f.friend_name, f.friend_city); }; });
 }
-
 async function syncFriendsAsync() {
   if (!sb) return;
   try {
     const { data } = await sb.from('friendships').select('*').eq('owner_id', clientId);
-    if (Array.isArray(data) && data.length) {
-      state.friends = data;
-      localStorage.setItem('jootay_friends_local', JSON.stringify(state.friends));
-      renderFriendsLocal();
-    }
+    if (Array.isArray(data) && data.length) { state.friends = data; localStorage.setItem('jootay_friends_local', JSON.stringify(state.friends)); renderFriendsLocal(); }
   } catch {}
 }
-
 async function addFriendByQuery() {
-  const q = document.getElementById('friend-query').value.trim();
-  const statusEl = document.getElementById('add-friend-status');
-  if (!q) return;
+  const q = document.getElementById('friend-query').value.trim(); const statusEl = document.getElementById('add-friend-status'); if (!q) return;
   let target = { client_id: q, name: q, city: 'Sénégal' };
-  if (sb) {
-    try { const { data } = await sb.from('profiles').select('*').or(`client_id.eq.${q},name.eq.${q}`).limit(1); if (data?.[0]) target = data[0]; } catch {}
-  }
+  if (sb) { try { const { data } = await sb.from('profiles').select('*').or(`client_id.eq.${q},name.eq.${q}`).limit(1); if (data?.[0]) target = data[0]; } catch {} }
   upsertFriendLocal(target.client_id, target.name, target.city);
   if (sb) { try { await sb.from('friendships').upsert({ owner_id: clientId, friend_id: target.client_id, friend_name: target.name, friend_city: target.city }, { onConflict: 'owner_id,friend_id' }); } catch {} }
-  statusEl.textContent = `${target.name} ajouté à tes amis !`;
-  document.getElementById('friend-query').value = '';
-  renderFriendsLocal();
+  statusEl.textContent = `${target.name} ajouté à tes amis !`; document.getElementById('friend-query').value = ''; renderFriendsLocal();
 }
-
 async function addCurrentPartnerFriend() {
   if (!state.partner || state.mode === 'group') return;
   upsertFriendLocal(state.partner.client_id, state.partner.name, state.partner.city);
   if (sb) { try { await sb.from('friendships').upsert({ owner_id: clientId, friend_id: state.partner.client_id, friend_name: state.partner.name, friend_city: state.partner.city }, { onConflict: 'owner_id,friend_id' }); } catch {} }
   const bf = document.getElementById('btn-friend'); if (bf) bf.disabled = true;
-  renderFriendsLocal();
-  addSysMsg(`${state.partner.name} ajouté à tes amis.`);
+  renderFriendsLocal(); addSysMsg(`${state.partner.name} ajouté à tes amis.`);
 }
-
 function openFriendRoom(friendId, name, city) {
   closeModal('friends-modal');
   const roomId = 'dm_' + [clientId, friendId].sort().join('_');
   state.mode = 'random';
-  state.partner = { client_id: friendId, name, city, bio: 'Ami Jootay' };
-  openChatView(name, city, name[0].toUpperCase());
+  state.partner = { client_id: friendId, name, city, bio: 'Ami Jootay', avatar: '' };
+  openChatView(name, city, name[0].toUpperCase(), '');
   const bf = document.getElementById('btn-friend'); if (bf) { bf.style.display = 'inline-block'; bf.disabled = true; }
   subscribeRoom(roomId);
 }
-
 function renderHistory() {
   const box = document.getElementById('history-list'); if (!box) return;
-  box.innerHTML = state.history.length ? state.history.map(h => `
-    <div class="row-item"><div><strong>${escapeHtml(h.name)}</strong><div class="row-sub">${escapeHtml(h.city)} • ${escapeHtml(h.time || '')}</div></div></div>
-  `).join('') : '<div class="empty-state">Aucune discussion passée (48h).</div>';
+  box.innerHTML = state.history.length ? state.history.map(h => `<div class="row-item"><div><strong>${escapeHtml(h.name)}</strong><div class="row-sub">${escapeHtml(h.city)} • ${escapeHtml(h.time || '')}</div></div></div>`).join('') : '<div class="empty-state">Aucune discussion passée (48h).</div>';
 }
-
 function openPartnerProfile() {
   if (!state.partner) return;
   const p = state.partner;
   document.getElementById('pm-name').textContent = p.name;
+  setAvatarElement(document.getElementById('pm-avatar'), p.avatar || '', (p.name || '?')[0].toUpperCase());
   document.getElementById('pm-city').textContent = p.city || '';
   document.getElementById('pm-bio').textContent = p.bio || 'Aucune bio.';
   const lines = [];
@@ -1057,30 +1226,23 @@ function openPartnerProfile() {
   openModal('partner-modal');
 }
 
+window.addEventListener('beforeunload', () => { if (state.roomId) notifyRoomEvent('leave'); });
+
 document.addEventListener('DOMContentLoaded', () => {
+  applyTheme(state.theme);
+  renderAvatarVisuals();
   document.getElementById('btn-home')?.addEventListener('click', requestGoHome);
-  renderTopicChips();
-  updateQuizScoreBanner();
-  renderFriendsLocal();
-  renderHistory();
+  renderTopicChips(); updateQuizScoreBanner(); renderFriendsLocal(); renderHistory();
   const cidEl = document.getElementById('my-cid-label'); if (cidEl) cidEl.textContent = clientId;
   const tEl = document.getElementById('local-first-toggle'); if (tEl) tEl.checked = state.localFirst;
   const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
-  setV('my-name', state.profile.name);
-  setV('my-city', state.profile.city);
-  setV('my-bio', state.profile.bio);
-  setV('my-ig', state.profile.instagram);
-  setV('my-tt', state.profile.tiktok);
-  setV('my-x', state.profile.twitter);
-  setV('my-wa', state.profile.whatsapp);
+  setV('my-name', state.profile.name); setV('my-city', state.profile.city); setV('my-bio', state.profile.bio);
+  setV('my-ig', state.profile.instagram); setV('my-tt', state.profile.tiktok); setV('my-x', state.profile.twitter); setV('my-wa', state.profile.whatsapp);
+
+  if (!state.privacyAccepted) openModal('privacy-modal');
 
   if (sb) {
-    setTimeout(() => {
-      upsertProfile().catch(() => {});
-      syncFriendsAsync();
-      syncGroupsAsync();
-      setupPresence();
-    }, 300);
+    setTimeout(() => { upsertProfile().catch(() => {}); syncFriendsAsync(); syncGroupsAsync(); setupPresence(); }, 300);
   }
 });
 </script>
