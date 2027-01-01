@@ -53,19 +53,30 @@ html[data-theme="light"] .online-pill{color:#047857}
 .btn-rep{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
 html[data-theme="light"] .btn-rep{color:#b91c1c}
 
-#home-view{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between;gap:12px;position:relative;z-index:10}
+#home-view{flex:1;padding:13px;overflow-y:auto;display:flex;flex-direction:column;gap:11px;position:relative;z-index:10}
 .hero-box{text-align:center}
-.hero-badge{display:inline-block;background:rgba(56,189,248,.13);color:var(--secondary);font-size:.71rem;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:7px}
-.hero-box h1{font-size:1.35rem;font-weight:800;line-height:1.25;margin-bottom:5px}
-.hero-box p{font-size:.82rem;color:var(--muted)}
+.hero-badge{display:inline-block;background:rgba(56,189,248,.13);color:var(--secondary);font-size:.71rem;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:6px}
+.hero-box h1{font-size:1.32rem;font-weight:800;line-height:1.25;margin-bottom:4px}
+.hero-box p{font-size:.81rem;color:var(--muted)}
+
+.tiktok-promo{display:flex;align-items:center;gap:11px;background:linear-gradient(135deg,rgba(16,185,129,.14),rgba(5,7,12,.92));border:1px solid rgba(16,185,129,.35);border-radius:16px;padding:9px 11px;text-decoration:none;color:var(--text);transition:transform .15s,border-color .2s}
+.tiktok-promo:active{transform:scale(.98)}
+.tiktok-avatar{width:48px;height:48px;border-radius:12px;object-fit:cover;border:1.5px solid #2dd4bf;flex-shrink:0;background:#040807}
+.tiktok-meta{flex:1;min-width:0}
+.tiktok-title{font-size:.83rem;font-weight:800;line-height:1.25}
+.tiktok-handle{font-size:.75rem;color:#34d399;font-weight:700;margin-top:2px}
+html[data-theme="light"] .tiktok-promo{background:linear-gradient(135deg,rgba(5,150,105,.12),#ffffff)}
+html[data-theme="light"] .tiktok-handle{color:#047857}
+.tiktok-cta{background:#0f172a;color:#f8fafc;border:1px solid rgba(255,255,255,.16);padding:6px 10px;border-radius:99px;font-size:.72rem;font-weight:800;white-space:nowrap;flex-shrink:0}
+
 .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:13px;display:flex;flex-direction:column;gap:10px}
 .field label{display:block;font-size:.74rem;font-weight:700;color:var(--muted);margin-bottom:5px}
 select,input[type=text],textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.9rem;outline:0}
 .topic-chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:var(--bg);border:1px solid var(--border);color:var(--muted);padding:6px 10px;border-radius:99px;font-size:.75rem;font-weight:700;cursor:pointer}
+.chip{background:var(--bg);border:1px solid var(--border);color:var(--muted);padding:6px 10px;border-radius:99px;font-size:.74rem;font-weight:700;cursor:pointer}
 .chip.active{border-color:var(--primary);color:var(--primary);background:rgba(16,185,129,.14)}
 .btn-start{width:100%;padding:12px;border-radius:14px;border:none;background:var(--primary);color:#052e16;font-size:.98rem;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(16,185,129,.25)}
-.home-footer-row{display:flex;gap:8px}
+.home-footer-row{display:flex;gap:8px;margin-top:auto}
 .wave-btn{flex:1;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);color:var(--secondary);padding:11px 13px;border-radius:14px;font-size:.82rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .privacy-link-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:11px 12px;border-radius:14px;font-size:.78rem;font-weight:700;cursor:pointer}
 
@@ -153,7 +164,7 @@ html[data-theme="light"] .partner-left-banner strong{color:#991b1b}
       <div class="online-pill"><span class="dot"></span> <span id="online-count">1</span></div>
     </div>
     <div class="header-actions">
-      <button type="button" class="btn-quiz-brain" title="Quiz Waxtane" onclick="openModal('quiz-modal')">🧠 Quiz</button>
+      <button type="button" class="btn-quiz-brain" title="Quiz Sénégal & Waxtane" onclick="openModal('quiz-modal')">🧠 Quiz</button>
       <button type="button" class="nav-pill icon-only" id="btn-theme" title="Mode Nuit / Jour" onclick="toggleTheme()">🌙</button>
       <button type="button" class="nav-pill chat-hide" onclick="openModal('groups-modal')">💬 Groupes</button>
       <button type="button" class="nav-pill chat-hide" onclick="openModal('history-modal')">🕒 Passés</button>
@@ -185,8 +196,17 @@ html[data-theme="light"] .partner-left-banner strong{color:#991b1b}
     <div class="hero-box">
       <div class="hero-badge">🇸🇳 100 % Anonyme • Stockage local & Auto-purge 48h</div>
       <h1>Jootay en direct Sénégal et la Diaspora</h1>
-      <p>Rencontres aléatoires, salons thématiques, quiz 🧠, vocal & stickers.</p>
+      <p>Rencontres aléatoires, salons thématiques, quiz Sénégal 🧠, vocal & stickers.</p>
     </div>
+
+    <a id="tiktok-promo-link" class="tiktok-promo" href="https://www.tiktok.com/@ablayebbn?_r=1&_t=ZS-9Cho014QxjI" target="_blank" rel="noopener">
+      <img id="tiktok-promo-img" class="tiktok-avatar" alt="@ablayebbn TikTok" />
+      <div class="tiktok-meta">
+        <div class="tiktok-title">Abonnez-vous sur mon compte TikTok</div>
+        <div class="tiktok-handle">@ablayebbn</div>
+      </div>
+      <span class="tiktok-cta">Suivre →</span>
+    </a>
 
     <div class="card">
       <div class="field">
@@ -370,20 +390,19 @@ html[data-theme="light"] .partner-left-banner strong{color:#991b1b}
     </div>
   </div>
 
-  <!-- QUIZ INFINI -->
+  <!-- QUIZ SÉNÉGAL & WAXTANE -->
   <div class="modal" id="quiz-modal" onclick="closeOnBackdrop(event, 'quiz-modal')">
     <div class="modal-box">
-      <div class="modal-top"><h3>🧠 Quiz Waxtane</h3><button type="button" class="close-x" onclick="closeModal('quiz-modal')">✕</button></div>
-      <div class="row-sub" id="quiz-score-banner">Score : 0 / 0 • Source : Open Trivia DB + local</div>
+      <div class="modal-top"><h3>🧠 Quiz Sénégal</h3><button type="button" class="close-x" onclick="closeModal('quiz-modal')">✕</button></div>
+      <div class="row-sub" id="quiz-score-banner">Score : 0 / 0 • 100 % FR • Focus Sénégal</div>
       <div class="field">
-        <label>Catégorie</label>
+        <label>Thème du quiz</label>
         <select id="quiz-category" onchange="loadNextInfiniteQuiz()">
-          <option value="any">Toutes catégories</option>
-          <option value="9">Culture générale</option>
-          <option value="18">Informatique & Tech</option>
-          <option value="21">Sport</option>
-          <option value="22">Géographie</option>
-          <option value="23">Histoire</option>
+          <option value="senegal">🇸🇳 Spécial Sénégal (prioritaire)</option>
+          <option value="histoire">🏛️ Histoire & Institutions</option>
+          <option value="geo">🗺️ Géographie & Villes</option>
+          <option value="culture">🎭 Culture, Sport & Musique</option>
+          <option value="business">💼 Business & Tech (FR)</option>
         </select>
       </div>
       <div id="quiz-preview" class="quiz-card">Chargement...</div>
@@ -461,6 +480,18 @@ const SUPABASE_ANON_KEY = 'sb_publishable_NJz6QSsT-0j_JkJZEOr9jA_K4MiO2v2';
 const VIDEO_BUCKET = 'jootay-videos';
 const RETENTION_MS = 48 * 60 * 60 * 1000;
 
+// Déposez 1000242989.jpg à la racine du dépôt GitHub/Vercel (au même niveau que index.html)
+const TIKTOK_AVATAR_SRC = './1000242989.jpg';
+const TIKTOK_URL = 'https://www.tiktok.com/@ablayebbn?_r=1&_t=ZS-9Cho014QxjI';
+const TIKTOK_FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">' +
+  '<rect width="240" height="240" rx="28" fill="#040807"/>' +
+  '<path d="M120 34c-38 0-64 26-72 68l-8 44 26 10 8-22c8 34 24 54 46 62 22-8 38-28 46-62l8 22 26-10-8-44c-8-42-34-68-72-68z" fill="#0b241d" stroke="#10b981" stroke-width="5"/>' +
+  '<path d="M84 106c10-6 20-6 28 0M128 106c8-6 18-6 28 0" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+  '<path d="M84 148c18 14 54 14 72 0" stroke="#34d399" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+  '</svg>'
+);
+
 let sb = null;
 try {
   if (window.supabase && typeof window.supabase.createClient === 'function') {
@@ -480,25 +511,51 @@ const clientId = getOrCreateCid();
 
 const defaultRooms = [
   { id: 'group_entrepreneuriat', name: '🚀 Entrepreneuriat & Startups', topic: 'Pitch, financement, MVP' },
-  { id: 'group_etudes', name: '🎓 Études, Bourses & Concours', topic: 'Master, examens, révisions' },
+  { id: 'group_etudes', name: '🎓 Études, Bourses & Concours', topic: 'Master, examens, ENA, révisions' },
   { id: 'group_business', name: '💼 Business, Commerce & Freelance', topic: 'Vente, import-export, clients' },
-  { id: 'group_foot', name: '⚽ Foot & Lions', topic: 'Matchs, CAN' },
-  { id: 'group_music', name: '🎵 Musique & Mbalax', topic: 'Rap galsen' },
-  { id: 'group_tech', name: '💻 Tech & Dev Sénégal', topic: 'Code, IA' },
-  { id: 'group_diaspora', name: '🌍 Diaspora & Retour au pays', topic: 'Logement, démarches' }
+  { id: 'group_foot', name: '⚽ Foot & Lions de la Teranga', topic: 'Matchs, CAN, éliminatoires' },
+  { id: 'group_music', name: '🎵 Musique & Mbalax', topic: 'Mbalax, rap galsen, concerts' },
+  { id: 'group_tech', name: '💻 Tech & Dev Sénégal', topic: 'Code, IA, startups Dakar' },
+  { id: 'group_diaspora', name: '🌍 Diaspora & Retour au pays', topic: 'Logement, démarches, investissement' }
 ];
-const topicChoices = ['Libre', 'Entrepreneuriat', 'Études', 'Business', 'Tech & IA', 'Sport', 'Culture'];
+const topicChoices = ['Libre', 'Entrepreneuriat', 'Études', 'Business', 'Tech & IA', 'Sport', 'Culture sénégalaise', 'Diaspora'];
 const reportReasons = ['Harcèlement ou intimidation', 'Injures / Discours haineux', 'Arnaque / Spam / Liens frauduleux', 'Contenu sexuel ou choquant', 'Usurpation d’identité'];
 const defaultStickers = [
   { label: 'Waxtaan', emoji: '🗣️' }, { label: 'Lions', emoji: '🦁' }, { label: 'Cœur', emoji: '💚' }, { label: 'Mdr', emoji: '😂' },
   { label: 'Respect', emoji: '🫡' }, { label: 'Feu', emoji: '🔥' }, { label: 'Thiéb', emoji: '🍲' }, { label: 'Wave', emoji: '🐧' }
 ];
-const fallbackQuizPool = [
-  { q: 'Quelle est la capitale économique du Sénégal ?', options: ['Dakar', 'Thiès', 'Saint-Louis', 'Kaolack'], answer: 'Dakar' },
-  { q: 'Que signifie MVP en entrepreneuriat ?', options: ['Minimum Viable Product', 'Most Valuable Partner', 'Market Value Plan', 'Mobile Video Platform'], answer: 'Minimum Viable Product' },
-  { q: 'Quel indicateur mesure la marge brute ?', options: ['CA - Coût des ventes', 'Dettes / Capitaux', 'Clics / Impressions', 'Stock / Jours'], answer: 'CA - Coût des ventes' }
+
+const senegalQuizBank = {
+  histoire: [
+    { q: 'En quelle année le Sénégal a-t-il accédé à l’indépendance ?', options: ['1960', '1958', '1962', '1965'], answer: '1960' },
+    { q: 'Qui fut le premier président de la République du Sénégal ?', options: ['Léopold Sédar Senghor', 'Abdou Diouf', 'Lamine Guèye', 'Mamadou Dia'], answer: 'Léopold Sédar Senghor' },
+    { q: 'Quelle île sénégalaise classée à l’UNESCO est un symbole de mémoire ?', options: ['Gorée', 'Ngor', 'Carabane', 'Fadiouth'], answer: 'Gorée' },
+    { q: 'Quel royaume précolonial avait pour capitale Diourbel / Lambaye selon les époques du Baol ?', options: ['Le Cayor', 'Le Baol', 'Le Waalo', 'Le Sine'], answer: 'Le Baol' }
+  ],
+  geo: [
+    { q: 'Quel fleuve marque la frontière nord entre le Sénégal et la Mauritanie ?', options: ['Le fleuve Sénégal', 'Le fleuve Gambie', 'La Casamance', 'Le Saloum'], answer: 'Le fleuve Sénégal' },
+    { q: 'Quelle ville sénégalaise est célèbre pour son île aux coquillages reliée par un pont de bois ?', options: ['Joal-Fadiouth', 'Saint-Louis', 'Ziguinchor', 'Podor'], answer: 'Joal-Fadiouth' },
+    { q: 'Quel est le point le plus à l’ouest de l’Afrique continentale, au Sénégal ?', options: ['La pointe des Almadies', 'Le cap Skirring', 'Bargny', 'Popenguine'], answer: 'La pointe des Almadies' },
+    { q: 'Quelle région du Sénégal se situe au sud de la Gambie ?', options: ['Ziguinchor', 'Thiès', 'Louga', 'Matam'], answer: 'Ziguinchor' }
+  ],
+  culture: [
+    { q: 'Quel plat emblématique du Sénégal est classé au patrimoine culturel immatériel de l’UNESCO ?', options: ['Le thiéboudienne', 'Le mafé', 'Le domoda', 'Le soupou kandja'], answer: 'Le thiéboudienne' },
+    { q: 'Quel est le surnom officiel de l’équipe nationale de football du Sénégal ?', options: ['Les Lions de la Teranga', 'Les Éléphants', 'Les Aigles', 'Les Panthères'], answer: 'Les Lions de la Teranga' },
+    { q: 'Quel genre musical traditionnel est particulièrement associé à Dakar et au pays wolof ?', options: ['Le mbalax', 'Le coupé-décalé', 'L’afrobeats', 'Le zouk'], answer: 'Le mbalax' },
+    { q: 'En quelle année le Sénégal a-t-il remporté sa première CAN ?', options: ['2021 (jouée en 2022)', '2019', '2002', '2023'], answer: '2021 (jouée en 2022)' }
+  ],
+  business: [
+    { q: 'Que signifie l’acronyme UEMOA dans l’espace économique ouest-africain ?', options: ['Union économique et monétaire ouest-africaine', 'Union des États maritimes d’Afrique', 'Unité d’exportation monétaire africaine', 'Union énergétique d’Afrique de l’Ouest'], answer: 'Union économique et monétaire ouest-africaine' },
+    { q: 'Que signifie MVP lors du lancement d’une startup ?', options: ['Produit minimum viable', 'Marché à valeur prévisionnelle', 'Modèle de vente validé', 'Marge variable pondérée'], answer: 'Produit minimum viable' },
+    { q: 'Quel indicateur mesure la marge brute d’une entreprise ?', options: ['Chiffre d’affaires − Coût des ventes', 'Trésorerie − Dettes', 'Clients actifs × Panier moyen', 'Stock final ÷ Jours'], answer: 'Chiffre d’affaires − Coût des ventes' }
+  ]
+};
+const icebreakers = [
+  'Nanga def ? Tu bosses ou tu étudies en ce moment ?',
+  'Quel est ton meilleur conseil business au Sénégal ?',
+  'Thiéboudienne ou Yassa ce soir ?',
+  'Quelle région du Sénégal tu représentes ?'
 ];
-const icebreakers = ['Nanga def ? Tu bosses ou tu étudies en ce moment ?', 'Quel est ton meilleur conseil business au Sénégal ?', 'Thiéboudienne ou Yassa ce soir ?'];
 
 function safeJson(key, fallback) {
   try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
@@ -530,7 +587,16 @@ const state = {
 };
 
 function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-function decodeHtmlEntities(str) { const t = document.createElement('textarea'); t.innerHTML = str || ''; return t.value; }
+
+function initTikTokPromo() {
+  const link = document.getElementById('tiktok-promo-link');
+  const img = document.getElementById('tiktok-promo-img');
+  if (link) link.href = TIKTOK_URL;
+  if (img) {
+    img.src = TIKTOK_AVATAR_SRC || TIKTOK_FALLBACK_SVG;
+    img.onerror = () => { img.onerror = null; img.src = TIKTOK_FALLBACK_SVG; };
+  }
+}
 
 function applyTheme(theme) {
   state.theme = theme === 'light' ? 'light' : 'dark';
@@ -559,7 +625,7 @@ function renderAvatarVisuals() {
   } else {
     if (hdrImg) { hdrImg.style.display = 'none'; hdrImg.removeAttribute('src'); }
     if (hdrFb) { hdrFb.style.display = 'block'; hdrFb.textContent = (state.profile.name || '👤')[0].toUpperCase(); }
-    if (prev) prev.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" fill="#18233a"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="60">👤</text></svg>');
+    if (prev) prev.src = TIKTOK_FALLBACK_SVG;
   }
 }
 
@@ -972,29 +1038,24 @@ async function toggleVoiceRecording() {
 
 function updateQuizScoreBanner() {
   const el = document.getElementById('quiz-score-banner');
-  if (el) el.textContent = `Score : ${state.quizScore.correct} / ${state.quizScore.total} • Source : Open Trivia DB + local`;
+  if (el) el.textContent = `Score : ${state.quizScore.correct} / ${state.quizScore.total} • 100 % FR • Focus Sénégal`;
 }
-async function fetchInfiniteQuizQuestion() {
-  const cat = document.getElementById('quiz-category')?.value || 'any';
-  const catParam = cat === 'any' ? '' : `&category=${encodeURIComponent(cat)}`;
-  try {
-    const res = await fetch(`https://opentdb.com/api.php?amount=1&type=multiple${catParam}`);
-    const json = await res.json();
-    const item = json?.results?.[0];
-    if (item) {
-      const q = decodeHtmlEntities(item.question);
-      const answer = decodeHtmlEntities(item.correct_answer);
-      const opts = [answer, ...(item.incorrect_answers || []).map(decodeHtmlEntities)].sort(() => Math.random() - 0.5);
-      return { q, options: opts, answer };
-    }
-  } catch {}
-  const f = fallbackQuizPool[Math.floor(Math.random() * fallbackQuizPool.length)];
-  return { ...f, options: [...f.options].sort(() => Math.random() - 0.5) };
+function pickSenegalQuizQuestion() {
+  const cat = document.getElementById('quiz-category')?.value || 'senegal';
+  const allSenegal = [...senegalQuizBank.histoire, ...senegalQuizBank.geo, ...senegalQuizBank.culture];
+  let pool = allSenegal;
+  if (cat === 'histoire') pool = senegalQuizBank.histoire;
+  else if (cat === 'geo') pool = senegalQuizBank.geo;
+  else if (cat === 'culture') pool = senegalQuizBank.culture;
+  else if (cat === 'business') pool = senegalQuizBank.business;
+  else if (Math.random() > 0.8) pool = senegalQuizBank.business;
+
+  const picked = pool[Math.floor(Math.random() * pool.length)];
+  return { q: picked.q, options: [...picked.options].sort(() => Math.random() - 0.5), answer: picked.answer };
 }
 async function loadNextInfiniteQuiz() {
   const box = document.getElementById('quiz-preview'); if (!box) return;
-  box.textContent = 'Chargement...';
-  const qItem = await fetchInfiniteQuizQuestion();
+  const qItem = pickSenegalQuizQuestion();
   state.activeQuiz = qItem;
   box.innerHTML = `<div class="quiz-q">🧠 ${escapeHtml(qItem.q)}</div>` + qItem.options.map(o => `<div class="quiz-opt">${escapeHtml(o)}</div>`).join('');
 }
@@ -1028,13 +1089,13 @@ async function renderMessageRow(row) {
       try { quiz = JSON.parse(row.content); } catch {}
       const card = document.createElement('div'); card.className = 'quiz-card';
       const meta = document.createElement('div'); meta.className = 'quiz-meta';
-      meta.innerHTML = `<span>🧠 Quiz</span><span>Score: ${state.quizScore.correct}/${state.quizScore.total}</span>`;
+      meta.innerHTML = `<span>🧠 Quiz Sénégal</span><span>Score: ${state.quizScore.correct}/${state.quizScore.total}</span>`;
       card.appendChild(meta);
       const qEl = document.createElement('div'); qEl.className = 'quiz-q'; qEl.textContent = quiz.q; card.appendChild(qEl);
       let answered = false;
       const nextBtn = document.createElement('button');
       nextBtn.type = 'button'; nextBtn.className = 'quiz-next'; nextBtn.textContent = '➡️ Quiz suivant'; nextBtn.style.display = 'none';
-      nextBtn.onclick = async () => { nextBtn.textContent = 'Chargement...'; const nextQ = await fetchInfiniteQuizQuestion(); await emitMessage('quiz', JSON.stringify(nextQ)); };
+      nextBtn.onclick = async () => { const nextQ = pickSenegalQuizQuestion(); await emitMessage('quiz', JSON.stringify(nextQ)); };
       (quiz.options || []).forEach(opt => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-opt'; b.textContent = opt;
         b.onclick = async () => {
@@ -1043,7 +1104,7 @@ async function renderMessageRow(row) {
           if (isOk) state.quizScore.correct += 1;
           localStorage.setItem('jootay_quiz_score', JSON.stringify(state.quizScore));
           updateQuizScoreBanner();
-          meta.innerHTML = `<span>🧠 Quiz</span><span>Score: ${state.quizScore.correct}/${state.quizScore.total}</span>`;
+          meta.innerHTML = `<span>🧠 Quiz Sénégal</span><span>Score: ${state.quizScore.correct}/${state.quizScore.total}</span>`;
           b.classList.add(isOk || !quiz.answer ? 'picked' : 'wrong');
           nextBtn.style.display = 'block';
           await emitMessage('text', `🧠 ${opt}${quiz.answer ? (isOk ? ' ✅' : ` ❌ (Rép: ${quiz.answer})`) : ''}`);
@@ -1229,6 +1290,7 @@ function openPartnerProfile() {
 window.addEventListener('beforeunload', () => { if (state.roomId) notifyRoomEvent('leave'); });
 
 document.addEventListener('DOMContentLoaded', () => {
+  initTikTokPromo();
   applyTheme(state.theme);
   renderAvatarVisuals();
   document.getElementById('btn-home')?.addEventListener('click', requestGoHome);
