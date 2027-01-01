@@ -268,4 +268,821 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
           <option value="9">Culture générale</option>
           <option value="18">Informatique & Tech</option>
           <option value="21">Sport</option>
-          <option valu
+          <option value="22">Géographie</option>
+          <option value="23">Histoire</option>
+        </select>
+      </div>
+      <div id="quiz-preview" class="quiz-card">Chargement...</div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn-mini btn-view" style="flex:1" onclick="loadNextInfiniteQuiz()">🔄 Autre question</button>
+        <button type="button" class="btn-start" style="flex:1;padding:10px" onclick="sendActiveQuizToChat()">Envoyer au chat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNALEMENT -->
+  <div class="modal" id="report-modal" onclick="closeOnBackdrop(event, 'report-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3>🚩 Signaler</h3><button type="button" class="close-x" onclick="closeModal('report-modal')">✕</button></div>
+      <div class="row-sub">Choisis la raison du signalement :</div>
+      <div id="report-reasons" style="display:flex;flex-direction:column;gap:6px"></div>
+      <textarea id="report-details" rows="2" placeholder="Précision optionnelle..."></textarea>
+      <button type="button" class="btn-mini btn-rep" style="padding:12px" onclick="submitReport()">Envoyer le signalement</button>
+    </div>
+  </div>
+
+  <!-- AMIS -->
+  <div class="modal" id="friends-modal" onclick="closeOnBackdrop(event, 'friends-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3>👥 Mes Amis</h3><button type="button" class="close-x" onclick="closeModal('friends-modal')">✕</button></div>
+      <div id="friends-list"></div>
+    </div>
+  </div>
+
+  <!-- PASSÉS -->
+  <div class="modal" id="history-modal" onclick="closeOnBackdrop(event, 'history-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3>🕒 Discussions passées</h3><button type="button" class="close-x" onclick="closeModal('history-modal')">✕</button></div>
+      <div id="history-list"></div>
+    </div>
+  </div>
+
+  <!-- PROFIL PARTENAIRE -->
+  <div class="modal" id="partner-modal" onclick="closeOnBackdrop(event, 'partner-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3 id="pm-name">Profil</h3><button type="button" class="close-x" onclick="closeModal('partner-modal')">✕</button></div>
+      <div id="pm-city" class="row-sub"></div>
+      <p id="pm-bio" style="font-size:.9rem;line-height:1.4"></p>
+      <div id="pm-socials" class="social-list"></div>
+      <button type="button" class="btn-start" onclick="closeModal('partner-modal')">Retour</button>
+    </div>
+  </div>
+
+  <!-- DON -->
+  <div class="modal" id="donate-modal" onclick="closeOnBackdrop(event, 'donate-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3>🐧 Soutenir Jootay</h3><button type="button" class="close-x" onclick="closeModal('donate-modal')">✕</button></div>
+      <p style="font-size:.9rem;color:var(--muted);line-height:1.4">Jootay est gratuit et sans publicité.</p>
+      <button type="button" class="btn-start" onclick="closeModal('donate-modal')">Merci !</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://glqdhvrlkarrvfqfwvav.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_NJz6QSsT-0j_JkJZEOr9jA_K4MiO2v2';
+const VIDEO_BUCKET = 'jootay-videos';
+const RETENTION_MS = 48 * 60 * 60 * 1000;
+
+let sb = null;
+try {
+  if (window.supabase && typeof window.supabase.createClient === 'function') {
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+} catch (err) { console.warn('Supabase init skipped:', err); }
+
+function getOrCreateCid() {
+  let id = localStorage.getItem('jootay_cid');
+  if (!id) {
+    id = 'u_' + Math.random().toString(36).slice(2, 10);
+    localStorage.setItem('jootay_cid', id);
+  }
+  return id;
+}
+const clientId = getOrCreateCid();
+
+const defaultRooms = [
+  { id: 'group_entrepreneuriat', name: '🚀 Entrepreneuriat & Startups', topic: 'Pitch, financement, MVP' },
+  { id: 'group_etudes', name: '🎓 Études, Bourses & Concours', topic: 'Master, examens, révisions' },
+  { id: 'group_business', name: '💼 Business, Commerce & Freelance', topic: 'Vente, import-export, clients' },
+  { id: 'group_foot', name: '⚽ Foot & Lions', topic: 'Matchs, CAN' },
+  { id: 'group_music', name: '🎵 Musique & Mbalax', topic: 'Rap galsen' },
+  { id: 'group_tech', name: '💻 Tech & Dev Sénégal', topic: 'Code, IA' },
+  { id: 'group_diaspora', name: '🌍 Diaspora & Retour au pays', topic: 'Logement, démarches' }
+];
+
+const topicChoices = ['Libre', 'Entrepreneuriat', 'Études', 'Business', 'Tech & IA', 'Sport', 'Culture'];
+const reportReasons = [
+  'Harcèlement ou intimidation',
+  'Injures / Discours haineux',
+  'Arnaque / Spam / Liens frauduleux',
+  'Contenu sexuel ou choquant',
+  'Usurpation d’identité'
+];
+const defaultStickers = [
+  { label: 'Waxtaan', emoji: '🗣️' },
+  { label: 'Lions', emoji: '🦁' },
+  { label: 'Cœur', emoji: '💚' },
+  { label: 'Mdr', emoji: '😂' },
+  { label: 'Respect', emoji: '🫡' },
+  { label: 'Feu', emoji: '🔥' },
+  { label: 'Thiéb', emoji: '🍲' },
+  { label: 'Wave', emoji: '🐧' }
+];
+const fallbackQuizPool = [
+  { q: 'Quelle est la capitale économique du Sénégal ?', options: ['Dakar', 'Thiès', 'Saint-Louis', 'Kaolack'], answer: 'Dakar' },
+  { q: 'Que signifie MVP en entrepreneuriat ?', options: ['Minimum Viable Product', 'Most Valuable Partner', 'Market Value Plan', 'Mobile Video Platform'], answer: 'Minimum Viable Product' },
+  { q: 'Quel indicateur mesure la marge brute ?', options: ['CA - Coût des ventes', 'Dettes / Capitaux', 'Clics / Impressions', 'Stock / Jours'], answer: 'CA - Coût des ventes' }
+];
+const icebreakers = [
+  'Nanga def ? Tu bosses ou tu étudies en ce moment ?',
+  'Quel est ton meilleur conseil business au Sénégal ?',
+  'Thiéboudienne ou Yassa ce soir ?'
+];
+
+function safeJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch { return fallback; }
+}
+
+const state = {
+  profile: safeJson('jootay_profile', { name: 'Anonyme', city: 'Dakar', bio: '', instagram: '', tiktok: '', twitter: '', whatsapp: '' }),
+  history: safeJson('jootay_history', []),
+  friends: safeJson('jootay_friends_local', []),
+  localStickers: safeJson('jootay_stickers_local', []),
+  quizScore: safeJson('jootay_quiz_score', { correct: 0, total: 0 }),
+  selectedTopic: 'Libre',
+  selectedReportReason: reportReasons[0],
+  activeQuiz: null,
+  localFirst: localStorage.getItem('jootay_local_first') !== '0',
+  roomId: null,
+  partner: null,
+  mode: 'random',
+  msgChannel: null,
+  queueChannel: null,
+  presenceChannel: null,
+  recorder: null,
+  audioChunks: []
+};
+
+function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function decodeHtmlEntities(str) { const t = document.createElement('textarea'); t.innerHTML = str || ''; return t.value; }
+
+function renderTopicChips() {
+  const box = document.getElementById('topic-chips');
+  if (!box) return;
+  box.innerHTML = topicChoices.map((t, i) =>
+    `<button type="button" class="chip ${state.selectedTopic === t ? 'active' : ''}" data-idx="${i}">${escapeHtml(t)}</button>`
+  ).join('');
+  box.querySelectorAll('.chip').forEach(btn => {
+    btn.onclick = () => {
+      state.selectedTopic = topicChoices[Number(btn.dataset.idx)] || 'Libre';
+      renderTopicChips();
+    };
+  });
+}
+
+function renderReportReasons() {
+  const box = document.getElementById('report-reasons');
+  if (!box) return;
+  box.innerHTML = reportReasons.map((r, i) =>
+    `<button type="button" class="reason-btn ${state.selectedReportReason === r ? 'active' : ''}" data-idx="${i}">${escapeHtml(r)}</button>`
+  ).join('');
+  box.querySelectorAll('.reason-btn').forEach(btn => {
+    btn.onclick = () => {
+      state.selectedReportReason = reportReasons[Number(btn.dataset.idx)] || reportReasons[0];
+      renderReportReasons();
+    };
+  });
+}
+
+function openReportModal() {
+  renderReportReasons();
+  const d = document.getElementById('report-details');
+  if (d) d.value = '';
+  openModal('report-modal');
+}
+
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.add('open');
+  if (id === 'friends-modal') { renderFriendsLocal(); syncFriendsAsync(); }
+  if (id === 'history-modal') renderHistory();
+  if (id === 'groups-modal') { renderGroupsList([]); syncGroupsAsync(); }
+  if (id === 'quiz-modal') loadNextInfiniteQuiz();
+  if (id === 'stickers-modal') renderStickersModal();
+  if (id === 'report-modal') renderReportReasons();
+}
+function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
+function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+function requestGoHome() { if (state.roomId && !confirm('Retourner à l’accueil et quitter la discussion ?')) return; goHome(); }
+function requestNextChat() { if (state.roomId && !confirm('Passer au partenaire suivant ?')) return; startMatchmaking(); }
+
+function goHome() {
+  stopVoiceIfRecording();
+  leaveQueue(); cleanupRoomChannel();
+  state.roomId = null; state.partner = null;
+  document.getElementById('app-root')?.classList.remove('in-chat');
+  const cv = document.getElementById('chat-view'); if (cv) cv.style.display = 'none';
+  const pb = document.getElementById('partner-bar'); if (pb) pb.style.display = 'none';
+  const hv = document.getElementById('home-view'); if (hv) hv.style.display = 'flex';
+}
+
+function openChatView(title, subtitle, initial) {
+  document.getElementById('app-root')?.classList.add('in-chat');
+  document.getElementById('home-view').style.display = 'none';
+  document.getElementById('chat-view').style.display = 'flex';
+  document.getElementById('partner-bar').style.display = 'flex';
+  document.getElementById('p-name').textContent = title;
+  document.getElementById('p-sub').textContent = subtitle;
+  document.getElementById('p-init').textContent = initial;
+  document.getElementById('messages').innerHTML = '';
+}
+
+function openMediaDB() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('No IDB'));
+    const req = indexedDB.open('jootay_media_db', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('media', { keyPath: 'id' });
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveLocalMedia(id, blobOrFile, mimeType) {
+  try {
+    const db = await openMediaDB();
+    db.transaction('media', 'readwrite').objectStore('media').put({ id, blob: blobOrFile, type: mimeType || blobOrFile.type, ts: Date.now() });
+    return 'local:' + id;
+  } catch { return URL.createObjectURL(blobOrFile); }
+}
+
+async function getLocalMediaUrl(ref) {
+  const id = ref.replace('local:', '');
+  try {
+    const db = await openMediaDB();
+    return await new Promise((resolve) => {
+      const req = db.transaction('media', 'readonly').objectStore('media').get(id);
+      req.onsuccess = () => resolve(req.result?.blob ? URL.createObjectURL(req.result.blob) : null);
+      req.onerror = () => resolve(null);
+    });
+  } catch { return null; }
+}
+
+function getLocalMessages(roomId) {
+  const all = safeJson('jootay_msgs_local', {});
+  const cutoff = Date.now() - RETENTION_MS;
+  return (all[roomId] || []).filter(m => (m.ts || Date.now()) >= cutoff);
+}
+
+function saveLocalMessage(roomId, row) {
+  const all = safeJson('jootay_msgs_local', {});
+  const list = getLocalMessages(roomId);
+  list.push({ ...row, ts: Date.now() });
+  all[roomId] = list.slice(-120);
+  try { localStorage.setItem('jootay_msgs_local', JSON.stringify(all)); } catch {}
+}
+
+function toggleLocalFirst(checked) { state.localFirst = !!checked; localStorage.setItem('jootay_local_first', checked ? '1' : '0'); }
+function clearLocalCache() {
+  localStorage.removeItem('jootay_msgs_local');
+  localStorage.removeItem('jootay_history');
+  state.history = [];
+  if ('indexedDB' in window) { try { indexedDB.deleteDatabase('jootay_media_db'); } catch {} }
+  renderHistory();
+  alert('Cache local nettoyé.');
+}
+
+async function saveProfile() {
+  state.profile = {
+    name: document.getElementById('my-name').value.trim() || 'Anonyme',
+    city: document.getElementById('my-city').value.trim() || 'Sénégal',
+    bio: document.getElementById('my-bio').value.trim() || '',
+    instagram: document.getElementById('my-ig').value.trim() || '',
+    tiktok: document.getElementById('my-tt').value.trim() || '',
+    twitter: document.getElementById('my-x').value.trim() || '',
+    whatsapp: document.getElementById('my-wa').value.trim() || ''
+  };
+  localStorage.setItem('jootay_profile', JSON.stringify(state.profile));
+  closeModal('profile-modal');
+  if (sb) { try { await upsertProfile(); } catch {} }
+}
+
+async function upsertProfile() {
+  if (!sb) return;
+  await sb.from('profiles').upsert({
+    client_id: clientId,
+    name: state.profile.name || 'Anonyme',
+    city: state.profile.city || 'Dakar',
+    bio: state.profile.bio || '',
+    instagram: state.profile.instagram || '',
+    tiktok: state.profile.tiktok || '',
+    twitter: state.profile.twitter || '',
+    whatsapp: state.profile.whatsapp || '',
+    updated_at: new Date().toISOString()
+  }, { onConflict: 'client_id' });
+}
+
+function setupPresence() {
+  if (!sb) return;
+  try {
+    state.presenceChannel = sb.channel('jootay_online', { config: { presence: { key: clientId } } });
+    state.presenceChannel.on('presence', { event: 'sync' }, () => {
+      const el = document.getElementById('online-count');
+      if (el) el.textContent = Object.keys(state.presenceChannel.presenceState()).length || 1;
+    }).subscribe(async (s) => { if (s === 'SUBSCRIBED') await state.presenceChannel.track({ online: true }); });
+  } catch {}
+}
+
+function renderGroupsList(customGroups) {
+  const container = document.getElementById('groups-list');
+  if (!container) return;
+  const all = [...(customGroups || []).map(g => ({ id: g.id, name: '✨ ' + g.name, topic: g.topic || 'Groupe 48h' })), ...defaultRooms];
+  container.innerHTML = all.map((r, i) => `
+    <div class="row-item">
+      <div><strong>${escapeHtml(r.name)}</strong><div class="row-sub">${escapeHtml(r.topic)}</div></div>
+      <button type="button" class="btn-mini btn-add" data-gidx="${i}">Rejoindre</button>
+    </div>
+  `).join('');
+  container.querySelectorAll('.btn-add').forEach(btn => {
+    btn.onclick = () => {
+      const room = all[Number(btn.dataset.gidx)];
+      if (room) joinGroup(room.id, room.name);
+    };
+  });
+}
+
+async function syncGroupsAsync() {
+  if (!sb) return;
+  try {
+    const cutoff = new Date(Date.now() - RETENTION_MS).toISOString();
+    const { data } = await sb.from('custom_groups').select('*').gte('created_at', cutoff).order('created_at', { ascending: false });
+    if (Array.isArray(data)) renderGroupsList(data);
+  } catch {}
+}
+
+async function createCustomGroup() {
+  const name = document.getElementById('new-group-name').value.trim();
+  const topic = document.getElementById('new-group-topic').value.trim();
+  if (!name) return;
+  const id = 'grp_' + Math.random().toString(36).slice(2, 10);
+  document.getElementById('new-group-name').value = '';
+  document.getElementById('new-group-topic').value = '';
+  if (sb) { try { await sb.from('custom_groups').insert({ id, name, topic, creator_id: clientId }); } catch {} }
+  syncGroupsAsync();
+}
+
+async function leaveQueue() {
+  if (!sb) return;
+  try {
+    if (state.queueChannel) { await sb.removeChannel(state.queueChannel); state.queueChannel = null; }
+    await sb.from('queue').delete().eq('client_id', clientId);
+  } catch {}
+}
+
+async function startMatchmaking() {
+  leaveQueue();
+  const gender = document.getElementById('filter-gender').value;
+  const city = document.getElementById('filter-city').value;
+  const interests = [state.selectedTopic, document.getElementById('filter-interests').value.trim()].filter(Boolean).join(' • ');
+
+  if (!sb) return joinGroup('local_salon', `Salon ${state.selectedTopic}`);
+  openChatView('Recherche...', `Sujet : ${state.selectedTopic}`, '⏳');
+  addSysMsg(`Recherche d’un partenaire (${state.selectedTopic})...`);
+
+  try {
+    const cutoff = new Date(Date.now() - RETENTION_MS).toISOString();
+    const { data: waiting } = await sb.from('queue').select('*').neq('client_id', clientId).is('matched_room', null).gte('created_at', cutoff).limit(1);
+    if (waiting && waiting.length > 0) {
+      const peer = waiting[0];
+      const roomId = 'room_' + [clientId, peer.client_id].sort().join('_') + '_' + Date.now();
+      await sb.from('queue').update({ matched_room: roomId }).eq('client_id', peer.client_id);
+      await enterRandomRoom(roomId, peer.client_id);
+      return;
+    }
+    await sb.from('queue').upsert({ client_id: clientId, gender, city, interests, matched_room: null, created_at: new Date().toISOString() });
+    state.queueChannel = sb.channel('queue_' + clientId)
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'queue', filter: `client_id=eq.${clientId}` }, async (payload) => {
+        const roomId = payload.new.matched_room;
+        if (roomId) {
+          await sb.from('queue').delete().eq('client_id', clientId);
+          const partnerId = roomId.replace('room_', '').split('_').find(id => id !== clientId);
+          await enterRandomRoom(roomId, partnerId);
+        }
+      }).subscribe();
+  } catch { addSysMsg('Connexion lente : bascule possible vers Groupes.'); }
+}
+
+async function enterRandomRoom(roomId, partnerId) {
+  state.mode = 'random';
+  let partner = { client_id: partnerId, name: 'Inconnu', city: 'Sénégal', bio: '' };
+  try {
+    const { data } = await sb.from('profiles').select('*').eq('client_id', partnerId).limit(1);
+    if (data?.[0]) partner = data[0];
+  } catch {}
+  state.partner = partner;
+  state.history.unshift({ name: partner.name, city: partner.city, ts: Date.now(), time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) });
+  state.history = state.history.slice(0, 25);
+  localStorage.setItem('jootay_history', JSON.stringify(state.history));
+  openChatView(partner.name, `${partner.city} • ${state.selectedTopic}`, partner.name[0].toUpperCase());
+  const bf = document.getElementById('btn-friend');
+  if (bf) { bf.style.display = 'inline-block'; bf.disabled = state.friends.some(f => f.friend_id === partner.client_id); }
+  subscribeRoom(roomId);
+}
+
+function joinGroup(roomId, title) {
+  closeModal('groups-modal');
+  leaveQueue();
+  state.mode = 'group';
+  state.partner = { client_id: roomId, name: title, city: 'Salon public', bio: title };
+  openChatView(title, 'Groupe (48h)', '💬');
+  const bf = document.getElementById('btn-friend');
+  if (bf) bf.style.display = 'none';
+  subscribeRoom(roomId);
+}
+
+function cleanupRoomChannel() { if (sb && state.msgChannel) { try { sb.removeChannel(state.msgChannel); } catch {} state.msgChannel = null; } }
+
+async function subscribeRoom(roomId) {
+  cleanupRoomChannel();
+  state.roomId = roomId;
+  getLocalMessages(roomId).forEach(renderMessageRow);
+  if (!sb) return;
+  try {
+    const cutoff = new Date(Date.now() - RETENTION_MS).toISOString();
+    const { data } = await sb.from('messages').select('*').eq('room_id', roomId).gte('created_at', cutoff).order('id', { ascending: true }).limit(80);
+    (data || []).forEach(renderMessageRow);
+    state.msgChannel = sb.channel('msgs_' + roomId)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `room_id=eq.${roomId}` }, (payload) => {
+        if (payload.new.sender_id !== clientId) { saveLocalMessage(roomId, payload.new); renderMessageRow(payload.new); }
+      }).subscribe();
+  } catch {}
+}
+
+function stopVoiceIfRecording() {
+  if (state.recorder && state.recorder.state === 'recording') {
+    try { state.recorder.stop(); } catch {}
+  }
+}
+
+async function toggleVoiceRecording() {
+  if (!state.roomId) return;
+  const btn = document.getElementById('btn-voice');
+  if (state.recorder && state.recorder.state === 'recording') {
+    state.recorder.stop();
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    return addSysMsg('Enregistrement vocal non supporté sur ce navigateur.');
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    state.audioChunks = [];
+    const rec = new MediaRecorder(stream);
+    state.recorder = rec;
+    rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) state.audioChunks.push(e.data); };
+    rec.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      btn?.classList.remove('recording');
+      if (btn) btn.textContent = '🎤';
+      const blob = new Blob(state.audioChunks, { type: rec.mimeType || 'audio/webm' });
+      state.recorder = null;
+      if (!blob.size) return;
+      const localRef = await saveLocalMedia('v_' + Math.random().toString(36).slice(2, 10), blob, blob.type);
+      if (state.localFirst || !sb) {
+        return emitMessage('audio', '🎤 Vocal (local)', { media_url: localRef });
+      }
+      const ext = blob.type.includes('mp4') ? 'm4a' : 'webm';
+      const path = `${state.roomId}/${clientId}_${Date.now()}.${ext}`;
+      const { error } = await sb.storage.from(VIDEO_BUCKET).upload(path, blob, { contentType: blob.type });
+      if (error) return emitMessage('audio', '🎤 Vocal (local)', { media_url: localRef });
+      const { data } = sb.storage.from(VIDEO_BUCKET).getPublicUrl(path);
+      await emitMessage('audio', '🎤 Message vocal', { media_url: data.publicUrl });
+    };
+    rec.start();
+    btn?.classList.add('recording');
+    if (btn) btn.textContent = '⏹';
+    addSysMsg('Enregistrement vocal en cours... appuie sur ⏹ pour envoyer.');
+  } catch {
+    addSysMsg('Accès micro refusé.');
+  }
+}
+
+function updateQuizScoreBanner() {
+  const el = document.getElementById('quiz-score-banner');
+  if (el) el.textContent = `Score : ${state.quizScore.correct} / ${state.quizScore.total} • Source : Open Trivia DB + local`;
+}
+
+async function fetchInfiniteQuizQuestion() {
+  const cat = document.getElementById('quiz-category')?.value || 'any';
+  const catParam = cat === 'any' ? '' : `&category=${encodeURIComponent(cat)}`;
+  try {
+    const res = await fetch(`https://opentdb.com/api.php?amount=1&type=multiple${catParam}`);
+    const json = await res.json();
+    const item = json?.results?.[0];
+    if (item) {
+      const q = decodeHtmlEntities(item.question);
+      const answer = decodeHtmlEntities(item.correct_answer);
+      const opts = [answer, ...(item.incorrect_answers || []).map(decodeHtmlEntities)].sort(() => Math.random() - 0.5);
+      return { q, options: opts, answer };
+    }
+  } catch {}
+  const f = fallbackQuizPool[Math.floor(Math.random() * fallbackQuizPool.length)];
+  return { ...f, options: [...f.options].sort(() => Math.random() - 0.5) };
+}
+
+async function loadNextInfiniteQuiz() {
+  const box = document.getElementById('quiz-preview');
+  if (!box) return;
+  box.textContent = 'Chargement...';
+  const qItem = await fetchInfiniteQuizQuestion();
+  state.activeQuiz = qItem;
+  box.innerHTML = `<div class="quiz-q">🎯 ${escapeHtml(qItem.q)}</div>` + qItem.options.map(o => `<div class="quiz-opt">${escapeHtml(o)}</div>`).join('');
+}
+
+async function sendActiveQuizToChat() {
+  if (!state.roomId || !state.activeQuiz) return;
+  closeModal('quiz-modal');
+  await emitMessage('quiz', JSON.stringify(state.activeQuiz));
+}
+
+async function renderMessageRow(row) {
+  const box = document.getElementById('messages');
+  if (!box) return;
+  if (row.kind === 'sys') {
+    const el = document.createElement('div'); el.className = 'sys-msg'; el.textContent = row.content; box.appendChild(el);
+  } else {
+    const who = row.sender_id === clientId ? 'me' : 'them';
+    const el = document.createElement('div');
+    el.className = `bubble ${who}` + (row.kind === 'sticker' ? ' sticker-bubble' : '');
+    if (who === 'them' && state.mode === 'group') {
+      const tag = document.createElement('div'); tag.className = 'sender-tag'; tag.textContent = row.sender_name; el.appendChild(tag);
+    }
+    if (row.kind === 'sticker') {
+      if (row.media_url) {
+        const img = document.createElement('img'); img.className = 'sticker-img';
+        img.src = row.media_url.startsWith('local:') ? (await getLocalMediaUrl(row.media_url) || '') : row.media_url;
+        el.appendChild(img);
+      } else {
+        const sp = document.createElement('span'); sp.className = 'sticker-emoji'; sp.textContent = row.content || '🎭'; el.appendChild(sp);
+      }
+    } else if (row.kind === 'quiz') {
+      let quiz = { q: row.content, options: [], answer: '' };
+      try { quiz = JSON.parse(row.content); } catch {}
+      const card = document.createElement('div'); card.className = 'quiz-card';
+      const meta = document.createElement('div'); meta.className = 'quiz-meta';
+      meta.innerHTML = `<span>🎯 Quiz</span><span>Score: ${state.quizScore.correct}/${state.quizScore.total}</span>`;
+      card.appendChild(meta);
+      const qEl = document.createElement('div'); qEl.className = 'quiz-q'; qEl.textContent = quiz.q; card.appendChild(qEl);
+
+      let answered = false;
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button'; nextBtn.className = 'quiz-next'; nextBtn.textContent = '➡️ Quiz suivant';
+      nextBtn.style.display = 'none';
+      nextBtn.onclick = async () => {
+        nextBtn.textContent = 'Chargement...';
+        const nextQ = await fetchInfiniteQuizQuestion();
+        await emitMessage('quiz', JSON.stringify(nextQ));
+      };
+      (quiz.options || []).forEach(opt => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-opt'; b.textContent = opt;
+        b.onclick = async () => {
+          if (answered) return;
+          answered = true;
+          state.quizScore.total += 1;
+          const isOk = quiz.answer && opt === quiz.answer;
+          if (isOk) state.quizScore.correct += 1;
+          localStorage.setItem('jootay_quiz_score', JSON.stringify(state.quizScore));
+          updateQuizScoreBanner();
+          meta.innerHTML = `<span>🎯 Quiz</span><span>Score: ${state.quizScore.correct}/${state.quizScore.total}</span>`;
+          b.classList.add(isOk || !quiz.answer ? 'picked' : 'wrong');
+          nextBtn.style.display = 'block';
+          await emitMessage('text', `🎯 ${opt}${quiz.answer ? (isOk ? ' ✅' : ` ❌ (Rép: ${quiz.answer})`) : ''}`);
+        };
+        card.appendChild(b);
+      });
+      card.appendChild(nextBtn);
+      el.appendChild(card);
+    } else {
+      el.appendChild(document.createTextNode(row.content || ''));
+    }
+
+    let mediaUrl = row.media_url;
+    if (mediaUrl && mediaUrl.startsWith('local:')) mediaUrl = await getLocalMediaUrl(mediaUrl);
+    if (row.kind === 'audio' && mediaUrl) {
+      const aud = document.createElement('audio'); aud.src = mediaUrl; aud.controls = true; el.appendChild(aud);
+    }
+    if (row.kind === 'image' && mediaUrl) {
+      const img = document.createElement('img'); img.src = mediaUrl; img.className = 'chat-img'; img.loading = 'lazy';
+      img.onclick = () => window.open(mediaUrl, '_blank'); el.appendChild(img);
+    }
+    if (row.kind === 'video' && mediaUrl) {
+      const vid = document.createElement('video'); vid.src = mediaUrl; vid.controls = true; vid.playsInline = true; el.appendChild(vid);
+    }
+    if (row.kind === 'location' && row.lat != null && row.lng != null) {
+      const a = document.createElement('a'); a.className = 'map-link';
+      a.href = `https://www.google.com/maps?q=${row.lat},${row.lng}`; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'Ouvrir dans Google Maps'; el.appendChild(a);
+    }
+    box.appendChild(el);
+  }
+  box.scrollTop = box.scrollHeight;
+}
+
+function addSysMsg(text) { renderMessageRow({ kind: 'sys', content: text }); }
+
+async function emitMessage(kind, content, extra = {}) {
+  if (!state.roomId) return;
+  const row = { room_id: state.roomId, sender_id: clientId, sender_name: state.profile.name, kind, content, media_url: extra.media_url || null, lat: extra.lat ?? null, lng: extra.lng ?? null };
+  saveLocalMessage(state.roomId, row);
+  await renderMessageRow(row);
+  if (!sb) return;
+  const syncRow = { ...row };
+  if (syncRow.media_url && syncRow.media_url.startsWith('local:')) { syncRow.media_url = null; syncRow.content = (kind === 'sticker' ? '🎭 Sticker local' : '📎 Média local'); }
+  try { await sb.from('messages').insert(syncRow); } catch {}
+}
+
+function sendMessage() { const i = document.getElementById('msg-input'); const t = i.value.trim(); if (!t || !state.roomId) return; i.value = ''; emitMessage('text', t); }
+function sendIcebreaker() { if (state.roomId) emitMessage('ice', icebreakers[Math.floor(Math.random() * icebreakers.length)]); }
+
+function renderStickersModal() {
+  const defBox = document.getElementById('default-stickers');
+  defBox.innerHTML = defaultStickers.map((s, i) => `<button type="button" class="sticker-btn" data-sidx="${i}"><span>${s.emoji}</span><small>${escapeHtml(s.label)}</small></button>`).join('');
+  defBox.querySelectorAll('.sticker-btn').forEach(btn => {
+    btn.onclick = () => { closeModal('stickers-modal'); emitMessage('sticker', defaultStickers[Number(btn.dataset.sidx)].emoji); };
+  });
+  const cusBox = document.getElementById('custom-stickers');
+  cusBox.innerHTML = state.localStickers.map((st, idx) => `<button type="button" class="sticker-btn" data-cidx="${idx}"><img src="${st.dataUrl}" alt="sticker" /><small>Perso</small></button>`).join('');
+  cusBox.querySelectorAll('.sticker-btn').forEach(btn => {
+    btn.onclick = () => { const st = state.localStickers[Number(btn.dataset.cidx)]; if (st) { closeModal('stickers-modal'); emitMessage('sticker', '🎭', { media_url: st.dataUrl }); } };
+  });
+}
+
+function downloadStickerPack(packName) {
+  const items = packName === 'Business' ? ['💼', '📈', '🤝', '💡'] : ['🦁', '🍲', '🐧', '🔥'];
+  items.forEach((em, i) => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" rx="48" fill="#162033"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="140">${em}</text></svg>`;
+    const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    state.localStickers.unshift({ dataUrl: url, ts: Date.now() + i });
+    const a = document.createElement('a'); a.href = url; a.download = `jootay-${packName.toLowerCase()}-${i + 1}.svg`;
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  state.localStickers = state.localStickers.slice(0, 20);
+  try { localStorage.setItem('jootay_stickers_local', JSON.stringify(state.localStickers)); } catch {}
+  renderStickersModal();
+}
+
+function saveLocalSticker(e) {
+  const file = e.target.files?.[0]; e.target.value = ''; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    state.localStickers.unshift({ dataUrl: reader.result, ts: Date.now() });
+    state.localStickers = state.localStickers.slice(0, 20);
+    try { localStorage.setItem('jootay_stickers_local', JSON.stringify(state.localStickers)); } catch { alert('Stockage local plein.'); }
+    renderStickersModal();
+  };
+  reader.readAsDataURL(file);
+}
+
+function shareLocation() {
+  if (!state.roomId || !navigator.geolocation) return addSysMsg('Géolocalisation indisponible.');
+  navigator.geolocation.getCurrentPosition(
+    (pos) => emitMessage('location', '📍 Localisation partagée', { lat: pos.coords.latitude, lng: pos.coords.longitude }),
+    () => addSysMsg('Permission localisation refusée.')
+  );
+}
+
+async function handleMediaUpload(e) {
+  const file = e.target.files?.[0]; e.target.value = ''; if (!file || !state.roomId) return;
+  const isImage = file.type.startsWith('image/'); const isVideo = file.type.startsWith('video/');
+  if (!isImage && !isVideo) return addSysMsg('Image ou vidéo uniquement.');
+  const localRef = await saveLocalMedia('m_' + Math.random().toString(36).slice(2, 10), file, file.type);
+  if (state.localFirst || !sb) return emitMessage(isImage ? 'image' : 'video', isImage ? '📷 Photo (locale)' : '🎥 Vidéo (locale)', { media_url: localRef });
+  addSysMsg('Envoi vers Supabase...');
+  const ext = (file.name.split('.').pop() || (isImage ? 'jpg' : 'mp4')).replace(/[^a-z0-9]/gi, '');
+  const path = `${state.roomId}/${clientId}_${Date.now()}.${ext}`;
+  const { error } = await sb.storage.from(VIDEO_BUCKET).upload(path, file, { contentType: file.type });
+  if (error) return emitMessage(isImage ? 'image' : 'video', '📎 Média conservé en local', { media_url: localRef });
+  const { data } = sb.storage.from(VIDEO_BUCKET).getPublicUrl(path);
+  await emitMessage(isImage ? 'image' : 'video', isImage ? '📷 Photo' : '🎥 Vidéo', { media_url: data.publicUrl });
+}
+
+async function submitReport() {
+  if (!state.partner) return;
+  const details = document.getElementById('report-details')?.value.trim() || '';
+  if (sb) { try { await sb.from('reports').insert({ reporter_id: clientId, target_id: state.partner.client_id, room_id: state.roomId }); } catch {} }
+  closeModal('report-modal');
+  addSysMsg(`Signalement envoyé (${state.selectedReportReason}${details ? ' — ' + details : ''}).`);
+}
+
+function upsertFriendLocal(friend_id, friend_name, friend_city) {
+  state.friends = state.friends.filter(f => f.friend_id !== friend_id);
+  state.friends.unshift({ friend_id, friend_name, friend_city });
+  localStorage.setItem('jootay_friends_local', JSON.stringify(state.friends));
+}
+
+function renderFriendsLocal() {
+  const fc = document.getElementById('friends-count'); if (fc) fc.textContent = state.friends.length;
+  const box = document.getElementById('friends-list'); if (!box) return;
+  box.innerHTML = state.friends.length ? state.friends.map((f, i) => `
+    <div class="row-item"><div><strong>${escapeHtml(f.friend_name)}</strong><div class="row-sub">${escapeHtml(f.friend_city)} • ${escapeHtml(f.friend_id)}</div></div><button type="button" class="btn-mini btn-view" data-fidx="${i}">Discuter</button></div>
+  `).join('') : '<div class="empty-state">Aucun ami pour le moment.</div>';
+  box.querySelectorAll('.btn-view').forEach(btn => {
+    btn.onclick = () => {
+      const f = state.friends[Number(btn.dataset.fidx)];
+      if (f) openFriendRoom(f.friend_id, f.friend_name, f.friend_city);
+    };
+  });
+}
+
+async function syncFriendsAsync() {
+  if (!sb) return;
+  try {
+    const { data } = await sb.from('friendships').select('*').eq('owner_id', clientId);
+    if (Array.isArray(data) && data.length) {
+      state.friends = data;
+      localStorage.setItem('jootay_friends_local', JSON.stringify(state.friends));
+      renderFriendsLocal();
+    }
+  } catch {}
+}
+
+async function addFriendByQuery() {
+  const q = document.getElementById('friend-query').value.trim();
+  const statusEl = document.getElementById('add-friend-status');
+  if (!q) return;
+  let target = { client_id: q, name: q, city: 'Sénégal' };
+  if (sb) {
+    try { const { data } = await sb.from('profiles').select('*').or(`client_id.eq.${q},name.eq.${q}`).limit(1); if (data?.[0]) target = data[0]; } catch {}
+  }
+  upsertFriendLocal(target.client_id, target.name, target.city);
+  if (sb) { try { await sb.from('friendships').upsert({ owner_id: clientId, friend_id: target.client_id, friend_name: target.name, friend_city: target.city }, { onConflict: 'owner_id,friend_id' }); } catch {} }
+  statusEl.textContent = `${target.name} ajouté à tes amis !`;
+  document.getElementById('friend-query').value = '';
+  renderFriendsLocal();
+}
+
+async function addCurrentPartnerFriend() {
+  if (!state.partner || state.mode === 'group') return;
+  upsertFriendLocal(state.partner.client_id, state.partner.name, state.partner.city);
+  if (sb) { try { await sb.from('friendships').upsert({ owner_id: clientId, friend_id: state.partner.client_id, friend_name: state.partner.name, friend_city: state.partner.city }, { onConflict: 'owner_id,friend_id' }); } catch {} }
+  const bf = document.getElementById('btn-friend'); if (bf) bf.disabled = true;
+  renderFriendsLocal();
+  addSysMsg(`${state.partner.name} ajouté à tes amis.`);
+}
+
+function openFriendRoom(friendId, name, city) {
+  closeModal('friends-modal');
+  const roomId = 'dm_' + [clientId, friendId].sort().join('_');
+  state.mode = 'random';
+  state.partner = { client_id: friendId, name, city, bio: 'Ami Jootay' };
+  openChatView(name, city, name[0].toUpperCase());
+  const bf = document.getElementById('btn-friend'); if (bf) { bf.style.display = 'inline-block'; bf.disabled = true; }
+  subscribeRoom(roomId);
+}
+
+function renderHistory() {
+  const box = document.getElementById('history-list'); if (!box) return;
+  box.innerHTML = state.history.length ? state.history.map(h => `
+    <div class="row-item"><div><strong>${escapeHtml(h.name)}</strong><div class="row-sub">${escapeHtml(h.city)} • ${escapeHtml(h.time || '')}</div></div></div>
+  `).join('') : '<div class="empty-state">Aucune discussion passée (48h).</div>';
+}
+
+function openPartnerProfile() {
+  if (!state.partner) return;
+  const p = state.partner;
+  document.getElementById('pm-name').textContent = p.name;
+  document.getElementById('pm-city').textContent = p.city || '';
+  document.getElementById('pm-bio').textContent = p.bio || 'Aucune bio.';
+  const lines = [];
+  if (p.instagram) lines.push(`Instagram : ${escapeHtml(p.instagram)}`);
+  if (p.tiktok) lines.push(`TikTok : ${escapeHtml(p.tiktok)}`);
+  if (p.twitter) lines.push(`X : ${escapeHtml(p.twitter)}`);
+  if (p.whatsapp) lines.push(`WhatsApp : ${escapeHtml(p.whatsapp)}`);
+  document.getElementById('pm-socials').innerHTML = lines.length ? lines.map(l => `<div class="row-item">${l}</div>`).join('') : '<div class="row-sub">Aucun réseau renseigné.</div>';
+  openModal('partner-modal');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('btn-home')?.addEventListener('click', requestGoHome);
+  renderTopicChips();
+  updateQuizScoreBanner();
+  renderFriendsLocal();
+  renderHistory();
+  const cidEl = document.getElementById('my-cid-label'); if (cidEl) cidEl.textContent = clientId;
+  const tEl = document.getElementById('local-first-toggle'); if (tEl) tEl.checked = state.localFirst;
+  const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+  setV('my-name', state.profile.name);
+  setV('my-city', state.profile.city);
+  setV('my-bio', state.profile.bio);
+  setV('my-ig', state.profile.instagram);
+  setV('my-tt', state.profile.tiktok);
+  setV('my-x', state.profile.twitter);
+  setV('my-wa', state.profile.whatsapp);
+
+  if (sb) {
+    setTimeout(() => {
+      upsertProfile().catch(() => {});
+      syncFriendsAsync();
+      syncGroupsAsync();
+      setupPresence();
+    }, 300);
+  }
+});
+</script>
+</body>
+</html>
