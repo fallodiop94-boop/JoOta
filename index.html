@@ -57,12 +57,29 @@ body:not(.light) .btn-view{color:#7dd3fc}
 .btn-rep{background:rgba(239,68,68,.16);color:#dc2626;border:1px solid rgba(239,68,68,.35)}
 body:not(.light) .btn-rep{color:#fca5a5}
 
-#home-view{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between;gap:12px;position:relative;z-index:10}
+/* Accueil avec fond image + voile de lisibilité */
+#home-view{
+  flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+  position:relative;z-index:10;
+  background-color:var(--bg);
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+}
+#home-view::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(8,11,22,.72) 0%,rgba(8,11,22,.84) 55%,rgba(8,11,22,.94) 100%);
+}
+body.light #home-view::before{
+  background:linear-gradient(180deg,rgba(241,245,249,.82) 0%,rgba(241,245,249,.9) 60%,rgba(241,245,249,.96) 100%);
+}
+#home-view > *{position:relative;z-index:1}
+
 .hero-box{text-align:center}
-.hero-badge{display:inline-block;background:rgba(251,113,133,.15);color:var(--accent);font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:8px}
+.hero-badge{display:inline-block;background:rgba(168,85,247,.22);border:1px solid rgba(192,132,252,.45);color:#e9d5ff;font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:8px}
+body.light .hero-badge{color:#581c87;background:rgba(168,85,247,.16)}
 .hero-box h1{font-size:1.36rem;font-weight:800;line-height:1.25;margin-bottom:6px}
 .hero-box p{font-size:.84rem;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card{background:rgba(21,31,54,.86);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+body.light .card{background:rgba(248,250,252,.9)}
 .field label{display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px}
 select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.92rem;outline:0}
 .topic-chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -70,23 +87,32 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
 .chip.active{border-color:var(--primary);color:var(--primary);background:rgba(245,158,11,.14)}
 .btn-start{width:100%;padding:13px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--primary-ink);font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(245,158,11,.22)}
 .home-footer-btns{display:flex;flex-direction:column;gap:8px}
-.wave-btn{width:100%;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.35);color:var(--text);padding:11px 14px;border-radius:14px;font-size:.83rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.wave-btn{width:100%;background:rgba(21,31,54,.88);border:1px solid rgba(251,113,133,.45);color:var(--text);padding:11px 14px;border-radius:14px;font-size:.83rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+body.light .wave-btn{background:rgba(255,255,255,.9)}
 .privacy-link{background:none;border:none;color:var(--muted);font-size:.76rem;font-weight:700;cursor:pointer;text-decoration:underline;padding:4px;align-self:center}
 
-#chat-view{display:none;flex:1;flex-direction:column;overflow:hidden;position:relative;z-index:10}
-#messages{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
+#chat-view{display:none;flex:1;flex-direction:column;overflow:hidden;position:relative;z-index:10;background-color:var(--surface);background-size:cover;background-position:center;background-repeat:no-repeat}
+#messages{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;background:rgba(8,11,22,.35)}
+body.light #messages{background:rgba(255,255,255,.35)}
 .bubble{max-width:84%;padding:10px 13px;border-radius:18px;font-size:.92rem;line-height:1.4;word-wrap:break-word}
 .bubble.me{align-self:flex-end;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--primary-ink);font-weight:600;border-bottom-right-radius:4px}
 .bubble.them{align-self:flex-start;background:var(--card);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:4px}
 .bubble.sticker-bubble{background:transparent!important;border:none!important;padding:4px!important;max-width:170px}
 .sender-tag{font-size:.7rem;font-weight:700;color:var(--secondary);margin-bottom:3px}
-.sys-msg{align-self:center;font-size:.76rem;color:var(--muted);background:rgba(148,163,184,.12);padding:6px 12px;border-radius:99px;text-align:center}
+.sys-msg{align-self:center;font-size:.76rem;color:var(--text);background:rgba(15,23,42,.72);padding:6px 12px;border-radius:99px;text-align:center}
+body.light .sys-msg{background:rgba(255,255,255,.85);color:var(--text)}
 .bubble video{width:100%;max-height:240px;border-radius:12px;margin-top:6px;background:#000}
 .bubble audio{width:100%;max-width:250px;height:36px;margin-top:6px;display:block}
 .bubble img.chat-img{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:6px;display:block;cursor:pointer}
 .bubble img.sticker-img{width:136px;height:136px;object-fit:contain;display:block;border-radius:14px}
 .sticker-emoji{font-size:4.2rem;line-height:1.05;display:block;text-align:center}
 .bubble a.map-link{display:inline-block;margin-top:6px;font-size:.82rem;font-weight:700;color:inherit;text-decoration:underline}
+
+/* Vue unique */
+.view-once-box{margin-top:6px;padding:10px 12px;border-radius:14px;background:rgba(8,11,22,.45);border:1px dashed rgba(255,255,255,.35);display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.view-once-box.opened{opacity:.65;cursor:default;border-style:solid}
+.view-once-badge{font-size:.78rem;font-weight:800;display:flex;align-items:center;gap:6px}
+
 .quiz-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;margin-top:6px;display:flex;flex-direction:column;gap:6px}
 .quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--secondary);font-weight:700}
 .quiz-q{font-weight:800;font-size:.9rem;color:var(--text)}
@@ -96,10 +122,11 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
 .quiz-next{background:rgba(56,189,248,.18);color:var(--secondary);border:1px solid rgba(56,189,248,.4);border-radius:10px;padding:7px 10px;font-size:.8rem;font-weight:800;cursor:pointer;margin-top:4px}
 
 /* Tiroir outils repliable */
-#tools-drawer{display:none;padding:8px 10px;background:var(--card);border-top:1px solid var(--border);gap:8px;justify-content:space-around;align-items:center}
+#tools-drawer{display:none;padding:8px 6px;background:var(--card);border-top:1px solid var(--border);gap:4px;justify-content:space-around;align-items:center;flex-wrap:wrap}
 #tools-drawer.open{display:flex}
-.tool-item{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--text);font-size:.66rem;font-weight:700;cursor:pointer}
-.tool-item span{width:38px;height:38px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.tool-item{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--text);font-size:.63rem;font-weight:700;cursor:pointer;min-width:44px}
+.tool-item span{width:36px;height:36px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.96rem}
+.tool-item.active-tool span{border-color:var(--primary);background:rgba(245,158,11,.22);color:var(--primary)}
 .tool-item.recording span{background:var(--danger);color:#fff;border-color:var(--danger);animation:blink 1s infinite}
 
 .composer{padding:8px;background:var(--bg);border-top:1px solid var(--border);display:flex;gap:6px;align-items:center}
@@ -109,10 +136,11 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
 .btn-icon{width:36px;height:36px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:.95rem;cursor:pointer;flex-shrink:0}
 #btn-send{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--primary-ink);font-weight:900}
 
-/* Swatches thème */
 .theme-swatches{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:6px 0}
 .swatch{width:38px;height:38px;border-radius:50%;border:2px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .swatch.active{border-color:var(--text);transform:scale(1.1)}
+.bg-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bg-preset{padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.78rem;font-weight:700;cursor:pointer}
 
 .modal{display:none;position:fixed;inset:0;background:rgba(8,11,22,.82);z-index:100;justify-content:center;align-items:center;padding:14px}
 .modal.open{display:flex}
@@ -236,6 +264,8 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
     <div id="tools-drawer">
       <button type="button" class="tool-item" onclick="toggleToolsDrawer();sendIcebreaker()"><span>💡</span>Idée</button>
       <button type="button" class="tool-item" id="btn-voice" onclick="toggleVoiceRecording()"><span id="voice-icon">🎤</span>Vocal</button>
+      <button type="button" class="tool-item" id="btn-view-once" onclick="toggleViewOnceMode()"><span id="vo-icon">1️⃣</span>Vue 1x</button>
+      <button type="button" class="tool-item" onclick="toggleToolsDrawer();openModal('wallpaper-modal')"><span>🖼️</span>Fond</button>
       <button type="button" class="tool-item" onclick="toggleToolsDrawer();openModal('stickers-modal')"><span>🎭</span>Stickers</button>
       <button type="button" class="tool-item" onclick="toggleToolsDrawer();openModal('quiz-modal')"><span>🎯</span>Quiz</button>
       <button type="button" class="tool-item" onclick="toggleToolsDrawer();shareLocation()"><span>📍</span>Lieu</button>
@@ -248,6 +278,24 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
       <input type="file" id="media-input" accept="image/*,video/*" style="display:none" onchange="handleMediaUpload(event)" />
       <input type="text" id="msg-input" placeholder="Écrire un message..." onkeydown="if(event.key==='Enter')sendMessage()" />
       <button type="button" id="btn-send" class="btn-icon" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <!-- MODALE FOND DE CHAT -->
+  <div class="modal" id="wallpaper-modal" onclick="closeOnBackdrop(event, 'wallpaper-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3>🖼️ Fond de chat</h3><button type="button" class="close-x" onclick="closeModal('wallpaper-modal')">✕</button></div>
+      <div class="row-sub">Choisis un fond rapide ou importe une photo depuis ton appareil :</div>
+      <div class="bg-presets">
+        <button type="button" class="bg-preset" onclick="setChatWallpaper('none')">Défaut</button>
+        <button type="button" class="bg-preset" onclick="setChatWallpaper('cyber')">Capuche 0/1</button>
+        <button type="button" class="bg-preset" onclick="setChatWallpaper('sunset')">Ambre</button>
+      </div>
+      <div class="field">
+        <label>Importer une image de fond (stockage local)</label>
+        <input type="file" id="wallpaper-file" accept="image/*" onchange="handleWallpaperUpload(event)" />
+      </div>
+      <button type="button" class="btn-start" onclick="closeModal('wallpaper-modal')">Fermer</button>
     </div>
   </div>
 
@@ -267,9 +315,9 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
       <div class="modal-top"><h3>🔒 Confidentialité &amp; Règles</h3><button type="button" class="close-x" onclick="closeModal('privacy-modal')">✕</button></div>
       <div class="rules-list">
         <div class="row-item"><div><strong>Anonymat par défaut</strong><div class="row-sub">Aucun numéro de téléphone ni email n'est exigé. Seul un ID anonyme est stocké sur ton appareil.</div></div></div>
-        <div class="row-item"><div><strong>Auto-purge 48 heures</strong><div class="row-sub">Les messages et groupes créés sont automatiquement masqués/expirés après 48h.</div></div></div>
-        <div class="row-item"><div><strong>Stockage local (Éco BDD)</strong><div class="row-sub">Quand l'option est active dans ton profil, tes médias, vocaux et stickers restent sur ton appareil via IndexedDB.</div></div></div>
-        <div class="row-item"><div><strong>Règles de respect</strong><div class="row-sub">Interdiction du harcèlement, des insultes, du spam, des arnaques et des contenus choquants.</div></div></div>
+        <div class="row-item"><div><strong>Auto-purge 48 heures</strong><div class="row-sub">Les messages et groupes créés sont automatiquement expirés après 48h.</div></div></div>
+        <div class="row-item"><div><strong>Vue unique (1x)</strong><div class="row-sub">Les médias envoyés en vue unique se verrouillent après ouverture et sont supprimés du cache local.</div></div></div>
+        <div class="row-item"><div><strong>Stockage local (Éco BDD)</strong><div class="row-sub">Quand l'option est active, tes vocaux, fonds, médias et stickers restent sur ton appareil.</div></div></div>
         <div class="row-item"><div><strong>Signalement rapide</strong><div class="row-sub">En discussion, clique sur 🚩 pour signaler un comportement avec le motif exact.</div></div></div>
       </div>
       <button type="button" class="btn-start" onclick="closeModal('privacy-modal')">J'ai compris</button>
@@ -406,6 +454,16 @@ select,input[type=text],textarea{width:100%;padding:11px 12px;border-radius:12px
       <button type="button" class="btn-start" onclick="closeModal('donate-modal')">Merci !</button>
     </div>
   </div>
+
+  <!-- VISIONNEUSE VUE UNIQUE -->
+  <div class="modal" id="view-once-modal" onclick="closeOnBackdrop(event, 'view-once-modal')">
+    <div class="modal-box">
+      <div class="modal-top"><h3>1️⃣ Vue unique</h3><button type="button" class="close-x" onclick="closeModal('view-once-modal')">✕</button></div>
+      <div id="view-once-body" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div class="row-sub">Ce média a été consommé et verrouillé.</div>
+      <button type="button" class="btn-start" onclick="closeModal('view-once-modal')">Fermer</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -413,6 +471,42 @@ const SUPABASE_URL = 'https://glqdhvrlkarrvfqfwvav.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_NJz6QSsT-0j_JkJZEOr9jA_K4MiO2v2';
 const VIDEO_BUCKET = 'jootay-videos';
 const RETENTION_MS = 48 * 60 * 60 * 1000;
+
+/* Fond d'accueil inspiré de la photo capuche violette / code binaire */
+const HOME_BG_DATA_URL = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1066">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#9333ea" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#1e1b4b" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#05070e" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="55%" stop-color="#7e22ce"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="1066" fill="#060913"/>
+  <rect width="600" height="1066" fill="url(#glow)"/>
+  <g fill="#60a5fa" fill-opacity="0.16" font-family="monospace" font-size="18">
+    <text x="18" y="42">0 1 1 0 1 0 1 1 1 0 1 1 0 1 0 1 1 1 0</text>
+    <text x="28" y="76">1 0 1 1 0 0 1 0 1 1 0 1 0 0 1 1 0 1 1</text>
+    <text x="12" y="110">0 1 0 1 1 1 0 1 0 1 1 0 1 1 0 1 0 0 1</text>
+    <text x="24" y="144">1 1 0 1 0 1 1 0 0 1 1 0 1 0 1 1 1 0 1</text>
+    <text x="16" y="178">0 1 1 0 1 0 1 1 0 1 0 1 1 0 1 0 1 1 0</text>
+  </g>
+  <path d="M300 130 C185 130 105 260 96 520 L84 820 L132 820 L146 610 C175 685 225 725 300 725 C375 725 425 685 454 610 L468 820 L516 820 L504 520 C495 260 415 130 300 130 Z" fill="url(#hood)" opacity="0.72"/>
+  <path d="M300 225 C225 225 178 330 176 500 C205 635 248 695 300 695 C352 695 395 635 424 500 C422 330 375 225 300 225 Z" fill="#070510"/>
+  <g fill="#d8b4fe" fill-opacity="0.55" font-family="monospace" font-size="14" text-anchor="middle">
+    <text x="300" y="455">101011001 0110101</text>
+    <text x="300" y="482">011101010 1101011</text>
+    <text x="300" y="509">110010111 0101100</text>
+    <text x="300" y="536">010111010 1011010</text>
+  </g>
+  <path d="M254 688 L238 1066 M346 688 L362 1066" stroke="#a855f7" stroke-width="7" opacity="0.55"/>
+</svg>
+`);
 
 const colorThemes = [
   { id: 'amber', name: 'Ambre', p: '#f59e0b', p2: '#f97316', ink: '#1c1102' },
@@ -430,20 +524,17 @@ function applyThemeColor(id) {
   localStorage.setItem('jootay_accent', t.id);
   renderThemeSwatches();
 }
-
 function renderThemeSwatches() {
   const box = document.getElementById('theme-swatches'); if (!box) return;
   const current = localStorage.getItem('jootay_accent') || 'amber';
   box.innerHTML = colorThemes.map(t => `<button type="button" class="swatch ${current === t.id ? 'active' : ''}" title="${t.name}" style="background:linear-gradient(135deg,${t.p},${t.p2})" data-tid="${t.id}"></button>`).join('');
   box.querySelectorAll('.swatch').forEach(btn => { btn.onclick = () => applyThemeColor(btn.dataset.tid); });
 }
-
 function toggleDayNight() {
   const isLight = document.body.classList.toggle('light');
   localStorage.setItem('jootay_light', isLight ? '1' : '0');
   const b = document.getElementById('btn-mode'); if (b) b.textContent = isLight ? '🌙' : '☀️';
 }
-
 function toggleToolsDrawer() {
   const drawer = document.getElementById('tools-drawer');
   const arrow = document.getElementById('btn-tools-arrow');
@@ -467,7 +558,6 @@ async function triggerInstall() {
   if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice.catch(() => {}); deferredInstallPrompt = null; }
   else { alert('Sur Android : menu ⋮ → "Installer l’application". Sur iPhone : Partager → "Sur l’écran d’accueil".'); }
 }
-
 function hideSplash() { document.getElementById('splash')?.classList.add('hide'); }
 
 let sb = null;
@@ -498,10 +588,12 @@ const state = {
   history: safeJson('jootay_history', []),
   friends: safeJson('jootay_friends_local', []),
   localStickers: safeJson('jootay_stickers_local', []),
+  openedViewOnce: safeJson('jootay_opened_vo', []),
   quizScore: safeJson('jootay_quiz_score', { correct: 0, total: 0 }),
   selectedTopic: 'Libre',
   selectedReportReason: reportReasons[0],
   activeQuiz: null,
+  viewOnceMode: false,
   localFirst: localStorage.getItem('jootay_local_first') !== '0',
   roomId: null, partner: null, mode: 'random',
   msgChannel: null, queueChannel: null, presenceChannel: null,
@@ -511,18 +603,55 @@ const state = {
 function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function decodeHtmlEntities(str) { const t = document.createElement('textarea'); t.innerHTML = str || ''; return t.value; }
 
+function applyHomeBackground() {
+  const hv = document.getElementById('home-view');
+  if (hv) hv.style.backgroundImage = `url("${HOME_BG_DATA_URL}")`;
+}
+
+function setChatWallpaper(modeOrUrl) {
+  const cv = document.getElementById('chat-view');
+  if (!cv) return;
+  if (modeOrUrl === 'none') {
+    cv.style.backgroundImage = 'none';
+    localStorage.setItem('jootay_chat_bg', JSON.stringify({ mode: 'none' }));
+  } else if (modeOrUrl === 'cyber') {
+    cv.style.backgroundImage = `url("${HOME_BG_DATA_URL}")`;
+    localStorage.setItem('jootay_chat_bg', JSON.stringify({ mode: 'cyber' }));
+  } else if (modeOrUrl === 'sunset') {
+    cv.style.backgroundImage = 'linear-gradient(160deg,rgba(245,158,11,.24),rgba(251,113,133,.22),rgba(15,23,42,.92))';
+    localStorage.setItem('jootay_chat_bg', JSON.stringify({ mode: 'sunset' }));
+  } else {
+    cv.style.backgroundImage = `url("${modeOrUrl}")`;
+  }
+}
+
+async function handleWallpaperUpload(e) {
+  const file = e.target.files?.[0]; e.target.value = ''; if (!file) return;
+  const id = 'wp_' + Math.random().toString(36).slice(2, 10);
+  const ref = await saveLocalMedia(id, file, file.type);
+  localStorage.setItem('jootay_chat_bg', JSON.stringify({ mode: 'custom', ref }));
+  const url = ref.startsWith('local:') ? await getLocalMediaUrl(ref) : ref;
+  if (url) setChatWallpaper(url);
+  closeModal('wallpaper-modal');
+}
+
+function toggleViewOnceMode() {
+  state.viewOnceMode = !state.viewOnceMode;
+  const btn = document.getElementById('btn-view-once');
+  if (btn) btn.classList.toggle('active-tool', state.viewOnceMode);
+  addSysMsg(state.viewOnceMode ? 'Mode Vue unique (1x) activé pour le prochain média.' : 'Mode Vue unique désactivé.');
+}
+
 function renderTopicChips() {
   const box = document.getElementById('topic-chips'); if (!box) return;
   box.innerHTML = topicChoices.map((t, i) => `<button type="button" class="chip ${state.selectedTopic === t ? 'active' : ''}" data-idx="${i}">${escapeHtml(t)}</button>`).join('');
   box.querySelectorAll('.chip').forEach(btn => { btn.onclick = () => { state.selectedTopic = topicChoices[Number(btn.dataset.idx)] || 'Libre'; renderTopicChips(); }; });
 }
-
 function renderReportReasons() {
   const box = document.getElementById('report-reasons'); if (!box) return;
   box.innerHTML = reportReasons.map((r, i) => `<button type="button" class="reason-btn ${state.selectedReportReason === r ? 'active' : ''}" data-idx="${i}">${escapeHtml(r)}</button>`).join('');
   box.querySelectorAll('.reason-btn').forEach(btn => { btn.onclick = () => { state.selectedReportReason = reportReasons[Number(btn.dataset.idx)] || reportReasons[0]; renderReportReasons(); }; });
 }
-
 function openReportModal() { renderReportReasons(); const d = document.getElementById('report-details'); if (d) d.value = ''; openModal('report-modal'); }
 
 function openModal(id) {
@@ -555,7 +684,8 @@ window.addEventListener('popstate', () => {
 
 function goHome() {
   stopVoiceIfRecording(); leaveQueue(); cleanupRoomChannel();
-  state.roomId = null; state.partner = null; state.pushedChatState = false;
+  state.roomId = null; state.partner = null; state.pushedChatState = false; state.viewOnceMode = false;
+  document.getElementById('btn-view-once')?.classList.remove('active-tool');
   document.getElementById('tools-drawer')?.classList.remove('open');
   const arrow = document.getElementById('btn-tools-arrow'); if (arrow) arrow.textContent = '▲';
   document.getElementById('app-root')?.classList.remove('in-chat');
@@ -594,10 +724,16 @@ async function getLocalMediaUrl(ref) {
   try { const db = await openMediaDB(); return await new Promise(resolve => { const req = db.transaction('media', 'readonly').objectStore('media').get(id); req.onsuccess = () => resolve(req.result?.blob ? URL.createObjectURL(req.result.blob) : null); req.onerror = () => resolve(null); }); }
   catch { return null; }
 }
+async function deleteLocalMedia(ref) {
+  if (!ref || !ref.startsWith('local:')) return;
+  const id = ref.replace('local:', '');
+  try { const db = await openMediaDB(); db.transaction('media', 'readwrite').objectStore('media').delete(id); } catch {}
+}
+
 function getLocalMessages(roomId) { const all = safeJson('jootay_msgs_local', {}); const cutoff = Date.now() - RETENTION_MS; return (all[roomId] || []).filter(m => (m.ts || Date.now()) >= cutoff); }
 function saveLocalMessage(roomId, row) { const all = safeJson('jootay_msgs_local', {}); const list = getLocalMessages(roomId); list.push({ ...row, ts: Date.now() }); all[roomId] = list.slice(-120); try { localStorage.setItem('jootay_msgs_local', JSON.stringify(all)); } catch {} }
 function toggleLocalFirst(checked) { state.localFirst = !!checked; localStorage.setItem('jootay_local_first', checked ? '1' : '0'); }
-function clearLocalCache() { localStorage.removeItem('jootay_msgs_local'); localStorage.removeItem('jootay_history'); state.history = []; if ('indexedDB' in window) { try { indexedDB.deleteDatabase('jootay_media_db'); } catch {} } renderHistory(); alert('Cache local nettoyé.'); }
+function clearLocalCache() { localStorage.removeItem('jootay_msgs_local'); localStorage.removeItem('jootay_history'); localStorage.removeItem('jootay_opened_vo'); state.history = []; state.openedViewOnce = []; if ('indexedDB' in window) { try { indexedDB.deleteDatabase('jootay_media_db'); } catch {} } renderHistory(); alert('Cache local nettoyé.'); }
 
 async function saveProfile() {
   state.profile = { name: document.getElementById('my-name').value.trim() || 'Anonyme', city: document.getElementById('my-city').value.trim() || 'Sénégal', bio: document.getElementById('my-bio').value.trim() || '', instagram: document.getElementById('my-ig').value.trim() || '', tiktok: document.getElementById('my-tt').value.trim() || '', twitter: document.getElementById('my-x').value.trim() || '', whatsapp: document.getElementById('my-wa').value.trim() || '' };
@@ -711,6 +847,20 @@ async function fetchInfiniteQuizQuestion() {
 async function loadNextInfiniteQuiz() { const box = document.getElementById('quiz-preview'); if (!box) return; box.textContent = 'Chargement...'; const qItem = await fetchInfiniteQuizQuestion(); state.activeQuiz = qItem; box.innerHTML = `<div class="quiz-q">🎯 ${escapeHtml(qItem.q)}</div>` + qItem.options.map(o => `<div class="quiz-opt">${escapeHtml(o)}</div>`).join(''); }
 async function sendActiveQuizToChat() { if (!state.roomId || !state.activeQuiz) return; closeModal('quiz-modal'); await emitMessage('quiz', JSON.stringify(state.activeQuiz)); }
 
+async function openViewOnceMedia(voId, kind, mediaUrl) {
+  if (state.openedViewOnce.includes(voId)) return;
+  state.openedViewOnce.push(voId);
+  try { localStorage.setItem('jootay_opened_vo', JSON.stringify(state.openedViewOnce.slice(-100))); } catch {}
+  const body = document.getElementById('view-once-body');
+  if (!body) return;
+  if (kind === 'video') body.innerHTML = `<video src="${mediaUrl}" controls autoplay playsinline style="width:100%;max-height:340px;border-radius:12px;background:#000"></video>`;
+  else body.innerHTML = `<img src="${mediaUrl}" style="width:100%;max-height:360px;object-fit:contain;border-radius:12px" />`;
+  openModal('view-once-modal');
+  const card = document.querySelector(`[data-vo="${voId}"]`);
+  if (card) { card.classList.add('opened'); card.innerHTML = `<span class="view-once-badge">🔒 Vue unique ouverte</span>`; }
+  if (mediaUrl?.startsWith('blob:')) setTimeout(() => deleteLocalMedia('local:' + voId), 1500);
+}
+
 async function renderMessageRow(row) {
   const box = document.getElementById('messages'); if (!box) return;
   if (row.kind === 'sys') { const el = document.createElement('div'); el.className = 'sys-msg'; el.textContent = row.content; box.appendChild(el); }
@@ -736,10 +886,25 @@ async function renderMessageRow(row) {
       });
       card.appendChild(nextBtn); el.appendChild(card);
     } else { el.appendChild(document.createTextNode(row.content || '')); }
+
     let mediaUrl = row.media_url; if (mediaUrl && mediaUrl.startsWith('local:')) mediaUrl = await getLocalMediaUrl(mediaUrl);
-    if (row.kind === 'audio' && mediaUrl) { const aud = document.createElement('audio'); aud.src = mediaUrl; aud.controls = true; el.appendChild(aud); }
-    if (row.kind === 'image' && mediaUrl) { const img = document.createElement('img'); img.src = mediaUrl; img.className = 'chat-img'; img.loading = 'lazy'; img.onclick = () => window.open(mediaUrl, '_blank'); el.appendChild(img); }
-    if (row.kind === 'video' && mediaUrl) { const vid = document.createElement('video'); vid.src = mediaUrl; vid.controls = true; vid.playsInline = true; el.appendChild(vid); }
+
+    if (row.view_once && (row.kind === 'image' || row.kind === 'video')) {
+      const voId = row.vo_id || (row.media_url || '').replace('local:', '') || ('vo_' + Math.random().toString(36).slice(2, 8));
+      const alreadyOpened = state.openedViewOnce.includes(voId);
+      const boxVo = document.createElement('div');
+      boxVo.className = 'view-once-box' + (alreadyOpened ? ' opened' : '');
+      boxVo.dataset.vo = voId;
+      boxVo.innerHTML = alreadyOpened
+        ? `<span class="view-once-badge">🔒 Vue unique ouverte</span>`
+        : `<span class="view-once-badge">1️⃣ Vue unique (${row.kind === 'video' ? 'Vidéo' : 'Photo'})</span><small>Appuyer</small>`;
+      if (!alreadyOpened && mediaUrl) boxVo.onclick = () => openViewOnceMedia(voId, row.kind, mediaUrl);
+      el.appendChild(boxVo);
+    } else {
+      if (row.kind === 'audio' && mediaUrl) { const aud = document.createElement('audio'); aud.src = mediaUrl; aud.controls = true; el.appendChild(aud); }
+      if (row.kind === 'image' && mediaUrl) { const img = document.createElement('img'); img.src = mediaUrl; img.className = 'chat-img'; img.loading = 'lazy'; img.onclick = () => window.open(mediaUrl, '_blank'); el.appendChild(img); }
+      if (row.kind === 'video' && mediaUrl) { const vid = document.createElement('video'); vid.src = mediaUrl; vid.controls = true; vid.playsInline = true; el.appendChild(vid); }
+    }
     if (row.kind === 'location' && row.lat != null && row.lng != null) { const a = document.createElement('a'); a.className = 'map-link'; a.href = `https://www.google.com/maps?q=${row.lat},${row.lng}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Ouvrir dans Google Maps'; el.appendChild(a); }
     box.appendChild(el);
   }
@@ -748,10 +913,11 @@ async function renderMessageRow(row) {
 function addSysMsg(text) { renderMessageRow({ kind: 'sys', content: text }); }
 async function emitMessage(kind, content, extra = {}) {
   if (!state.roomId) return;
-  const row = { room_id: state.roomId, sender_id: clientId, sender_name: state.profile.name, kind, content, media_url: extra.media_url || null, lat: extra.lat ?? null, lng: extra.lng ?? null };
+  const row = { room_id: state.roomId, sender_id: clientId, sender_name: state.profile.name, kind, content, media_url: extra.media_url || null, lat: extra.lat ?? null, lng: extra.lng ?? null, view_once: !!extra.view_once, vo_id: extra.vo_id || null };
   saveLocalMessage(state.roomId, row); await renderMessageRow(row);
   if (!sb) return;
-  const syncRow = { ...row }; if (syncRow.media_url && syncRow.media_url.startsWith('local:')) { syncRow.media_url = null; syncRow.content = (kind === 'sticker' ? '🎭 Sticker local' : '📎 Média local'); }
+  const syncRow = { room_id: row.room_id, sender_id: row.sender_id, sender_name: row.sender_name, kind: row.kind, content: row.view_once ? '1️⃣ Vue unique' : row.content, media_url: row.media_url, lat: row.lat, lng: row.lng };
+  if (syncRow.media_url && syncRow.media_url.startsWith('local:')) { syncRow.media_url = null; syncRow.content = row.view_once ? '1️⃣ Vue unique (locale)' : (kind === 'sticker' ? '🎭 Sticker local' : '📎 Média local'); }
   try { await sb.from('messages').insert(syncRow); } catch {}
 }
 function sendMessage() { const i = document.getElementById('msg-input'); const t = i.value.trim(); if (!t || !state.roomId) return; i.value = ''; emitMessage('text', t); }
@@ -780,8 +946,14 @@ function shareLocation() { if (!state.roomId || !navigator.geolocation) return a
 async function handleMediaUpload(e) {
   const file = e.target.files?.[0]; e.target.value = ''; if (!file || !state.roomId) return;
   const isImage = file.type.startsWith('image/'); const isVideo = file.type.startsWith('video/'); if (!isImage && !isVideo) return addSysMsg('Image ou vidéo uniquement.');
-  const localRef = await saveLocalMedia('m_' + Math.random().toString(36).slice(2, 10), file, file.type);
-  if (state.localFirst || !sb) return emitMessage(isImage ? 'image' : 'video', isImage ? '📷 Photo (locale)' : '🎥 Vidéo (locale)', { media_url: localRef });
+  const voId = 'vo_' + Math.random().toString(36).slice(2, 10);
+  const viewOnce = state.viewOnceMode;
+  state.viewOnceMode = false;
+  document.getElementById('btn-view-once')?.classList.remove('active-tool');
+  const localRef = await saveLocalMedia(voId, file, file.type);
+  if (state.localFirst || !sb || viewOnce) {
+    return emitMessage(isImage ? 'image' : 'video', viewOnce ? '1️⃣ Vue unique' : (isImage ? '📷 Photo (locale)' : '🎥 Vidéo (locale)'), { media_url: localRef, view_once: viewOnce, vo_id: voId });
+  }
   const ext = (file.name.split('.').pop() || (isImage ? 'jpg' : 'mp4')).replace(/[^a-z0-9]/gi, '');
   const path = `${state.roomId}/${clientId}_${Date.now()}.${ext}`;
   const { error } = await sb.storage.from(VIDEO_BUCKET).upload(path, file, { contentType: file.type });
@@ -800,10 +972,15 @@ function openFriendRoom(friendId, name, city) { closeModal('friends-modal'); con
 function renderHistory() { const box = document.getElementById('history-list'); if (!box) return; box.innerHTML = state.history.length ? state.history.map(h => `<div class="row-item"><div><strong>${escapeHtml(h.name)}</strong><div class="row-sub">${escapeHtml(h.city)} • ${escapeHtml(h.time || '')}</div></div></div>`).join('') : '<div class="empty-state">Aucune discussion passée (48h).</div>'; }
 function openPartnerProfile() { if (!state.partner) return; const p = state.partner; document.getElementById('pm-name').textContent = p.name; document.getElementById('pm-city').textContent = p.city || ''; document.getElementById('pm-bio').textContent = p.bio || 'Aucune bio.'; const lines = []; if (p.instagram) lines.push(`Instagram : ${escapeHtml(p.instagram)}`); if (p.tiktok) lines.push(`TikTok : ${escapeHtml(p.tiktok)}`); if (p.twitter) lines.push(`X : ${escapeHtml(p.twitter)}`); if (p.whatsapp) lines.push(`WhatsApp : ${escapeHtml(p.whatsapp)}`); document.getElementById('pm-socials').innerHTML = lines.length ? lines.map(l => `<div class="row-item">${l}</div>`).join('') : '<div class="row-sub">Aucun réseau renseigné.</div>'; openModal('partner-modal'); }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   setTimeout(hideSplash, 1000);
+  applyHomeBackground();
   if (localStorage.getItem('jootay_light') === '1') { document.body.classList.add('light'); const b = document.getElementById('btn-mode'); if (b) b.textContent = '🌙'; }
   applyThemeColor(localStorage.getItem('jootay_accent') || 'amber');
+  const savedBg = safeJson('jootay_chat_bg', null);
+  if (savedBg?.mode === 'custom' && savedBg.ref) { const u = await getLocalMediaUrl(savedBg.ref); if (u) setChatWallpaper(u); }
+  else if (savedBg?.mode) setChatWallpaper(savedBg.mode);
+
   document.getElementById('btn-home')?.addEventListener('click', requestGoHome);
   renderTopicChips(); updateQuizScoreBanner(); renderFriendsLocal(); renderHistory(); renderReportReasons();
   const cidEl = document.getElementById('my-cid-label'); if (cidEl) cidEl.textContent = clientId;
